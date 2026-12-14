@@ -164,6 +164,7 @@ app.get("/api/ml/metrics", async (_req, res) => {
     classTitles,
     trainingStats,
     evaluation,
+    marksModel,
     yearlyMarks,
     blueprint2027,
   } = artifacts;
@@ -175,6 +176,7 @@ app.get("/api/ml/metrics", async (_req, res) => {
     classTitles,
     trainingStats,
     evaluation,
+    marksModel,
     yearlyMarks,
     blueprint2027,
   });

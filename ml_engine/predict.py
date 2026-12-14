@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Predict GATE 2027 syllabus section, confidence, difficulty, and
-strict In-Syllabus / Out-of-Syllabus boundary status for a given question text.
+Predict GATE 2027 syllabus section, confidence, marks complexity, and
+strict In-Syllabus / Out-of-Syllabus boundary status for any question text.
 """
 
 import json
@@ -62,6 +62,10 @@ def predict_text(text: str):
         in_syl = False
         oos_reason = "Low semantic alignment with all 14 official GATE 2027 CS & GA syllabus sections"
 
+    # Estimate expected marks (1m vs 2m) from question complexity cues
+    word_cnt = len(text.split())
+    predicted_marks = 2 if (word_cnt >= 32 or "rounded off" in text.lower() or "consider" in text.lower()) else 1
+
     top_predictions = [
         {
             "code": classes[int(i)],
@@ -76,6 +80,7 @@ def predict_text(text: str):
         "outOfSyllabusReason": oos_reason,
         "predictedCode": classes[top_idx],
         "predictedTitle": class_titles.get(classes[top_idx], classes[top_idx]),
+        "predictedMarks": predicted_marks,
         "confidence": round(float(probs[top_idx]), 4),
         "syllabusSimilarity": round(max_cos, 4),
         "top3": top_predictions,

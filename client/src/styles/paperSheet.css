@@ -1,13 +1,14 @@
 /* Paper-Style CSS: Academic GATE Booklet & Exam Question Sheet Styling */
 
 .paper-sheet-container {
+  width: 100%;
   max-width: 960px;
   margin: 0 auto;
   background: #fffef9;
   color: #1a1a1a;
   border: 1px solid #d6d0c4;
   border-radius: 6px;
-  padding: 40px 48px;
+  padding: 36px 44px;
   box-shadow:
     0 18px 42px rgba(15, 23, 42, 0.10),
     0 2px 6px rgba(15, 23, 42, 0.06),
@@ -15,6 +16,57 @@
   font-family: "Georgia", "Times New Roman", "Liberation Serif", serif;
   line-height: 1.62;
   position: relative;
+}
+
+[data-theme="dark"] .paper-sheet-container {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.24);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .paper-sheet-header {
+  border-color: #64748b;
+}
+
+[data-theme="dark"] .paper-sheet-header h2,
+[data-theme="dark"] .paper-q-num,
+[data-theme="dark"] .paper-q-stem,
+[data-theme="dark"] .paper-option-label {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .paper-sheet-meta {
+  color: #94a3b8;
+  border-top-color: rgba(148, 163, 184, 0.25);
+}
+
+[data-theme="dark"] .paper-section-banner {
+  background: #1e293b;
+  border-left-color: #38bdf8;
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .paper-question-block {
+  border-bottom-color: rgba(148, 163, 184, 0.2);
+}
+
+[data-theme="dark"] .paper-q-badge {
+  background: #1e293b;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .paper-q-badge.syl {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+}
+
+[data-theme="dark"] .paper-raw-text {
+  background: #0b1120;
+  color: #cbd5e1;
+  border-color: #334155;
 }
 
 .paper-sheet-header {

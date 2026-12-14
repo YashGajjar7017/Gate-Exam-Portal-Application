@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain } = require("electron");
+const { app, BrowserWindow, ipcMain, screen } = require("electron");
 const path = require("node:path");
 const { spawn } = require("node:child_process");
 const http = require("node:http");
@@ -32,7 +32,7 @@ async function waitForServer(url, retries = 45) {
 }
 
 function startBackendIfNeeded() {
-  if (IS_DEV) return; // concurrently starts dev:server in dev:electron
+  if (IS_DEV) return;
   const serverEntry = path.resolve(__dirname, "..", "server", "index.js");
   serverProcess = spawn(process.execPath, [serverEntry], {
     env: { ...process.env, PORT: "4000", ELECTRON_RUN_AS_NODE: "1" },
@@ -41,13 +41,19 @@ function startBackendIfNeeded() {
 }
 
 function createWindow() {
+  const { width: workW, height: workH } = screen.getPrimaryDisplay().workAreaSize;
+  const initW = Math.min(1360, workW);
+  const initH = Math.min(860, workH);
+
   mainWindow = new BrowserWindow({
-    width: 1400,
-    height: 900,
-    minWidth: 1100,
-    minHeight: 720,
+    width: initW,
+    height: initH,
+    minWidth: Math.min(960, workW),
+    minHeight: Math.min(620, workH),
+    center: true,
+    useContentSize: true,
     title: "GATE 2027 CS Exam Center & ML Prep Studio",
-    backgroundColor: "#eef2f9",
+    backgroundColor: "#0b1120",
     webPreferences: {
       preload: path.join(__dirname, "preload.cjs"),
       contextIsolation: true,
@@ -56,6 +62,7 @@ function createWindow() {
   });
 
   mainWindow.setMenuBarVisibility(false);
+  mainWindow.maximize();
   mainWindow.loadURL(IS_DEV ? "http://localhost:5173" : TARGET_URL);
 
   mainWindow.on("closed", () => {

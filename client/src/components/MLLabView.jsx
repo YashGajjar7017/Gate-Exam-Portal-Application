@@ -4,12 +4,14 @@ import {
   Brain,
   CheckCircle2,
   Cpu,
+  Gauge,
   RefreshCw,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { api } from "../api";
+import AnalyticsCharts from "./AnalyticsCharts";
 
 export default function MLLabView({ mlMetrics, onRetrained }) {
   const [testText, setTestText] = useState(
@@ -43,6 +45,7 @@ export default function MLLabView({ mlMetrics, onRetrained }) {
   };
 
   const ev = mlMetrics?.evaluation;
+  const marksModel = mlMetrics?.marksModel;
   const stats = mlMetrics?.trainingStats;
   const classes = mlMetrics?.classes || [];
   const cm = ev?.confusionMatrix || [];
@@ -57,65 +60,72 @@ export default function MLLabView({ mlMetrics, onRetrained }) {
             <span className="prism-tag purple">
               <Brain size={14} /> Trained on 25 Years of GATE CS PDFs (Converted to Text)
             </span>
-            <h1 style={{ margin: "10px 0 6px", fontSize: 26 }}>
-              ML Syllabus Classifier, Accuracy Report &amp; 2027 Predictor
+            <h1 style={{ margin: "10px 0 6px", fontSize: 25 }}>
+              ML Prediction Suite, Cross-Validation Accuracy &amp; 2027 Rank Forecaster
             </h1>
-            <p style={{ margin: 0, fontSize: 13.5, color: "#475569", maxWidth: 800 }}>
-              <strong>Architecture:</strong> {mlMetrics?.architecture || "TF-IDF + MultinomialNB + L2-LogReg + CosineCentroid Ensemble"}
+            <p style={{ margin: 0, fontSize: 13.5, maxWidth: 820 }} className="prism-muted">
+              <strong>Architecture:</strong> {mlMetrics?.architecture || "TF-IDF + Balanced-NB + Class-Weighted LogReg + CosineCentroid + Ridge Trend"}
             </p>
           </div>
           <button className="btn-prism-glass" disabled={retraining} onClick={handleRetrain}>
-            <RefreshCw size={15} className={retraining ? "spin" : ""} />
-            {retraining ? "Retraining on Corpus..." : "Retrain ML Pipeline"}
+            <RefreshCw size={15} />
+            {retraining ? "Retraining on Corpus..." : "Retrain All 3 ML Models"}
           </button>
         </div>
 
         <div className="prism-grid-4" style={{ marginTop: 18 }}>
-          <div className="glass-card" style={{ padding: 16 }}>
-            <div style={{ fontSize: 12, color: "#64748b" }}>5-Fold CV Accuracy</div>
+          <div className="glass-subcard" style={{ padding: 16 }}>
+            <div style={{ fontSize: 12 }} className="prism-muted">Model 1: Topic CV Accuracy</div>
             <div style={{ fontSize: 28, fontWeight: 800, color: "#0071e3" }}>
               {ev ? `${(ev.accuracy * 100).toFixed(2)}%` : "—"}
             </div>
-            <div style={{ fontSize: 12, color: "#059669" }}>Stratified Cross-Validation</div>
-          </div>
-          <div className="glass-card" style={{ padding: 16 }}>
-            <div style={{ fontSize: 12, color: "#64748b" }}>Macro F1-Score</div>
-            <div style={{ fontSize: 28, fontWeight: 800, color: "#5856d6" }}>
-              {ev ? `${(ev.macroF1 * 100).toFixed(2)}%` : "—"}
+            <div style={{ fontSize: 12, color: "#10b981", fontWeight: 600 }}>
+              Macro-F1: {ev ? `${(ev.macroF1 * 100).toFixed(2)}%` : "—"}
             </div>
-            <div style={{ fontSize: 12, color: "#475569" }}>Across all 14 GATE 2027 classes</div>
           </div>
-          <div className="glass-card" style={{ padding: 16 }}>
-            <div style={{ fontSize: 12, color: "#64748b" }}>Training Corpus</div>
+          <div className="glass-subcard" style={{ padding: 16 }}>
+            <div style={{ fontSize: 12 }} className="prism-muted">Model 2: Marks (1m vs 2m) CV</div>
+            <div style={{ fontSize: 28, fontWeight: 800, color: "#6366f1" }}>
+              {marksModel?.cvAccuracy ? `${(marksModel.cvAccuracy * 100).toFixed(2)}%` : "—"}
+            </div>
+            <div style={{ fontSize: 12 }} className="prism-muted">
+              Trained on {marksModel?.samples ?? 0} digital Qs
+            </div>
+          </div>
+          <div className="glass-subcard" style={{ padding: 16 }}>
+            <div style={{ fontSize: 12 }} className="prism-muted">Training Corpus</div>
             <div style={{ fontSize: 28, fontWeight: 800 }}>
               {stats?.totalCorpusQuestions ?? "—"}
             </div>
-            <div style={{ fontSize: 12, color: "#475569" }}>
+            <div style={{ fontSize: 12 }} className="prism-muted">
               {stats?.highConfidenceTrainingSamples ?? 0} labeled + {stats?.syllabusAnchorSamples ?? 0} anchors
             </div>
           </div>
-          <div className="glass-card" style={{ padding: 16 }}>
-            <div style={{ fontSize: 12, color: "#64748b" }}>TF-IDF Vocabulary</div>
+          <div className="glass-subcard" style={{ padding: 16 }}>
+            <div style={{ fontSize: 12 }} className="prism-muted">TF-IDF Vocabulary</div>
             <div style={{ fontSize: 28, fontWeight: 800 }}>
               {stats?.vocabSize?.toLocaleString() ?? "—"}
             </div>
-            <div style={{ fontSize: 12, color: "#dc2626" }}>
+            <div style={{ fontSize: 12, color: "#ef4444", fontWeight: 600 }}>
               {stats?.outOfSyllabusFiltered ?? 0} out-of-syllabus rejected
             </div>
           </div>
         </div>
       </div>
 
+      {/* Interactive SVG Blueprint Chart + Score/AIR Rank Predictor */}
+      <AnalyticsCharts blueprint={mlMetrics?.blueprint2027 || []} />
+
       {/* Live Syllabus Boundary & Topic Classifier */}
       <div className="glass-card prism-edge" style={{ padding: 24 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
           <Sparkles size={18} color="#0071e3" />
           <h2 style={{ margin: 0, fontSize: 20 }}>
-            Live GATE 2027 Syllabus Boundary &amp; Topic Classifier
+            Live GATE 2027 Syllabus Boundary, Topic &amp; Marks Predictor
           </h2>
         </div>
-        <p style={{ margin: "0 0 12px", fontSize: 13.5, color: "#475569" }}>
-          Paste any question below to verify whether it falls strictly inside the official GATE 2027 CS/GA syllabus (and get ML section probabilities), or try an excluded topic (e.g., <em>"Calculate COCOMO effort and cyclomatic complexity"</em> or <em>"Explain RSA encryption"</em>).
+        <p style={{ margin: "0 0 12px", fontSize: 13.5 }} className="prism-muted">
+          Paste any question below to predict its GATE 2027 syllabus section, expected marks tier (1m vs 2m), and verify whether it passes the strict Out-of-Syllabus Gate.
         </p>
 
         <textarea
@@ -127,7 +137,7 @@ export default function MLLabView({ mlMetrics, onRetrained }) {
         <div style={{ display: "flex", gap: 10, marginTop: 10, flexWrap: "wrap" }}>
           <button className="btn-prism-primary" disabled={classifying} onClick={handleClassify}>
             <Cpu size={16} />
-            {classifying ? "Classifying..." : "Classify & Check Syllabus Boundary"}
+            {classifying ? "Predicting..." : "Predict Topic, Marks & Syllabus Gate"}
           </button>
           <button
             className="btn-prism-glass btn-prism-sm"
@@ -149,13 +159,11 @@ export default function MLLabView({ mlMetrics, onRetrained }) {
 
         {prediction && !prediction.error && (
           <div
-            className="glass-card"
+            className="glass-subcard"
             style={{
               marginTop: 16,
               padding: 18,
-              background: prediction.inSyllabus
-                ? "rgba(236, 253, 245, 0.78)"
-                : "rgba(254, 242, 242, 0.85)",
+              borderColor: prediction.inSyllabus ? "rgba(16,185,129,0.45)" : "rgba(239,68,68,0.45)",
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
@@ -174,9 +182,14 @@ export default function MLLabView({ mlMetrics, onRetrained }) {
               <span className="prism-tag blue">
                 Confidence: {(prediction.confidence * 100).toFixed(1)}%
               </span>
+              {prediction.predictedMarks && (
+                <span className="prism-tag amber">
+                  <Gauge size={13} /> Est. {prediction.predictedMarks}-Mark Tier
+                </span>
+              )}
             </div>
             {prediction.outOfSyllabusReason && (
-              <div style={{ marginTop: 8, color: "#991b1b", fontSize: 13.5, fontWeight: 600 }}>
+              <div style={{ marginTop: 8, color: "#ef4444", fontSize: 13.5, fontWeight: 600 }}>
                 Boundary Gate Reason: {prediction.outOfSyllabusReason}
               </div>
             )}
@@ -196,7 +209,7 @@ export default function MLLabView({ mlMetrics, onRetrained }) {
         <div className="glass-card" style={{ padding: 22 }}>
           <h3 style={{ margin: "0 0 12px", display: "flex", alignItems: "center", gap: 8 }}>
             <Activity size={18} color="#0071e3" />
-            GATE 2027 Predicted Blueprint (25-Year Trend)
+            GATE 2027 Predicted Blueprint (Ridge Trend)
           </h3>
           <div className="prism-table-wrap">
             <table className="prism-table">
@@ -278,10 +291,10 @@ export default function MLLabView({ mlMetrics, onRetrained }) {
                       const intensity = val / maxCell;
                       const isDiag = rIdx === cIdx;
                       const bg = isDiag
-                        ? `rgba(16, 185, 129, ${0.12 + intensity * 0.72})`
+                        ? `rgba(16, 185, 129, ${0.14 + intensity * 0.72})`
                         : val > 0
-                        ? `rgba(239, 68, 68, ${0.12 + intensity * 0.5})`
-                        : "rgba(255,255,255,0.45)";
+                        ? `rgba(239, 68, 68, ${0.14 + intensity * 0.52})`
+                        : "transparent";
                       return (
                         <td
                           key={cIdx}

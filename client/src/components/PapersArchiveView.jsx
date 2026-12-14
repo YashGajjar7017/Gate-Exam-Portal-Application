@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import {
+  Bookmark,
   FileCode2,
   FileText,
   MonitorPlay,
@@ -10,13 +11,23 @@ import {
 import { api } from "../api";
 import "../styles/paperSheet.css";
 
-export default function PapersArchiveView({ papers, onStartExam, loadingExam }) {
+export default function PapersArchiveView({
+  papers,
+  bookmarks = [],
+  onToggleBookmark,
+  onStartExam,
+  loadingExam,
+}) {
   const [selectedId, setSelectedId] = useState(papers?.[0]?.paperId || "2026_CS1");
   const [detail, setDetail] = useState(null);
-  const [viewMode, setViewMode] = useState("sheet"); // sheet | raw
+  const [viewMode, setViewMode] = useState("sheet");
   const [includeOut, setIncludeOut] = useState(false);
   const [search, setSearch] = useState("");
+  const [qTypeFilter, setQTypeFilter] = useState("ALL");
+  const [diffFilter, setDiffFilter] = useState("ALL");
   const [loading, setLoading] = useState(false);
+
+  const bookmarkSet = new Set(bookmarks.map((b) => b.qid));
 
   useEffect(() => {
     if (papers?.length && !papers.some((p) => p.paperId === selectedId)) {
@@ -43,6 +54,8 @@ export default function PapersArchiveView({ papers, onStartExam, loadingExam }) 
   }, [selectedId, includeOut]);
 
   const filteredQuestions = (detail?.questions || []).filter((q) => {
+    if (qTypeFilter !== "ALL" && q.qType !== qTypeFilter) return false;
+    if (diffFilter !== "ALL" && q.difficulty !== diffFilter) return false;
     if (!search.trim()) return true;
     const s = search.toLowerCase();
     return (
@@ -65,8 +78,8 @@ export default function PapersArchiveView({ papers, onStartExam, loadingExam }) 
             <h1 style={{ margin: "8px 0 4px", fontSize: 24 }}>
               Official Question Papers Reader (Paper-Style CSS)
             </h1>
-            <p style={{ margin: 0, fontSize: 13.5, color: "#475569" }}>
-              Select any paper from <code>Gate_Papers_Download</code> (2007–2026) to read in academic booklet styling, view extracted text, or launch in Original CBT Center.
+            <p style={{ margin: 0, fontSize: 13.5 }} className="prism-muted">
+              Select any paper from <code>Gate_Papers_Download</code> (2007–2026) to read in academic booklet styling, bookmark questions, or launch in Original CBT Center.
             </p>
           </div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
@@ -85,45 +98,70 @@ export default function PapersArchiveView({ papers, onStartExam, loadingExam }) 
         </div>
 
         {/* Paper Selector Chips */}
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 16 }}>
+        <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 16 }}>
           {(papers || []).map((p) => (
             <button
               key={p.paperId}
               className={`prism-pill ${selectedId === p.paperId ? "active" : ""}`}
               style={{
-                border: "1px solid rgba(148,163,184,0.3)",
+                border: "1px solid var(--glass-border)",
                 background:
                   selectedId === p.paperId
                     ? "linear-gradient(135deg, #0071e3, #4f46e5)"
-                    : "rgba(255,255,255,0.68)",
+                    : "var(--glass-surface-subtle)",
               }}
               onClick={() => setSelectedId(p.paperId)}
             >
-              {p.paperId.replace("_", " ")} ({p.inSyllabusCount || p.questionCount} Qs)
+              {p.paperId.replace("_", " ")} ({p.inSyllabusCount || p.questionCount})
             </button>
           ))}
         </div>
 
-        {/* Sub-toolbar */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, marginTop: 16 }}>
-          <div style={{ display: "flex", gap: 10, alignItems: "center", flex: 1, minWidth: 240 }}>
-            <div style={{ position: "relative", flex: 1, maxWidth: 360 }}>
-              <Search size={15} style={{ position: "absolute", left: 12, top: 12, color: "#64748b" }} />
+        {/* Filters & View Switch */}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginTop: 16 }}>
+          <div style={{ display: "flex", gap: 8, alignItems: "center", flex: 1, flexWrap: "wrap" }}>
+            <div style={{ position: "relative", minWidth: 210, flex: "1 1 220px", maxWidth: 320 }}>
+              <Search size={15} style={{ position: "absolute", left: 12, top: 12, opacity: 0.6 }} />
               <input
                 className="prism-input"
                 style={{ paddingLeft: 34 }}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search question text or syllabus topic..."
+                placeholder="Search stem or syllabus topic..."
               />
             </div>
-            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, cursor: "pointer" }}>
+
+            <select
+              className="prism-select"
+              style={{ width: "auto" }}
+              value={qTypeFilter}
+              onChange={(e) => setQTypeFilter(e.target.value)}
+            >
+              <option value="ALL">All Types</option>
+              <option value="MCQ">MCQ</option>
+              <option value="MSQ">MSQ</option>
+              <option value="NAT">NAT</option>
+            </select>
+
+            <select
+              className="prism-select"
+              style={{ width: "auto" }}
+              value={diffFilter}
+              onChange={(e) => setDiffFilter(e.target.value)}
+            >
+              <option value="ALL">All Difficulty</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12.5, cursor: "pointer" }}>
               <input
                 type="checkbox"
                 checked={includeOut}
                 onChange={(e) => setIncludeOut(e.target.checked)}
               />
-              Show Out-of-Syllabus Filtered
+              Show Out-of-Syllabus
             </label>
           </div>
 
@@ -151,7 +189,7 @@ export default function PapersArchiveView({ papers, onStartExam, loadingExam }) 
         </div>
       ) : viewMode === "raw" ? (
         <div className="glass-card" style={{ padding: 24 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 12 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 12, flexWrap: "wrap", gap: 8 }}>
             <strong>Extracted Plain Text: data/extracted_papers/{selectedId}.txt</strong>
             <span className="prism-tag">
               Method: {detail?.paper?.extractionMethod} • {detail?.paper?.textChars?.toLocaleString()} chars
@@ -165,7 +203,7 @@ export default function PapersArchiveView({ papers, onStartExam, loadingExam }) 
             <h2>
               GATE {detail?.paper?.year} — Computer Science &amp; Information Technology ({detail?.paper?.session})
             </h2>
-            <div style={{ fontSize: 13.5, color: "#334155" }}>
+            <div style={{ fontSize: 13.5, opacity: 0.85 }}>
               Question Booklet &amp; ML Syllabus-Aligned Archive
             </div>
             <div className="paper-sheet-meta">
@@ -176,7 +214,7 @@ export default function PapersArchiveView({ papers, onStartExam, loadingExam }) 
           </div>
 
           {filteredQuestions.length === 0 && (
-            <div style={{ padding: 24, textAlign: "center", color: "#64748b" }}>
+            <div style={{ padding: 24, textAlign: "center" }} className="prism-muted">
               No parsed questions matched this filter. Switch to "Extracted .TXT" tab to inspect raw OCR/PDF text.
             </div>
           )}
@@ -185,7 +223,12 @@ export default function PapersArchiveView({ papers, onStartExam, loadingExam }) 
             <>
               <div className="paper-section-banner">Section A: General Aptitude (GA)</div>
               {gaQs.map((q) => (
-                <PaperQuestionRow key={q.qid} q={q} />
+                <PaperQuestionRow
+                  key={q.qid}
+                  q={q}
+                  bookmarked={bookmarkSet.has(q.qid)}
+                  onToggleBookmark={onToggleBookmark}
+                />
               ))}
             </>
           )}
@@ -196,7 +239,12 @@ export default function PapersArchiveView({ papers, onStartExam, loadingExam }) 
                 Section B: Computer Science &amp; Information Technology (CS)
               </div>
               {csQs.map((q) => (
-                <PaperQuestionRow key={q.qid} q={q} />
+                <PaperQuestionRow
+                  key={q.qid}
+                  q={q}
+                  bookmarked={bookmarkSet.has(q.qid)}
+                  onToggleBookmark={onToggleBookmark}
+                />
               ))}
             </>
           )}
@@ -206,13 +254,13 @@ export default function PapersArchiveView({ papers, onStartExam, loadingExam }) 
   );
 }
 
-function PaperQuestionRow({ q }) {
+function PaperQuestionRow({ q, bookmarked, onToggleBookmark }) {
   const opts = q.options || {};
   return (
     <div className="paper-question-block">
       <div className="paper-q-header">
         <span className="paper-q-num">
-          Q.{q.qNum} <span style={{ fontWeight: 500, fontSize: 12.5, color: "#475569" }}>({q.qType} • {q.marks} Mark{q.marks > 1 ? "s" : ""})</span>
+          Q.{q.qNum} <span style={{ fontWeight: 500, fontSize: 12.5, opacity: 0.75 }}>({q.qType} • {q.marks} Mark{q.marks > 1 ? "s" : ""})</span>
         </span>
         <div className="paper-q-badges">
           <span className="paper-q-badge syl">
@@ -223,6 +271,19 @@ function PaperQuestionRow({ q }) {
           {!q.inSyllabus && (
             <span className="paper-q-badge oos">OUT OF 2027 SYLLABUS</span>
           )}
+          <button
+            className="paper-q-badge no-print"
+            style={{
+              cursor: "pointer",
+              background: bookmarked ? "#fef3c7" : undefined,
+              color: bookmarked ? "#b45309" : undefined,
+            }}
+            onClick={() => onToggleBookmark && onToggleBookmark(q)}
+            title="Bookmark for revision"
+          >
+            <Bookmark size={11} style={{ verticalAlign: "middle", marginRight: 3 }} />
+            {bookmarked ? "Saved" : "Save"}
+          </button>
         </div>
       </div>
 

@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Sparkles,
   Target,
+  Zap,
 } from "lucide-react";
 
 const PREP_PROCEDURE = [
@@ -33,8 +34,8 @@ const PREP_PROCEDURE = [
     duration: "Weeks 2–14",
     summary:
       "Follow dependency order: (1) Discrete Math & C/Data Structures -> (2) Algorithms & Theory of Computation -> (3) Digital Logic & COA -> (4) OS, Databases & Computer Networks -> (5) Compiler Design, Linear Algebra, Calculus, Probability & GA.",
-    actionLabel: "Practice Section Drills",
-    tab: "syllabus",
+    actionLabel: "Open Formula Vault",
+    tab: "vault",
   },
   {
     id: "step-3",
@@ -52,7 +53,7 @@ const PREP_PROCEDURE = [
     title: "ML Weightage Calibration & Weak-Topic Repair",
     duration: "Weeks 21–24",
     summary:
-      "Inspect the trained ML ensemble's 2027 marks predictor (Engg Math ~13m, OS ~9m, C/DS ~10m, COA/Algo/TOC/DBMS/CN ~8m each) and test doubtful questions through the Out-of-Syllabus Gate.",
+      "Inspect the trained ML ensemble's 2027 marks predictor, test doubtful questions through the Out-of-Syllabus Gate, and simulate your AIR score target.",
     actionLabel: "Open ML Lab",
     tab: "ml",
   },
@@ -92,18 +93,18 @@ export default function HomePage({
     : 0;
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       {/* Hero Launchpad */}
-      <div className="glass-card prism-edge" style={{ padding: "28px 30px" }}>
+      <div className="glass-card prism-edge" style={{ padding: "26px 28px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 24, flexWrap: "wrap" }}>
-          <div style={{ maxWidth: 740 }}>
+          <div style={{ flex: "1 1 540px", minWidth: 0 }}>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
               <span className="prism-tag blue">
                 <ShieldCheck size={14} /> GATE 2027 Official Syllabus Locked
               </span>
               <span className="prism-tag purple">
                 <Brain size={14} /> ML Accuracy:{" "}
-                {health?.mlAccuracy ? `${(health.mlAccuracy * 100).toFixed(1)}%` : "Training Ready"}
+                {health?.mlAccuracy ? `${(health.mlAccuracy * 100).toFixed(1)}%` : "Ready"}
               </span>
               <span className="prism-tag green">
                 <FileSpreadsheet size={14} /> {health?.counts?.papers ?? 24} Papers (2007–2026)
@@ -112,27 +113,27 @@ export default function HomePage({
             <h1
               style={{
                 margin: "0 0 10px",
-                fontSize: "clamp(26px, 3.2vw, 36px)",
+                fontSize: "clamp(24px, 3vw, 34px)",
                 letterSpacing: "-0.03em",
                 lineHeight: 1.15,
               }}
             >
               GATE 2027 Exam Center &amp; ML Preparation Studio
             </h1>
-            <p style={{ margin: "0 0 18px", color: "#475569", fontSize: 15, lineHeight: 1.6 }}>
+            <p style={{ margin: "0 0 18px", fontSize: 14.5, lineHeight: 1.6 }} className="prism-muted">
               Practice inside a pixel-authentic <strong>IIT Madras GATE 2027 CBT Exam Center</strong>{" "}
               (with official Virtual Scientific Calculator, NAT Keypad &amp; 5-State Question Palette),
-              powered by an ensemble ML model trained on your 25-year PDF archive converted to text—strictly
+              powered by 3 trained ML models on your 25-year PDF archive converted to text—strictly
               bounded so <strong>nothing outside the official GATE 2027 syllabus</strong> is ever asked.
             </p>
 
-            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
               <button
                 className="btn-prism-primary"
                 disabled={loadingExam}
                 onClick={() => onStartExam({ mode: "ml-mock-2027" })}
               >
-                <MonitorPlay size={17} />
+                <MonitorPlay size={16} />
                 {loadingExam ? "Preparing Exam Center..." : "Launch Full 65-Q GATE 2027 CBT Mock"}
               </button>
               <button
@@ -140,27 +141,23 @@ export default function HomePage({
                 disabled={loadingExam}
                 onClick={() => onStartExam({ mode: "verified-mock" })}
               >
-                <Play size={16} />
-                Starter Keyed &amp; Explained Mock (21 Qs)
+                <Play size={15} />
+                Starter Keyed &amp; Explained Mock
+              </button>
+              <button className="btn-prism-glass" onClick={() => onNavigate("vault")}>
+                <Zap size={15} />
+                Formula Vault &amp; 5-Min Blitz
               </button>
               <button className="btn-prism-glass" onClick={() => onNavigate("papers")}>
-                <BookOpen size={16} />
-                25-Year Papers Sheet View
+                <BookOpen size={15} />
+                25-Year Papers
               </button>
             </div>
           </div>
 
           {/* Candidate Profile & Readiness Card */}
-          <div
-            className="glass-card"
-            style={{
-              padding: 18,
-              minWidth: 270,
-              flex: "0 1 300px",
-              background: "rgba(255,255,255,0.68)",
-            }}
-          >
-            <div style={{ fontSize: 12, fontWeight: 700, color: "#64748b", textTransform: "uppercase" }}>
+          <div className="glass-subcard" style={{ padding: 18, flex: "0 1 290px", minWidth: 250 }}>
+            <div style={{ fontSize: 11.5, fontWeight: 700, textTransform: "uppercase" }} className="prism-muted">
               Candidate Profile
             </div>
             <input
@@ -192,62 +189,64 @@ export default function HomePage({
       <div className="prism-grid-4">
         <div className="glass-card glass-card-hover" style={{ padding: 18 }}>
           <div style={{ display: "flex", justifyContent: "space-between", color: "#0071e3" }}>
-            <span style={{ fontSize: 12.5, fontWeight: 700, color: "#64748b" }}>In-Syllabus Questions</span>
+            <span style={{ fontSize: 12.5, fontWeight: 700 }} className="prism-muted">In-Syllabus Questions</span>
             <Target size={18} />
           </div>
-          <div style={{ fontSize: 28, fontWeight: 800, margin: "6px 0 2px" }}>
+          <div style={{ fontSize: 27, fontWeight: 800, margin: "6px 0 2px" }}>
             {health?.counts?.inSyllabusQuestions ?? "—"}
           </div>
-          <div style={{ fontSize: 12, color: "#059669" }}>
+          <div style={{ fontSize: 12, color: "#10b981", fontWeight: 600 }}>
             {health?.counts?.outOfSyllabusFiltered ?? 0} out-of-syllabus filtered out
           </div>
         </div>
 
         <div className="glass-card glass-card-hover" style={{ padding: 18 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", color: "#5856d6" }}>
-            <span style={{ fontSize: 12.5, fontWeight: 700, color: "#64748b" }}>Exam Structure</span>
+          <div style={{ display: "flex", justifyContent: "space-between", color: "#6366f1" }}>
+            <span style={{ fontSize: 12.5, fontWeight: 700 }} className="prism-muted">Exam Structure</span>
             <Clock size={18} />
           </div>
-          <div style={{ fontSize: 28, fontWeight: 800, margin: "6px 0 2px" }}>65 Qs / 180m</div>
-          <div style={{ fontSize: 12, color: "#475569" }}>GA: 15 Marks + CS: 85 Marks = 100</div>
+          <div style={{ fontSize: 27, fontWeight: 800, margin: "6px 0 2px" }}>65 Qs / 180m</div>
+          <div style={{ fontSize: 12 }} className="prism-muted">GA: 15 Marks + CS: 85 Marks = 100</div>
         </div>
 
         <div className="glass-card glass-card-hover" style={{ padding: 18 }}>
           <div style={{ display: "flex", justifyContent: "space-between", color: "#0ea5e9" }}>
-            <span style={{ fontSize: 12.5, fontWeight: 700, color: "#64748b" }}>ML Ensemble CV Acc</span>
+            <span style={{ fontSize: 12.5, fontWeight: 700 }} className="prism-muted">ML Ensemble CV Acc</span>
             <Cpu size={18} />
           </div>
-          <div style={{ fontSize: 28, fontWeight: 800, margin: "6px 0 2px" }}>
+          <div style={{ fontSize: 27, fontWeight: 800, margin: "6px 0 2px" }}>
             {health?.mlAccuracy ? `${(health.mlAccuracy * 100).toFixed(1)}%` : "—"}
           </div>
-          <div style={{ fontSize: 12, color: "#475569" }}>
+          <div style={{ fontSize: 12 }} className="prism-muted">
             Macro-F1: {health?.mlMacroF1 ? `${(health.mlMacroF1 * 100).toFixed(1)}%` : "—"}
           </div>
         </div>
 
         <div className="glass-card glass-card-hover" style={{ padding: 18 }}>
           <div style={{ display: "flex", justifyContent: "space-between", color: "#10b981" }}>
-            <span style={{ fontSize: 12.5, fontWeight: 700, color: "#64748b" }}>Mock Attempts Saved</span>
+            <span style={{ fontSize: 12.5, fontWeight: 700 }} className="prism-muted">Mock Attempts Saved</span>
             <Award size={18} />
           </div>
-          <div style={{ fontSize: 28, fontWeight: 800, margin: "6px 0 2px" }}>
+          <div style={{ fontSize: 27, fontWeight: 800, margin: "6px 0 2px" }}>
             {history?.length ?? 0}
           </div>
-          <div style={{ fontSize: 12, color: "#475569" }}>Persisted in MongoDB ({health?.db?.mode || "mongodb"})</div>
+          <div style={{ fontSize: 12 }} className="prism-muted">
+            Persisted in MongoDB ({health?.db?.mode || "mongodb"})
+          </div>
         </div>
       </div>
 
       {/* SECTION A: Step-by-Step GATE Preparation Procedure */}
-      <div className="glass-card prism-edge" style={{ padding: 26 }}>
+      <div className="glass-card prism-edge" style={{ padding: 24 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 16 }}>
           <div>
             <span className="prism-tag purple">
               <Sparkles size={13} /> Preparation Procedure
             </span>
-            <h2 style={{ margin: "8px 0 2px", fontSize: 22 }}>
+            <h2 style={{ margin: "8px 0 2px", fontSize: 21 }}>
               How to Prepare for GATE 2027 (5-Phase Procedure)
             </h2>
-            <p style={{ margin: 0, color: "#475569", fontSize: 13.5 }}>
+            <p style={{ margin: 0, fontSize: 13.5 }} className="prism-muted">
               Follow this structured procedure from Syllabus Lock to Full-Length Original Center CBT Mocks. Check off each phase as you progress.
             </p>
           </div>
@@ -260,18 +259,18 @@ export default function HomePage({
             return (
               <div
                 key={step.id}
-                className="glass-card"
+                className="glass-subcard"
                 style={{
-                  padding: "14px 18px",
+                  padding: "14px 16px",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
                   gap: 16,
                   flexWrap: "wrap",
-                  background: done ? "rgba(236, 253, 245, 0.72)" : "rgba(255, 255, 255, 0.62)",
+                  borderColor: done ? "rgba(16, 185, 129, 0.45)" : undefined,
                 }}
               >
-                <div style={{ display: "flex", alignItems: "flex-start", gap: 14, flex: 1, minWidth: 280 }}>
+                <div style={{ display: "flex", alignItems: "flex-start", gap: 12, flex: 1, minWidth: 260 }}>
                   <button
                     onClick={() => onToggleStep(step.id)}
                     style={{
@@ -279,22 +278,22 @@ export default function HomePage({
                       border: "none",
                       cursor: "pointer",
                       padding: 2,
-                      color: done ? "#059669" : "#94a3b8",
+                      color: done ? "#10b981" : "var(--prism-muted)",
                       marginTop: 2,
                     }}
                     title="Mark phase complete"
                   >
-                    {done ? <CheckCircle2 size={22} /> : <Circle size={22} />}
+                    {done ? <CheckCircle2 size={21} /> : <Circle size={21} />}
                   </button>
                   <div>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                       <span className="prism-tag blue">{step.phase}</span>
                       <span className="prism-tag">{step.duration}</span>
-                      <strong style={{ fontSize: 15, textDecoration: done ? "line-through" : "none" }}>
+                      <strong style={{ fontSize: 14.5, textDecoration: done ? "line-through" : "none" }}>
                         {step.title}
                       </strong>
                     </div>
-                    <p style={{ margin: "6px 0 0", fontSize: 13.5, color: "#475569", lineHeight: 1.5 }}>
+                    <p style={{ margin: "6px 0 0", fontSize: 13.5, lineHeight: 1.5 }} className="prism-muted">
                       {step.summary}
                     </p>
                   </div>
@@ -316,15 +315,15 @@ export default function HomePage({
         </div>
       </div>
 
-      {/* SECTION B: Complete GATE 2027 Contents Directory (GA + CS) */}
-      <div className="glass-card prism-edge" style={{ padding: 26 }}>
+      {/* SECTION B: Complete GATE 2027 Contents Directory */}
+      <div className="glass-card prism-edge" style={{ padding: 24 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 16 }}>
           <div>
             <span className="prism-tag blue">Complete Contents &amp; Weightage</span>
-            <h2 style={{ margin: "8px 0 2px", fontSize: 22 }}>
+            <h2 style={{ margin: "8px 0 2px", fontSize: 21 }}>
               GATE 2027 Official Subject Contents (100 Marks Blueprint)
             </h2>
-            <p style={{ margin: 0, color: "#475569", fontSize: 13.5 }}>
+            <p style={{ margin: 0, fontSize: 13.5 }} className="prism-muted">
               Every subject from the official GATE 2027 CS &amp; GA syllabus PDFs with ML-predicted 2027 weightage and instant Section Drill launch.
             </p>
           </div>
@@ -341,7 +340,7 @@ export default function HomePage({
                 <th>Code</th>
                 <th>Subject / Section Content</th>
                 <th>Key Syllabus Topics</th>
-                <th>Target Marks</th>
+                <th>Target</th>
                 <th>ML 2027 Forecast</th>
                 <th>Practice</th>
               </tr>
@@ -359,7 +358,7 @@ export default function HomePage({
                           background: "transparent",
                           border: "none",
                           cursor: "pointer",
-                          color: checked ? "#059669" : "#94a3b8",
+                          color: checked ? "#10b981" : "var(--prism-muted)",
                         }}
                       >
                         {checked ? <CheckCircle2 size={18} /> : <Circle size={18} />}
@@ -371,14 +370,14 @@ export default function HomePage({
                       </span>
                     </td>
                     <td><strong>{sec.title}</strong></td>
-                    <td style={{ maxWidth: 380, color: "#475569", fontSize: 12.5 }}>
-                      {sec.officialDescription?.slice(0, 115)}
-                      {sec.officialDescription?.length > 115 ? "..." : ""}
+                    <td style={{ maxWidth: 360, fontSize: 12.5 }} className="prism-muted">
+                      {sec.officialDescription?.slice(0, 110)}
+                      {sec.officialDescription?.length > 110 ? "..." : ""}
                     </td>
-                    <td><strong>{sec.avgMarks}</strong></td>
+                    <td><strong>{sec.avgMarks}m</strong></td>
                     <td>
                       <span className="prism-tag purple">
-                        {bp ? `${bp.mlPredicted2027Marks} marks` : `${sec.avgMarks} marks`}
+                        {bp ? `${bp.mlPredicted2027Marks}m` : `${sec.avgMarks}m`}
                       </span>
                     </td>
                     <td>

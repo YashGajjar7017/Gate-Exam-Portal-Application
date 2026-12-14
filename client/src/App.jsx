@@ -1,22 +1,33 @@
 import React, { useEffect, useState } from "react";
 import {
-  BookOpen,
   Brain,
   FileText,
   Home,
   MonitorPlay,
+  Moon,
   ShieldCheck,
+  Sun,
+  Zap,
 } from "lucide-react";
 import { api } from "./api";
 import HomePage from "./components/HomePage";
 import SyllabusView from "./components/SyllabusView";
 import PapersArchiveView from "./components/PapersArchiveView";
 import MLLabView from "./components/MLLabView";
+import VaultAndBlitzView from "./components/VaultAndBlitzView";
 import ExamCenterView from "./components/ExamCenterView";
 import "./styles/glassPrism.css";
 
 export default function App() {
-  const [tab, setTab] = useState("home"); // home | syllabus | papers | ml
+  const [tab, setTab] = useState("home"); // home | syllabus | papers | ml | vault
+  const [theme, setTheme] = useState(() => localStorage.getItem("gate_theme") || "light");
+  const [bookmarks, setBookmarks] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("gate_bookmarks") || "[]");
+    } catch {
+      return [];
+    }
+  });
   const [health, setHealth] = useState(null);
   const [syllabus, setSyllabus] = useState(null);
   const [papers, setPapers] = useState([]);
@@ -30,6 +41,15 @@ export default function App() {
   const [activeAttempt, setActiveAttempt] = useState(null);
   const [loadingExam, setLoadingExam] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("gate_theme", theme);
+  }, [theme]);
+
+  useEffect(() => {
+    localStorage.setItem("gate_bookmarks", JSON.stringify(bookmarks));
+  }, [bookmarks]);
 
   const loadAll = async () => {
     try {
@@ -79,6 +99,14 @@ export default function App() {
     await api.saveProgress({ candidateName }).catch(() => {});
   };
 
+  const handleToggleBookmark = (q) => {
+    setBookmarks((prev) =>
+      prev.some((b) => b.qid === q.qid)
+        ? prev.filter((b) => b.qid !== q.qid)
+        : [q, ...prev]
+    );
+  };
+
   const handleStartExam = async (config) => {
     setLoadingExam(true);
     setErrorMsg("");
@@ -112,6 +140,7 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  // When inside GATE Paper Exam Center: NO app static bar is shown — pure authentic exam screen
   if (activeAttempt) {
     return (
       <ExamCenterView
@@ -129,57 +158,71 @@ export default function App() {
       <div className="prism-orb prism-orb-1" />
       <div className="prism-orb prism-orb-2" />
 
-      {/* Floating Apple Glass Prism Dock */}
-      <div style={{ padding: "14px 22px 0" }}>
-        <nav className="prism-navbar">
-          <div className="prism-brand">
-            <div className="prism-brand-badge">G27</div>
-            <div>
-              <div>GATE 2027 Prep Studio</div>
-              <div style={{ fontSize: 11, color: "#64748b", fontWeight: 500 }}>
-                IIT Madras • CS &amp; GA CBT Simulator
-              </div>
+      {/* Fixed Static App Bar (ONLY in App Studio, never inside GATE Exam Center) */}
+      <header className="prism-static-bar no-print">
+        <div className="prism-brand">
+          <div className="prism-brand-badge">G27</div>
+          <div>
+            <div>GATE 2027 Prep Studio</div>
+            <div style={{ fontSize: 10.5 }} className="prism-muted">
+              IIT Madras • CS &amp; GA
             </div>
           </div>
+        </div>
 
-          <div className="prism-nav-pills">
-            <button
-              className={`prism-pill ${tab === "home" ? "active" : ""}`}
-              onClick={() => setTab("home")}
-            >
-              <Home size={14} /> Home &amp; Procedure
-            </button>
-            <button
-              className={`prism-pill ${tab === "syllabus" ? "active" : ""}`}
-              onClick={() => setTab("syllabus")}
-            >
-              <ShieldCheck size={14} /> 2027 Syllabus
-            </button>
-            <button
-              className={`prism-pill ${tab === "papers" ? "active" : ""}`}
-              onClick={() => setTab("papers")}
-            >
-              <FileText size={14} /> 25-Year Papers
-            </button>
-            <button
-              className={`prism-pill ${tab === "ml" ? "active" : ""}`}
-              onClick={() => setTab("ml")}
-            >
-              <Brain size={14} /> ML Model &amp; Trends
-            </button>
-          </div>
+        <nav className="prism-nav-pills">
+          <button
+            className={`prism-pill ${tab === "home" ? "active" : ""}`}
+            onClick={() => setTab("home")}
+          >
+            <Home size={14} /> Home
+          </button>
+          <button
+            className={`prism-pill ${tab === "syllabus" ? "active" : ""}`}
+            onClick={() => setTab("syllabus")}
+          >
+            <ShieldCheck size={14} /> Syllabus
+          </button>
+          <button
+            className={`prism-pill ${tab === "papers" ? "active" : ""}`}
+            onClick={() => setTab("papers")}
+          >
+            <FileText size={14} /> 25-Yr Papers
+          </button>
+          <button
+            className={`prism-pill ${tab === "ml" ? "active" : ""}`}
+            onClick={() => setTab("ml")}
+          >
+            <Brain size={14} /> ML &amp; Rank
+          </button>
+          <button
+            className={`prism-pill ${tab === "vault" ? "active" : ""}`}
+            onClick={() => setTab("vault")}
+          >
+            <Zap size={14} /> Vault &amp; Blitz
+          </button>
+        </nav>
+
+        <div className="prism-bar-actions">
+          <button
+            className="prism-theme-btn"
+            onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
+            title={theme === "dark" ? "Switch to Light Prism" : "Switch to Dark Prism"}
+          >
+            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
 
           <button
             className="btn-prism-primary"
-            style={{ padding: "8px 16px", fontSize: 13 }}
+            style={{ padding: "8px 15px", fontSize: 12.5 }}
             disabled={loadingExam}
             onClick={() => handleStartExam({ mode: "ml-mock-2027" })}
           >
-            <MonitorPlay size={15} />
+            <MonitorPlay size={14} />
             {loadingExam ? "Launching..." : "Exam Center"}
           </button>
-        </nav>
-      </div>
+        </div>
+      </header>
 
       <main className="prism-container">
         {errorMsg && (
@@ -188,8 +231,8 @@ export default function App() {
             style={{
               padding: "12px 18px",
               marginBottom: 18,
-              background: "rgba(254, 226, 226, 0.85)",
-              color: "#991b1b",
+              borderColor: "rgba(239,68,68,0.45)",
+              color: "#ef4444",
               fontWeight: 600,
             }}
           >
@@ -224,6 +267,8 @@ export default function App() {
         {tab === "papers" && (
           <PapersArchiveView
             papers={papers}
+            bookmarks={bookmarks}
+            onToggleBookmark={handleToggleBookmark}
             onStartExam={handleStartExam}
             loadingExam={loadingExam}
           />
@@ -231,6 +276,16 @@ export default function App() {
 
         {tab === "ml" && (
           <MLLabView mlMetrics={mlMetrics} onRetrained={loadAll} />
+        )}
+
+        {tab === "vault" && (
+          <VaultAndBlitzView
+            bookmarks={bookmarks}
+            onRemoveBookmark={(qid) =>
+              setBookmarks((prev) => prev.filter((b) => b.qid !== qid))
+            }
+            onClearBookmarks={() => setBookmarks([])}
+          />
         )}
       </main>
     </div>
