@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { Question } from "../models/schemas.js";
-import { DATA_DIR } from "../db.js";
+import { DATA_DIR, ensureFieldLoaded } from "../db.js";
 import { VERIFIED_GATE_QUESTIONS } from "./verifiedQuestions.js";
 
 function normalizeQuestionDoc(doc, idx, displaySection, forceMarks = null) {
@@ -16,7 +16,7 @@ function normalizeQuestionDoc(doc, idx, displaySection, forceMarks = null) {
   return {
     qid: doc.qid,
     displayNum: idx + 1,
-    section: displaySection || doc.section || "CS",
+    section: displaySection || doc.section || "CORE",
     paperId: doc.paperId,
     year: doc.year,
     qNum: doc.qNum,
@@ -27,8 +27,8 @@ function normalizeQuestionDoc(doc, idx, displaySection, forceMarks = null) {
     options: opts,
     answer: doc.answer || null,
     explanation: doc.explanation || null,
-    syllabusCode: doc.syllabusCode || "CS-1",
-    syllabusTitle: doc.syllabusTitle || "Computer Science",
+    syllabusCode: doc.syllabusCode || "CORE-1",
+    syllabusTitle: doc.syllabusTitle || "Technical Core",
     mlConfidence: doc.mlConfidence ?? 0.95,
     difficulty: doc.difficulty || "Medium",
     inSyllabus: doc.inSyllabus !== false,
@@ -44,75 +44,85 @@ function shuffle(arr) {
   return a;
 }
 
-export async function buildExamQuestions({ mode, paperId, syllabusCode }) {
+export async function buildExamQuestions({ field = "CS", mode, paperId, syllabusCode }) {
+  const f = String(field || "CS").toUpperCase();
+  await ensureFieldLoaded(f);
+
+  let fieldMeta = null;
+  try {
+    const multi = JSON.parse(await fs.readFile(path.join(DATA_DIR, "multi_field_ml_artifacts.json"), "utf-8"));
+    fieldMeta = multi.fields?.[f] || null;
+  } catch {
+    fieldMeta = null;
+  }
+  const fieldName = fieldMeta?.fieldName || f;
+
   if (mode === "verified-mock") {
     const ga = VERIFIED_GATE_QUESTIONS.filter((q) => q.section === "GA");
-    const cs = VERIFIED_GATE_QUESTIONS.filter((q) => q.section === "CS");
-    const combined = [...ga, ...cs].map((q, i) => normalizeQuestionDoc(q, i, q.section));
+    const core = VERIFIED_GATE_QUESTIONS.filter((q) => q.field === f);
+    const fallbackCore = core.length ? core : VERIFIED_GATE_QUESTIONS.filter((q) => q.field === "CS");
+    const combined = [
+      ...ga.map((q, i) => normalizeQuestionDoc(q, i, "GA")),
+      ...fallbackCore.map((q, i) => normalizeQuestionDoc(q, ga.length + i, "CORE")),
+    ];
     return {
-      title: "GATE 2027 Verified Starter Mock (Keyed + Explained)",
+      field: f,
+      fieldName,
+      title: `GATE 2027 ${f} Verified Starter Mock (Keyed + Explained)`,
       durationSeconds: 60 * 60,
       questions: combined,
     };
   }
 
   if (mode === "past-paper" && paperId) {
-    const docs = await Question.find({ paperId, inSyllabus: true })
-      .sort({ section: -1, qNum: 1 })
+    const docs = await Question.find({ field: f, paperId, inSyllabus: true })
+      .sort({ sectionGroup: -1, qNum: 1 })
       .lean();
-    // Put GA first (1..10), then CS (11..65) to match GATE 2027 center flow
-    const ga = docs.filter((d) => d.section === "GA").sort((a, b) => a.qNum - b.qNum);
-    const cs = docs.filter((d) => d.section === "CS").sort((a, b) => a.qNum - b.qNum);
-    const ordered = [...ga, ...cs];
-    const questions = ordered.map((d, idx) => normalizeQuestionDoc(d, idx, d.section));
+    const ga = docs.filter((d) => d.sectionGroup === "GA" || d.section === "GA").sort((a, b) => a.qNum - b.qNum);
+    const core = docs.filter((d) => d.sectionGroup !== "GA" && d.section !== "GA").sort((a, b) => a.qNum - b.qNum);
+    const ordered = [...ga, ...core];
+    const questions = ordered.map((d, idx) =>
+      normalizeQuestionDoc(d, idx, d.sectionGroup === "GA" || d.section === "GA" ? "GA" : "CORE")
+    );
     return {
-      title: `GATE ${paperId.replace("_", " ")} Official Archive Paper`,
+      field: f,
+      fieldName,
+      title: `GATE ${f} — ${paperId.replace("_", " ")} Official Paper`,
       durationSeconds: 180 * 60,
       questions,
     };
   }
 
   if (mode === "section-drill" && syllabusCode) {
-    const verified = VERIFIED_GATE_QUESTIONS.filter((q) => q.syllabusCode === syllabusCode);
-    const dbDocs = await Question.find({
-      syllabusCode,
-      inSyllabus: true,
-      mlConfidence: { $gte: 0.4 },
-    })
-      .sort({ year: -1 })
-      .limit(40)
-      .lean();
-
+    const isGa = syllabusCode.startsWith("GA-");
+    const verified = VERIFIED_GATE_QUESTIONS.filter(
+      (q) => q.syllabusCode === syllabusCode && (q.field === "ALL" || q.field === f)
+    );
+    const query = isGa
+      ? { field: f, syllabusCode, inSyllabus: true }
+      : { field: f, syllabusCode, inSyllabus: true };
+    const dbDocs = await Question.find(query).sort({ year: -1 }).limit(45).lean();
     const pool = [...verified, ...shuffle(dbDocs)].slice(0, 20);
-    const secType = syllabusCode.startsWith("GA-") ? "GA" : "CS";
+    const secType = isGa ? "GA" : "CORE";
     const questions = pool.map((d, idx) => normalizeQuestionDoc(d, idx, secType));
     return {
-      title: `GATE 2027 Section Drill: ${syllabusCode}`,
+      field: f,
+      fieldName,
+      title: `GATE 2027 ${f} Section Drill: ${syllabusCode}`,
       durationSeconds: Math.max(20, questions.length * 3) * 60,
       questions,
     };
   }
 
-  // Default: "ml-mock-2027" — Official 65-Question (100 Marks, 180 Min) ML-Blueprint Mock
-  // Strictly bounded to GATE 2027 Syllabus (inSyllabus: true)
-  let blueprint = null;
-  try {
-    const artTxt = await fs.readFile(path.join(DATA_DIR, "ml_model_artifacts.json"), "utf-8");
-    blueprint = JSON.parse(artTxt).blueprint2027;
-  } catch {
-    blueprint = null;
-  }
-
-  const allInSyllabus = await Question.find({
-    inSyllabus: true,
-    mlConfidence: { $gte: 0.35 },
-  }).lean();
+  // Default: "ml-mock-2027" — Official 65-Question (100 Marks, 180 Min) Field Paper Pattern Mock
+  const blueprint = fieldMeta?.blueprint2027 || null;
+  const allInSyllabus = await Question.find({ field: f, inSyllabus: true }).lean();
 
   const gaVerified = VERIFIED_GATE_QUESTIONS.filter((q) => q.section === "GA");
-  const gaPool = allInSyllabus.filter((q) => q.section === "GA");
-  const csPool = allInSyllabus.filter((q) => q.section === "CS");
+  const gaPool = allInSyllabus.filter((q) => q.sectionGroup === "GA" || q.section === "GA");
+  const corePool = allInSyllabus.filter((q) => q.sectionGroup !== "GA" && q.section !== "GA");
 
-  // Select 10 GA questions: 5x1-mark + 5x2-mark (prefer verified first, fill from recent papers)
+  // 10 GA Questions (5 x 1m + 5 x 2m)
   const ga1 = [
     ...gaVerified.filter((q) => q.marks === 1),
     ...shuffle(gaPool.filter((q) => q.marks === 1)),
@@ -125,58 +135,66 @@ export async function buildExamQuestions({ mode, paperId, syllabusCode }) {
     normalizeQuestionDoc(d, idx, "GA", idx < 5 ? 1 : 2)
   );
 
-  // Select 55 CS questions proportionally to ML-predicted 2027 blueprint (25x1m + 30x2m)
-  const csVerified = VERIFIED_GATE_QUESTIONS.filter((q) => q.section === "CS");
-  const chosenCS = [];
+  // 55 Core Questions proportional to Field's ML 2027 Blueprint (25 x 1m + 30 x 2m)
+  const coreVerified = VERIFIED_GATE_QUESTIONS.filter((q) => q.field === f);
+  const chosenCore = [];
   const usedIds = new Set();
 
-  for (const v of csVerified) {
-    if (chosenCS.length < 55) {
-      chosenCS.push(v);
+  for (const v of coreVerified) {
+    if (chosenCore.length < 55) {
+      chosenCore.push(v);
       usedIds.add(v.qid);
     }
   }
 
   if (blueprint) {
-    const csSections = blueprint.filter((b) => b.paper === "CS");
-    const totalPred = csSections.reduce((acc, s) => acc + (s.mlPredicted2027Marks || 8), 0) || 85;
-    for (const sec of csSections) {
+    const coreSections = blueprint.filter((b) => !b.code.startsWith("GA-"));
+    const totalPred = coreSections.reduce((acc, s) => acc + (s.mlPredicted2027Marks || 8), 0) || 85;
+    for (const sec of coreSections) {
       const targetCount = Math.max(2, Math.round(((sec.mlPredicted2027Marks || 8) / totalPred) * 55));
-      const candidates = shuffle(
-        csPool.filter((q) => q.syllabusCode === sec.code && !usedIds.has(q.qid))
-      );
-      let added = chosenCS.filter((q) => q.syllabusCode === sec.code).length;
+      const candidates = shuffle(corePool.filter((q) => q.syllabusCode === sec.code && !usedIds.has(q.qid)));
+      let added = chosenCore.filter((q) => q.syllabusCode === sec.code).length;
       for (const c of candidates) {
-        if (added >= targetCount || chosenCS.length >= 55) break;
-        chosenCS.push(c);
+        if (added >= targetCount || chosenCore.length >= 55) break;
+        chosenCore.push(c);
         usedIds.add(c.qid);
         added++;
       }
     }
   }
 
-  // Top up to 55 CS questions if any section had fewer parsed questions
-  if (chosenCS.length < 55) {
-    for (const c of shuffle(csPool)) {
-      if (chosenCS.length >= 55) break;
+  if (chosenCore.length < 55) {
+    for (const c of shuffle(corePool)) {
+      if (chosenCore.length >= 55) break;
       if (!usedIds.has(c.qid)) {
-        chosenCS.push(c);
+        chosenCore.push(c);
         usedIds.add(c.qid);
       }
     }
   }
 
-  // Arrange 25x1-mark then 30x2-mark
-  const cs1m = chosenCS.filter((q) => q.marks === 1);
-  const cs2m = chosenCS.filter((q) => q.marks === 2);
-  const csOrdered = [...cs1m, ...cs2m].slice(0, 55);
-  const selectedCS = csOrdered.map((d, idx) =>
-    normalizeQuestionDoc(d, selectedGA.length + idx, "CS", idx < 25 ? 1 : 2)
+  const c1m = chosenCore.filter((q) => q.marks === 1);
+  const c2m = chosenCore.filter((q) => q.marks === 2);
+  const coreOrdered = [...c1m, ...c2m, ...chosenCore].slice(0, 55);
+  // Deduplicate if coreOrdered pulled extras
+  const seenCore = new Set();
+  const finalCore = [];
+  for (const item of coreOrdered) {
+    if (!seenCore.has(item.qid)) {
+      seenCore.add(item.qid);
+      finalCore.push(item);
+    }
+  }
+
+  const selectedCore = finalCore.slice(0, 55).map((d, idx) =>
+    normalizeQuestionDoc(d, selectedGA.length + idx, "CORE", idx < 25 ? 1 : 2)
   );
 
-  const combined = [...selectedGA, ...selectedCS];
+  const combined = [...selectedGA, ...selectedCore];
   return {
-    title: "CS 1 Computer Science and Information Technology Mock (GATE 2027 ML Blueprint)",
+    field: f,
+    fieldName,
+    title: `${f} — ${fieldName} Mock (GATE 2027 Pattern & ML Blueprint)`,
     durationSeconds: 180 * 60,
     questions: combined,
   };
@@ -210,7 +228,6 @@ function checkAnswerCorrect(q, userResponse) {
       ? { status: "correct", delta: q.marks }
       : { status: "wrong", delta: 0 };
   }
-  // NAT
   const numVal = Number(String(userResponse).trim());
   if (Number.isNaN(numVal)) return { status: "wrong", delta: 0 };
   const rangeMatch = ansStr.match(/(-?\d+(?:\.\d+)?)\s+to\s+(-?\d+(?:\.\d+)?)/i);

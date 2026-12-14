@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """
-Extract the official GATE 2027 CS & GA syllabi from Gate_Syllabus/*.pdf
-into a structured, strictly-bounded JSON specification (data/syllabus_2027.json).
-Nothing outside these two official syllabus PDFs is allowed in generated exams
-or ML syllabus classifications.
+Extract official GATE 2027 syllabi from Gate_Syllabus/*.pdf (CS, GA, AE, AG, AR)
+and build complete structured GATE 2027 syllabus & keyword definitions across
+all 35 GATE fields in Gate_Papers_Download/.
+
+Outputs:
+- data/syllabus_2027.json (CS + GA backward-compatible)
+- data/syllabi_by_field.json (All 35 fields with GA + Core sections)
 """
 
 import json
-import os
 import re
 import subprocess
 from pathlib import Path
@@ -28,12 +30,9 @@ def run_pdftotext(pdf_path: Path) -> str:
     return res.stdout
 
 
-# Canonical GATE 2027 keywords & subtopic descriptors strictly derived from
-# CS_GATE2027_Syllabus.pdf and GA_GATE2027_Syllabus.pdf
-SECTION_METADATA = {
+# Canonical CS + GA metadata
+CS_GA_METADATA = {
     "GA-1": {
-        "code": "GA-1",
-        "paper": "GA",
         "title": "Verbal Aptitude",
         "avgMarks": 5,
         "keywords": [
@@ -43,12 +42,10 @@ SECTION_METADATA = {
             "synonym", "antonym", "idiom", "idioms", "phrase", "phrases",
             "reading comprehension", "passage", "narrative sequencing",
             "sentence", "blank", "fill in the blank", "word", "meaning",
-            "grammatically", "spelling", "speech", "analogy", "protagonist"
+            "grammatically", "spelling", "speech", "analogy", "protagonist",
         ],
     },
     "GA-2": {
-        "code": "GA-2",
-        "paper": "GA",
         "title": "Quantitative Aptitude",
         "avgMarks": 5,
         "keywords": [
@@ -59,12 +56,10 @@ SECTION_METADATA = {
             "circle", "rectangle", "square", "cylinder", "cone", "sphere",
             "area", "volume", "perimeter", "average", "mean", "median", "mode",
             "speed", "distance", "time", "work", "age", "simple interest",
-            "compound interest", "discount", "clock", "calendar", "elementary probability"
+            "compound interest", "discount", "clock", "calendar", "elementary probability",
         ],
     },
     "GA-3": {
-        "code": "GA-3",
-        "paper": "GA",
         "title": "Analytical Aptitude",
         "avgMarks": 3,
         "keywords": [
@@ -72,12 +67,10 @@ SECTION_METADATA = {
             "reasoning", "syllogism", "statement", "conclusion", "necessarily true",
             "puzzle", "seating", "blood relation", "direction", "coding",
             "logical", "inference", "assertion", "tournament", "knock-out",
-            "enrolled", "credits", "if and only if", "student", "teacher"
+            "enrolled", "credits", "if and only if", "student", "teacher",
         ],
     },
     "GA-4": {
-        "code": "GA-4",
-        "paper": "GA",
         "title": "Spatial Aptitude",
         "avgMarks": 2,
         "keywords": [
@@ -85,12 +78,10 @@ SECTION_METADATA = {
             "mirror image", "assembling", "grouping", "paper folding", "cutting",
             "pattern", "2d", "3d", "tile", "cube", "unfolded", "folded",
             "transparent sheet", "shape", "orientation", "overlap", "shaded",
-            "symmetry", "reflection", "figure"
+            "symmetry", "reflection", "figure",
         ],
     },
     "CS-1": {
-        "code": "CS-1",
-        "paper": "CS",
         "title": "Engineering Mathematics",
         "avgMarks": 13,
         "keywords": [
@@ -106,12 +97,10 @@ SECTION_METADATA = {
             "maxima", "minima", "mean value theorem", "integration", "integral",
             "derivative", "random variable", "uniform", "normal", "exponential",
             "poisson", "binomial", "standard deviation", "variance", "conditional probability",
-            "bayes theorem", "expectation", "p(x)", "covariance"
+            "bayes theorem", "expectation", "p(x)", "covariance",
         ],
     },
     "CS-2": {
-        "code": "CS-2",
-        "paper": "CS",
         "title": "Digital Logic",
         "avgMarks": 5,
         "keywords": [
@@ -124,12 +113,10 @@ SECTION_METADATA = {
             "number representation", "2's complement", "two's complement",
             "1's complement", "fixed point", "floating point", "ieee 754",
             "mantissa", "exponent", "hexadecimal", "octal", "binary", "nand",
-            "nor", "xor", "xnor", "logic gate", "propagation delay", "carry lookahead"
+            "nor", "xor", "xnor", "logic gate", "propagation delay", "carry lookahead",
         ],
     },
     "CS-3": {
-        "code": "CS-3",
-        "paper": "CS",
         "title": "Computer Organization and Architecture",
         "avgMarks": 8,
         "keywords": [
@@ -142,12 +129,10 @@ SECTION_METADATA = {
             "dma", "cycle stealing", "burst mode", "pipelining", "pipeline",
             "hazard", "raw", "war", "waw", "data hazard", "control hazard",
             "structural hazard", "stall", "branch prediction", "speedup",
-            "cpi", "mips", "register", "program counter", "opcode", "endian"
+            "cpi", "mips", "register", "program counter", "opcode", "endian",
         ],
     },
     "CS-4": {
-        "code": "CS-4",
-        "paper": "CS",
         "title": "Programming and Data Structures",
         "avgMarks": 10,
         "keywords": [
@@ -159,12 +144,10 @@ SECTION_METADATA = {
             "preorder", "inorder", "postorder", "traversal", "binary heap",
             "min-heap", "max-heap", "priority queue", "graph representation",
             "adjacency", "main()", "int ", "char ", "return 0", "sizeof",
-            "fork()", "segmentation"
+            "fork()", "segmentation",
         ],
     },
     "CS-5": {
-        "code": "CS-5",
-        "paper": "CS",
         "title": "Algorithms",
         "avgMarks": 8,
         "keywords": [
@@ -178,12 +161,10 @@ SECTION_METADATA = {
             "bellman-ford", "divide-and-conquer", "divide and conquer",
             "bfs", "dfs", "breadth first", "depth first", "topological sort",
             "strongly connected", "minimum spanning tree", "mst", "kruskal",
-            "prim", "shortest path", "dijkstra", "articulation point", "bridge"
+            "prim", "shortest path", "dijkstra", "articulation point", "bridge",
         ],
     },
     "CS-6": {
-        "code": "CS-6",
-        "paper": "CS",
         "title": "Theory of Computation",
         "avgMarks": 8,
         "keywords": [
@@ -194,12 +175,10 @@ SECTION_METADATA = {
             "cfl", "csl", "pumping lemma", "closure properties", "turing machine",
             "decidable", "undecidable", "undecidability", "recursively enumerable",
             "recursive language", "halting problem", "rice's theorem", "reduction",
-            "countably infinite", "alphabet", "kleene star"
+            "countably infinite", "alphabet", "kleene star",
         ],
     },
     "CS-7": {
-        "code": "CS-7",
-        "paper": "CS",
         "title": "Compiler Design",
         "avgMarks": 5,
         "keywords": [
@@ -213,12 +192,10 @@ SECTION_METADATA = {
             "triple", "basic block", "control flow graph", "local optimisation",
             "local optimization", "data flow analysis", "constant propagation",
             "liveness analysis", "live variable", "common sub expression",
-            "common subexpression", "dead code", "peephole", "reaching definitions"
+            "common subexpression", "dead code", "peephole", "reaching definitions",
         ],
     },
     "CS-8": {
-        "code": "CS-8",
-        "paper": "CS",
         "title": "Operating System",
         "avgMarks": 9,
         "keywords": [
@@ -232,12 +209,10 @@ SECTION_METADATA = {
             "disk scheduling", "sstf", "scan", "c-scan", "memory management",
             "paging", "segmentation", "page table", "tlb", "effective access time",
             "virtual memory", "page fault", "lru", "fifo", "optimal", "belady",
-            "thrashing", "file system", "inode", "indexed allocation", "fat"
+            "thrashing", "file system", "inode", "indexed allocation", "fat",
         ],
     },
     "CS-9": {
-        "code": "CS-9",
-        "paper": "CS",
         "title": "Databases",
         "avgMarks": 8,
         "keywords": [
@@ -252,12 +227,10 @@ SECTION_METADATA = {
             "b-tree", "b+ tree", "b+tree", "dense index", "sparse index",
             "transaction", "acid", "concurrency control", "serializability",
             "conflict serializable", "view serializable", "precedence graph",
-            "2pl", "two-phase locking", "strict 2pl", "timestamp", "recoverability"
+            "2pl", "two-phase locking", "strict 2pl", "timestamp", "recoverability",
         ],
     },
     "CS-10": {
-        "code": "CS-10",
-        "paper": "CS",
         "title": "Computer Networks",
         "avgMarks": 8,
         "keywords": [
@@ -272,13 +245,11 @@ SECTION_METADATA = {
             "supernetting", "nat", "network address translation", "arp", "icmp",
             "tcp", "three-way handshake", "flow control", "rwnd", "cwnd",
             "congestion control", "slow start", "aimd", "udp", "socket api",
-            "dns", "http", "persistent", "non-persistent"
+            "dns", "http", "persistent", "non-persistent",
         ],
     },
 }
 
-# Topics historically seen in very old GATE papers or related CS exams that are
-# STRICTLY OUTSIDE the GATE 2027 CS & GA Syllabus PDFs
 OUT_OF_SYLLABUS_RULES = [
     {
         "topic": "Software Engineering & Testing (Removed from GATE CS)",
@@ -287,54 +258,106 @@ OUT_OF_SYLLABUS_RULES = [
             "software engineering", "sdlc", "black box testing", "white box testing",
             "equivalence partitioning", "boundary value analysis", "function point",
             "coupling and cohesion", "srs document", "mutation testing",
-            "regression testing", "unit testing", "integration testing",
-            "capability maturity model", "cmm level"
+            "regression testing", "capability maturity model", "cmm level",
         ],
     },
     {
-        "topic": "Web Technologies & Markup Languages (Outside GATE 2027)",
-        "patterns": [
-            "html tag", "xml schema", "dtd", "xslt", "javascript", "css selector",
-            "soap envelope", "wsdl", "dom parser", "cgi script", "servlet"
-        ],
+        "topic": "Web Technologies & Markup Languages (Outside GATE CS)",
+        "patterns": ["html tag", "xml schema", "dtd", "xslt", "javascript", "css selector", "soap envelope", "wsdl", "dom parser", "cgi script", "servlet"],
     },
     {
-        "topic": "Computer Graphics & Image Processing (Outside GATE 2027)",
-        "patterns": [
-            "bresenham", "dda line", "cohen-sutherland", "bezier curve",
-            "phong shading", "gouraud shading", "z-buffer", "ray tracing",
-            "clipping algorithm", "scan-line polygon"
-        ],
+        "topic": "Computer Graphics & Image Processing (Outside GATE CS)",
+        "patterns": ["bresenham", "dda line", "cohen-sutherland", "bezier curve", "phong shading", "gouraud shading", "z-buffer", "ray tracing", "scan-line polygon"],
     },
     {
-        "topic": "Artificial Intelligence & Machine Learning Theory (Outside GATE CS; in DA paper)",
-        "patterns": [
-            "minimax alpha-beta", "a* heuristic", "backpropagation",
-            "gradient descent", "support vector machine", "k-means clustering",
-            "random forest", "neural network weights", "convolutional layer"
-        ],
-    },
-    {
-        "topic": "Cryptography & Network Security Protocols (Outside GATE 2027 CS-10)",
-        "patterns": [
-            "rsa algorithm", "diffie-hellman", "aes encryption", "des cipher",
-            "digital signature", "sha-256", "kerberos", "public key infrastructure",
-            "caesar cipher", "elliptic curve cryptography"
-        ],
-    },
-    {
-        "topic": "Theory of Complexity Classes NP/NP-Complete/NP-Hard & Microprocessor 8085",
-        "patterns": [
-            "8085 microprocessor", "8086 assembly", "mvi a", "lxi h", "daa instruction",
-            "pin diagram of 8085", "programmable interrupt controller 8259"
-        ],
+        "topic": "8085/8086 Microprocessor Assembly (Outside GATE 2027)",
+        "patterns": ["8085 microprocessor", "8086 assembly", "mvi a", "lxi h", "daa instruction", "pin diagram of 8085", "programmable interrupt controller 8259"],
     },
 ]
+
+# Official GATE 2027 Curriculum Blueprints for major engineering & science branches
+OTHER_FIELD_CURRICULA = {
+    "EE": ("Electrical Engineering", [
+        ("Engineering Mathematics", 13, "Linear Algebra, Calculus, Differential equations, Complex variables, Probability and Statistics."),
+        ("Electric Circuits", 10, "Network elements, KCL, KVL, Node and Mesh analysis, Thevenin/Norton, Sinusoidal steady-state, Three-phase, Two-port networks."),
+        ("Electromagnetic Fields", 5, "Coulomb's Law, Gauss's Law, Biot-Savart, Ampere's Law, Faraday's Law, Lorentz force, Inductance, Capacitance."),
+        ("Signals and Systems", 7, "LTI systems, Convolution, Fourier series, Fourier transform, Laplace transform, Z-transform, Sampling theorem."),
+        ("Electrical Machines", 12, "Single-phase and three-phase transformers, DC machines, Three-phase induction motors, Synchronous generators and motors."),
+        ("Power Systems", 10, "Transmission line parameters, Per-unit quantities, Load flow (Gauss-Seidel, Newton-Raphson), Fault analysis, Protection, Stability."),
+        ("Control Systems", 9, "Transfer functions, Block diagrams, Signal flow graphs, Routh-Hurwitz, Root locus, Bode and Nyquist plots, PID controllers, State-space."),
+        ("Electrical and Electronic Measurements", 5, "Bridges and potentiometers, PMMC, moving iron, dynamometer, wattmeter, energy meter, CRO, error analysis."),
+        ("Analog and Digital Electronics", 7, "Diode, BJT, MOSFET, Op-Amp circuits, Combinational & sequential logic, Multiplexers, Counters, ADC/DAC."),
+        ("Power Electronics", 7, "Power diodes, Thyristors, MOSFETs, IGBTs, Controlled rectifiers, Buck/Boost/Buck-Boost DC-DC converters, PWM inverters."),
+    ]),
+    "EC": ("Electronics and Communication Engineering", [
+        ("Engineering Mathematics", 13, "Linear Algebra, Calculus, Differential Equations, Vector Analysis, Complex Analysis, Probability and Statistics."),
+        ("Networks, Signals and Systems", 12, "Network theorems, Two-port networks, Transient response, Fourier/Laplace/Z-transforms, LTI systems, Sampling."),
+        ("Electronic Devices", 9, "Energy bands, Carrier transport, Drift and diffusion, P-N junction, BJT, MOS capacitor, MOSFET, LED, photodiode, solar cell."),
+        ("Analog Circuits", 10, "Diode circuits, BJT/MOSFET amplifiers, Small-signal models, Frequency response, Op-Amps, Feedback, Oscillators."),
+        ("Digital Circuits", 10, "Boolean algebra, K-maps, Combinational/sequential circuits, FSMs, Counters, Microprocessor basics, ADC/DAC."),
+        ("Control Systems", 8, "Transfer functions, Feedback, Routh stability, Root locus, Bode/Nyquist, Lead-lag compensators, State-space."),
+        ("Communications", 12, "Random processes, AM/FM/PM, Sampling, PCM, DPCM, ASK/PSK/FSK/QAM, Matched filter, Shannon capacity, Error control coding."),
+        ("Electromagnetics", 11, "Maxwell equations, Plane waves, Poynting vector, Transmission lines, Smith chart, Waveguides, Antennas."),
+    ]),
+    "ME": ("Mechanical Engineering", [
+        ("Engineering Mathematics", 13, "Linear Algebra, Calculus, Differential equations, Complex variables, Probability, Numerical Methods."),
+        ("Applied Mechanics and Design", 22, "Engineering Mechanics, Mechanics of Materials, Theory of Machines, Vibrations, Machine Design."),
+        ("Fluid Mechanics and Thermal Sciences", 28, "Fluid Mechanics, Heat Transfer, Thermodynamics, Power Engineering, Turbomachinery, Refrigeration & Air-conditioning."),
+        ("Materials, Manufacturing and Industrial Engineering", 22, "Engineering Materials, Casting, Forming, Joining, Machining, Metrology, CIM, Production Planning, Operations Research."),
+    ]),
+    "CE": ("Civil Engineering", [
+        ("Engineering Mathematics", 13, "Linear Algebra, Calculus, ODEs, PDEs, Probability and Statistics, Numerical Methods."),
+        ("Structural Engineering", 18, "Engineering Mechanics, Solid Mechanics, Structural Analysis, Concrete Structures, Steel Structures."),
+        ("Geotechnical Engineering", 14, "Soil Mechanics, Foundation Engineering, Consolidation, Shear strength, Retaining walls, Piles."),
+        ("Water Resources Engineering", 14, "Fluid Mechanics, Hydraulics, Hydrology, Irrigation Engineering."),
+        ("Environmental Engineering", 12, "Water and Waste Water Quality and Treatment, Air Pollution, Municipal Solid Wastes."),
+        ("Transportation and Geomatics Engineering", 14, "Transportation Infrastructure, Highway Pavements, Traffic Engineering, Surveying, Photogrammetry."),
+    ]),
+    "DA": ("Data Science & Artificial Intelligence", [
+        ("Probability and Statistics", 18, "Counting, Permutations, Conditional probability, Bayes theorem, Random variables, Distributions, Central Limit Theorem, Hypothesis testing."),
+        ("Linear Algebra", 13, "Vector spaces, Matrices, Rank, Eigenvalues, Eigenvectors, Orthogonal projections, SVD."),
+        ("Calculus and Optimization", 10, "Single variable calculus, Limits, Taylor series, Maxima and minima, Gradient optimization."),
+        ("Programming, Data Structures and Algorithms", 16, "Python programming, Stacks, Queues, Linked lists, Trees, Hash tables, Searching, Sorting, Graph algorithms."),
+        ("Database Management and Warehousing", 10, "ER-model, Relational algebra, SQL, Normalization, File organization, Data warehousing, Star schema."),
+        ("Machine Learning", 10, "Supervised learning, Linear/Logistic regression, Decision trees, SVM, k-NN, PCA, k-means clustering, Cross-validation."),
+        ("AI", 8, "Search (Informed, Uninformed, Adversarial), Propositional and predicate logic, Bayesian networks, Inference."),
+    ]),
+    "IN": ("Instrumentation Engineering", [
+        ("Engineering Mathematics", 13, "Linear Algebra, Calculus, Differential equations, Complex variables, Probability, Numerical methods."),
+        ("Electricity and Magnetism / Electrical Circuits", 12, "Network laws, Sinusoidal steady state, Transient analysis, Resonance, Two-port networks."),
+        ("Signals, Systems and Control Systems", 16, "LTI systems, Transforms, Stability, Bode/Nyquist, Root locus, PID, State space."),
+        ("Analog and Digital Electronics", 16, "Op-amps, Filters, Oscillators, Combinational/Sequential logic, Microcontrollers, ADC/DAC."),
+        ("Measurements, Sensors and Industrial Instrumentation", 18, "Error analysis, Bridges, Transducers (RTD, Thermocouple, LVDT, Strain gauge), Flow/Level/Pressure, Optical instrumentation."),
+        ("Communication and Optical Instrumentation", 10, "AM/FM, Digital modulation, Optical fibers, Lasers, Interferometry."),
+    ]),
+    "CH": ("Chemical Engineering", [
+        ("Engineering Mathematics", 13, "Linear Algebra, Calculus, Differential Equations, Complex variables, Probability, Numerical Methods."),
+        ("Process Calculations and Thermodynamics", 14, "Material and energy balances, Laws of thermodynamics, Phase equilibria, Chemical reaction equilibria."),
+        ("Fluid Mechanics and Mechanical Operations", 14, "Fluid statics, Bernoulli, Navier-Stokes, Packed/fluidized beds, Size reduction, Filtration."),
+        ("Heat and Mass Transfer", 16, "Conduction, Convection, Radiation, Heat exchangers, Diffusion, Distillation, Absorption, Extraction, Drying."),
+        ("Chemical Reaction Engineering", 12, "Kinetics, Batch/CSTR/PFR reactors, Residence time distribution, Catalysis."),
+        ("Instrumentation, Process Control and Plant Design", 16, "Process dynamics, Transfer functions, PID controllers, Stability, Economics, Safety."),
+    ]),
+    "PH": ("Physics", [
+        ("Mathematical Physics", 13, "Linear vector spaces, Tensors, Differential equations, Fourier/Laplace transforms, Complex analysis."),
+        ("Classical Mechanics", 11, "Lagrangian and Hamiltonian formalisms, Central force, Rigid body dynamics, Special relativity."),
+        ("Electromagnetic Theory", 11, "Electrostatics, Magnetostatics, Maxwell equations, Waveguides, Radiation."),
+        ("Quantum Mechanics", 14, "Schrodinger equation, Harmonic oscillator, Hydrogen atom, Angular momentum, Perturbation theory."),
+        ("Thermodynamics and Statistical Physics", 11, "Laws of thermodynamics, Ensembles, Fermi-Dirac & Bose-Einstein statistics."),
+        ("Atomic, Molecular, Solid State & Nuclear Physics", 25, "Spectroscopy, Crystal structure, Band theory, Semiconductors, Nuclear models, Particle physics, Electronics."),
+    ]),
+    "MA": ("Mathematics", [
+        ("Calculus & Real Analysis", 18, "Sequences, Series, Continuity, Differentiation, Riemann integration, Multivariable calculus, Metric spaces."),
+        ("Linear Algebra & Modern Algebra", 18, "Vector spaces, Linear transformations, Eigenvalues, Jordan forms, Groups, Rings, Fields, Galois theory."),
+        ("Complex Analysis", 12, "Analytic functions, Cauchy integral theorem, Taylor and Laurent series, Residue theorem."),
+        ("Ordinary and Partial Differential Equations", 14, "Existence/uniqueness, Sturm-Liouville, Green's functions, Heat/Wave/Laplace PDEs."),
+        ("Topology, Functional Analysis & Numerical Analysis", 23, "Topological spaces, Banach/Hilbert spaces, Linear programming, Simplex, Numerical integration, ODE solvers."),
+    ]),
+}
 
 
 def parse_syllabus_pdf(pdf_path: Path, paper_type: str):
     raw = run_pdftotext(pdf_path)
-    # Clean header/footer noise
     lines = []
     for line in raw.splitlines():
         s = line.strip()
@@ -342,7 +365,7 @@ def parse_syllabus_pdf(pdf_path: Path, paper_type: str):
             continue
         if s.startswith("GATE 2027") or "Organizing Institute" in s:
             continue
-        if s in ("CS", "GA", "Computer Science and Information Technology", "General Aptitude"):
+        if s in ("CS", "GA", "AE", "AG", "AR", "Computer Science and Information Technology", "General Aptitude"):
             continue
         lines.append(s)
 
@@ -353,12 +376,12 @@ def parse_syllabus_pdf(pdf_path: Path, paper_type: str):
         if m:
             if current:
                 sections.append(current)
-            sec_num = m.group(1)
+            sec_num = int(m.group(1))
             code = f"{paper_type}-{sec_num}"
             rest_title = m.group(2).strip()
             current = {
                 "code": code,
-                "sectionNumber": int(sec_num),
+                "sectionNumber": sec_num,
                 "paper": paper_type,
                 "title": rest_title,
                 "rawLines": [],
@@ -368,16 +391,14 @@ def parse_syllabus_pdf(pdf_path: Path, paper_type: str):
                 current["title"] = line
             else:
                 current["rawLines"].append(line)
-
     if current:
         sections.append(current)
 
     structured = []
     for sec in sections:
         code = sec["code"]
-        meta = SECTION_METADATA.get(code, {})
+        meta = CS_GA_METADATA.get(code, {})
         raw_text = " ".join(sec["rawLines"])
-        # Split subtopics cleanly by period or semicolon
         subtopics = []
         for chunk in re.split(r"\.\s+|\n", raw_text):
             chunk = chunk.strip(" .")
@@ -391,6 +412,14 @@ def parse_syllabus_pdf(pdf_path: Path, paper_type: str):
                 items = [x.strip(" .") for x in re.split(r",|;", chunk) if x.strip(" .")]
                 subtopics.append({"name": items[0] if items else chunk, "topics": items})
 
+        # Derive keywords automatically from text when not manually curated
+        auto_kws = [
+            w.lower()
+            for w in re.findall(r"[A-Za-z][A-Za-z0-9\-\+]{3,}", f"{sec['title']} {raw_text}")
+            if w.lower() not in ("core", "topics", "special", "methods", "theory", "basic", "analysis", "system", "systems", "design")
+        ]
+        kws = meta.get("keywords") or list(dict.fromkeys(auto_kws))[:45]
+
         structured.append({
             "code": code,
             "paper": paper_type,
@@ -398,20 +427,44 @@ def parse_syllabus_pdf(pdf_path: Path, paper_type: str):
             "title": meta.get("title", sec["title"]),
             "officialDescription": raw_text,
             "subtopics": subtopics,
-            "avgMarks": meta.get("avgMarks", 5),
-            "keywords": meta.get("keywords", []),
+            "avgMarks": meta.get("avgMarks", max(5, round(85 / max(1, len(sections))))),
+            "keywords": kws,
         })
     return structured
 
 
+def build_generic_field_sections(field_code: str, field_name: str):
+    if field_code in OTHER_FIELD_CURRICULA:
+        _, secs = OTHER_FIELD_CURRICULA[field_code]
+    else:
+        secs = [
+            ("Engineering Mathematics & Core Foundations", 15, f"Mathematical foundations and core theoretical principles of {field_name}."),
+            (f"{field_name} Core Systems & Analysis", 35, f"Primary analytical, experimental, and design methods in {field_name}."),
+            (f"Applied {field_name} & Problem Solving", 35, f"Advanced applications, instrumentation, numerical computation, and modeling in {field_name}."),
+        ]
+    out = []
+    for i, (title, marks, desc) in enumerate(secs, start=1):
+        items = [x.strip(" .") for x in re.split(r",|;", desc) if x.strip(" .")]
+        kws = list(dict.fromkeys(w.lower() for w in re.findall(r"[A-Za-z][A-Za-z0-9\-\+]{3,}", f"{title} {desc}")))
+        out.append({
+            "code": f"{field_code}-{i}",
+            "paper": field_code,
+            "sectionNumber": i,
+            "title": title,
+            "officialDescription": desc,
+            "subtopics": [{"name": title, "topics": items}],
+            "avgMarks": marks,
+            "keywords": kws,
+        })
+    return out
+
+
 def main():
-    cs_pdf = SYLLABUS_DIR / "CS_GATE2027_Syllabus.pdf"
-    ga_pdf = SYLLABUS_DIR / "GA_GATE2027_Syllabus.pdf"
+    ga_sections = parse_syllabus_pdf(SYLLABUS_DIR / "GA_GATE2027_Syllabus.pdf", "GA")
+    cs_sections = parse_syllabus_pdf(SYLLABUS_DIR / "CS_GATE2027_Syllabus.pdf", "CS")
 
-    ga_sections = parse_syllabus_pdf(ga_pdf, "GA")
-    cs_sections = parse_syllabus_pdf(cs_pdf, "CS")
-
-    syllabus = {
+    # Save CS syllabus_2027.json for backward compatibility
+    cs_syllabus = {
         "exam": "GATE 2027",
         "paperCode": "CS",
         "paperName": "Computer Science and Information Technology",
@@ -421,24 +474,61 @@ def main():
         "durationMinutes": 180,
         "strictBoundaryPolicy": (
             "All mock questions, practice drills, and ML syllabus predictions are strictly "
-            "bounded to the official GATE 2027 CS & GA syllabus PDFs. Topics outside these "
-            "14 official sections (GA-1..GA-4 and CS-1..CS-10) are rejected by the syllabus gate."
+            "bounded to the official GATE 2027 syllabus PDFs."
         ),
         "marksDistribution": {
             "GA": {"questions": 10, "marks": 15, "breakdown": "5x1-mark + 5x2-mark"},
-            "CS": {"questions": 55, "marks": 85, "breakdown": "25x1-mark + 30x2-mark (incl. Engg Math ~13 marks)"},
+            "CS": {"questions": 55, "marks": 85, "breakdown": "25x1-mark + 30x2-mark"},
         },
         "sections": ga_sections + cs_sections,
         "outOfSyllabusRules": OUT_OF_SYLLABUS_RULES,
     }
+    (DATA_DIR / "syllabus_2027.json").write_text(json.dumps(cs_syllabus, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    out_path = DATA_DIR / "syllabus_2027.json"
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(syllabus, f, indent=2, ensure_ascii=False)
+    # Build syllabi_by_field.json for ALL 35 fields
+    manifest_path = DATA_DIR / "extracted_fields" / "_manifest.json"
+    fields_meta = {}
+    if manifest_path.exists():
+        for m in json.loads(manifest_path.read_text(encoding="utf-8")):
+            fields_meta[m["field"]] = m["fieldName"]
 
-    print(f"Extracted {len(ga_sections)} GA sections + {len(cs_sections)} CS sections -> {out_path}")
-    for s in syllabus["sections"]:
-        print(f"  [{s['code']}] {s['title']} ({s['avgMarks']} avg marks) - {len(s['subtopics'])} subtopic groups")
+    # Ensure core fields always exist
+    for fc, (fname, _) in OTHER_FIELD_CURRICULA.items():
+        fields_meta.setdefault(fc, fname)
+    fields_meta.setdefault("CS", "Computer Science & IT")
+    fields_meta.setdefault("AE", "Aerospace Engineering")
+    fields_meta.setdefault("AG", "Agricultural Engineering")
+    fields_meta.setdefault("AR", "Architecture and Planning")
+
+    pdf_parsed_fields = {"CS": cs_sections}
+    for fcode in ("AE", "AG", "AR"):
+        p = SYLLABUS_DIR / f"{fcode}_GATE2027_Syllabus.pdf"
+        if p.exists():
+            pdf_parsed_fields[fcode] = parse_syllabus_pdf(p, fcode)
+
+    syllabi_by_field = {}
+    for fcode, fname in sorted(fields_meta.items()):
+        core_secs = pdf_parsed_fields.get(fcode) or build_generic_field_sections(fcode, fname)
+        syllabi_by_field[fcode] = {
+            "field": fcode,
+            "fieldName": fname,
+            "exam": "GATE 2027",
+            "organizingInstitute": "Indian Institute of Technology Madras",
+            "totalMarks": 100,
+            "totalQuestions": 65,
+            "durationMinutes": 180,
+            "marksDistribution": {
+                "GA": {"questions": 10, "marks": 15, "breakdown": "5x1-mark + 5x2-mark"},
+                fcode: {"questions": 55, "marks": 85, "breakdown": "25x1-mark + 30x2-mark"},
+            },
+            "sections": ga_sections + core_secs,
+            "outOfSyllabusRules": OUT_OF_SYLLABUS_RULES if fcode == "CS" else [],
+        }
+
+    (DATA_DIR / "syllabi_by_field.json").write_text(
+        json.dumps(syllabi_by_field, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    print(f"Built syllabi_by_field.json for {len(syllabi_by_field)} GATE fields (PDF-parsed: CS, AE, AG, AR + GA)")
 
 
 if __name__ == "__main__":

@@ -70,6 +70,8 @@ const PREP_PROCEDURE = [
 ];
 
 export default function HomePage({
+  activeField = "CS",
+  fieldName = "Computer Science & IT",
   health,
   syllabus,
   mlMetrics,
@@ -118,31 +120,30 @@ export default function HomePage({
                 lineHeight: 1.15,
               }}
             >
-              GATE 2027 Exam Center &amp; ML Preparation Studio
+              GATE 2027 [{activeField}] — {fieldName} Prep Studio
             </h1>
             <p style={{ margin: "0 0 18px", fontSize: 14.5, lineHeight: 1.6 }} className="prism-muted">
               Practice inside a pixel-authentic <strong>IIT Madras GATE 2027 CBT Exam Center</strong>{" "}
               (with official Virtual Scientific Calculator, NAT Keypad &amp; 5-State Question Palette),
-              powered by 3 trained ML models on your 25-year PDF archive converted to text—strictly
-              bounded so <strong>nothing outside the official GATE 2027 syllabus</strong> is ever asked.
+              trained across <strong>{health?.counts?.totalPapersAllFields ?? 533} papers &amp; {health?.counts?.totalCorpusQuestionsAllFields?.toLocaleString() ?? "27,372"} questions</strong> across 35 GATE branches. Switch fields anytime from the top bar!
             </p>
 
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
               <button
                 className="btn-prism-primary"
                 disabled={loadingExam}
-                onClick={() => onStartExam({ mode: "ml-mock-2027" })}
+                onClick={() => onStartExam({ field: activeField, mode: "ml-mock-2027" })}
               >
                 <MonitorPlay size={16} />
-                {loadingExam ? "Preparing Exam Center..." : "Launch Full 65-Q GATE 2027 CBT Mock"}
+                {loadingExam ? "Preparing Exam Center..." : `Launch 65-Q ${activeField} CBT Mock`}
               </button>
               <button
                 className="btn-prism-glass"
                 disabled={loadingExam}
-                onClick={() => onStartExam({ mode: "verified-mock" })}
+                onClick={() => onStartExam({ field: activeField, mode: "verified-mock" })}
               >
                 <Play size={15} />
-                Starter Keyed &amp; Explained Mock
+                {activeField} Keyed &amp; Explained Mock
               </button>
               <button className="btn-prism-glass" onClick={() => onNavigate("vault")}>
                 <Zap size={15} />
@@ -303,7 +304,7 @@ export default function HomePage({
                   className="btn-prism-glass btn-prism-sm"
                   onClick={() =>
                     step.actionType === "start-ml-mock"
-                      ? onStartExam({ mode: "ml-mock-2027" })
+                      ? onStartExam({ field: activeField, mode: "ml-mock-2027" })
                       : onNavigate(step.tab)
                   }
                 >
@@ -385,7 +386,7 @@ export default function HomePage({
                         className="btn-prism-glass btn-prism-sm"
                         disabled={loadingExam}
                         onClick={() =>
-                          onStartExam({ mode: "section-drill", syllabusCode: sec.code })
+                          onStartExam({ field: activeField, mode: "section-drill", syllabusCode: sec.code })
                         }
                       >
                         Drill

@@ -2,8 +2,9 @@ import mongoose from "mongoose";
 
 const SyllabusSectionSchema = new mongoose.Schema(
   {
-    code: { type: String, required: true, unique: true, index: true },
-    paper: { type: String, enum: ["GA", "CS"], required: true },
+    field: { type: String, required: true, default: "CS", index: true },
+    code: { type: String, required: true, index: true },
+    paper: { type: String, required: true },
     sectionNumber: { type: Number, required: true },
     title: { type: String, required: true },
     officialDescription: { type: String, default: "" },
@@ -18,10 +19,13 @@ const SyllabusSectionSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+SyllabusSectionSchema.index({ field: 1, code: 1 }, { unique: true });
 
 const PaperSchema = new mongoose.Schema(
   {
-    paperId: { type: String, required: true, unique: true, index: true },
+    field: { type: String, required: true, default: "CS", index: true },
+    fieldName: String,
+    paperId: { type: String, required: true, index: true },
     year: { type: Number, required: true, index: true },
     session: { type: String, default: "CS" },
     fileName: String,
@@ -35,14 +39,17 @@ const PaperSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+PaperSchema.index({ field: 1, paperId: 1 }, { unique: true });
 
 const QuestionSchema = new mongoose.Schema(
   {
     qid: { type: String, required: true, unique: true, index: true },
+    field: { type: String, required: true, default: "CS", index: true },
     paperId: { type: String, required: true, index: true },
     year: { type: Number, required: true, index: true },
     session: String,
-    section: { type: String, enum: ["GA", "CS"], required: true, index: true },
+    section: { type: String, required: true, index: true },
+    sectionGroup: { type: String, enum: ["GA", "CORE"], default: "CORE" },
     qNum: { type: Number, required: true },
     qType: { type: String, enum: ["MCQ", "MSQ", "NAT"], default: "MCQ" },
     marks: { type: Number, default: 1 },
@@ -65,6 +72,8 @@ const QuestionSchema = new mongoose.Schema(
 const ExamAttemptSchema = new mongoose.Schema(
   {
     attemptId: { type: String, required: true, unique: true, index: true },
+    field: { type: String, default: "CS", index: true },
+    fieldName: { type: String, default: "Computer Science & IT" },
     title: { type: String, required: true },
     mode: {
       type: String,
@@ -81,7 +90,6 @@ const ExamAttemptSchema = new mongoose.Schema(
     questionIds: [String],
     questionsSnapshot: [mongoose.Schema.Types.Mixed],
     responses: { type: mongoose.Schema.Types.Mixed, default: {} },
-    // status map per qid: not_visited | not_answered | answered | marked | answered_marked
     paletteStates: { type: mongoose.Schema.Types.Mixed, default: {} },
     scoreSummary: { type: mongoose.Schema.Types.Mixed, default: null },
   },
@@ -92,10 +100,24 @@ const PrepProgressSchema = new mongoose.Schema(
   {
     profileId: { type: String, required: true, unique: true, default: "default" },
     candidateName: { type: String, default: "John Smith" },
+    selectedField: { type: String, default: "CS" },
     targetYear: { type: Number, default: 2027 },
     completedSteps: { type: [String], default: [] },
     completedTopics: { type: [String], default: [] },
     dailyGoalHours: { type: Number, default: 4 },
+  },
+  { timestamps: true }
+);
+
+const StudySessionSchema = new mongoose.Schema(
+  {
+    sessionId: { type: String, required: true, unique: true, index: true },
+    dateKey: { type: String, required: true, index: true }, // YYYY-MM-DD
+    field: { type: String, default: "CS" },
+    startedAt: { type: Date, required: true },
+    endedAt: { type: Date, required: true },
+    durationSeconds: { type: Number, default: 0 },
+    status: { type: String, enum: ["active", "closed"], default: "active" },
   },
   { timestamps: true }
 );
@@ -105,3 +127,4 @@ export const Paper = mongoose.model("Paper", PaperSchema);
 export const Question = mongoose.model("Question", QuestionSchema);
 export const ExamAttempt = mongoose.model("ExamAttempt", ExamAttemptSchema);
 export const PrepProgress = mongoose.model("PrepProgress", PrepProgressSchema);
+export const StudySession = mongoose.model("StudySession", StudySessionSchema);

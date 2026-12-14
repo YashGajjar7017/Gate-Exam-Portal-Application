@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Brain,
+  CalendarDays,
+  Clock,
   FileText,
   Home,
   MonitorPlay,
@@ -15,12 +17,23 @@ import SyllabusView from "./components/SyllabusView";
 import PapersArchiveView from "./components/PapersArchiveView";
 import MLLabView from "./components/MLLabView";
 import VaultAndBlitzView from "./components/VaultAndBlitzView";
+import StudyCalendarView from "./components/StudyCalendarView";
 import ExamCenterView from "./components/ExamCenterView";
 import "./styles/glassPrism.css";
 
+function formatShortClock(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const rem = s % 60;
+  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+}
+
 export default function App() {
-  const [tab, setTab] = useState("home"); // home | syllabus | papers | ml | vault
+  const [tab, setTab] = useState("home"); // home | syllabus | papers | ml | vault | calendar
   const [theme, setTheme] = useState(() => localStorage.getItem("gate_theme") || "light");
+  const [activeField, setActiveField] = useState(() => localStorage.getItem("gate_field") || "CS");
+  const [fieldsList, setFieldsList] = useState([]);
   const [bookmarks, setBookmarks] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem("gate_bookmarks") || "[]");
@@ -34,6 +47,7 @@ export default function App() {
   const [mlMetrics, setMlMetrics] = useState(null);
   const [progress, setProgress] = useState({
     candidateName: "John Smith",
+    selectedField: "CS",
     completedSteps: [],
     completedTopics: [],
   });
@@ -41,6 +55,13 @@ export default function App() {
   const [activeAttempt, setActiveAttempt] = useState(null);
   const [loadingExam, setLoadingExam] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+
+  // Study Session Clock & Calendar state
+  const [sessionId, setSessionId] = useState(null);
+  const [sessionStartTime, setSessionStartTime] = useState(() => new Date());
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [calendarData, setCalendarData] = useState({ days: [], recentSessions: [] });
+  const sessionIdRef = useRef(null);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -51,30 +72,101 @@ export default function App() {
     localStorage.setItem("gate_bookmarks", JSON.stringify(bookmarks));
   }, [bookmarks]);
 
-  const loadAll = async () => {
+  useEffect(() => {
+    localStorage.setItem("gate_field", activeField);
+  }, [activeField]);
+
+  const loadFieldData = async (fieldCode) => {
     try {
-      const [h, syl, p, hist, prog] = await Promise.all([
-        api.getHealth(),
-        api.getSyllabus(),
-        api.getPapers(),
-        api.getExamHistory(),
+      const [h, syl, p, hist, prog, flds] = await Promise.all([
+        api.getHealth(fieldCode),
+        api.getSyllabus(fieldCode),
+        api.getPapers(fieldCode),
+        api.getExamHistory(fieldCode),
         api.getProgress(),
+        api.getFields(),
       ]);
       setHealth(h);
       setSyllabus(syl);
       setPapers(p.papers || []);
       setHistory(hist.attempts || []);
       if (prog.progress) setProgress(prog.progress);
-
-      api.getMlMetrics().then(setMlMetrics).catch(() => {});
+      if (flds.fields) setFieldsList(flds.fields);
+      api.getMlMetrics(fieldCode).then(setMlMetrics).catch(() => {});
     } catch (err) {
       setErrorMsg(err.message);
     }
   };
 
   useEffect(() => {
-    loadAll();
+    loadFieldData(activeField);
+  }, [activeField]);
+
+  // Start Live App Study Clock Session + Heartbeat + Close Beacon
+  useEffect(() => {
+    let mounted = true;
+    api
+      .startStudySession(activeField)
+      .then((res) => {
+        if (!mounted) return;
+        const sid = res.session?.sessionId;
+        sessionIdRef.current = sid;
+        setSessionId(sid);
+        setSessionStartTime(new Date(res.session?.startedAt || Date.now()));
+        api.getStudyCalendar().then(setCalendarData).catch(() => {});
+      })
+      .catch(() => {});
+
+    const tick = setInterval(() => {
+      setElapsedSeconds((s) => s + 1);
+    }, 1000);
+
+    const handleUnload = () => {
+      if (sessionIdRef.current && navigator.sendBeacon) {
+        const blob = new Blob(
+          [JSON.stringify({ sessionId: sessionIdRef.current })],
+          { type: "application/json" }
+        );
+        navigator.sendBeacon("/api/sessions/end", blob);
+      }
+    };
+    window.addEventListener("beforeunload", handleUnload);
+
+    return () => {
+      mounted = false;
+      clearInterval(tick);
+      window.removeEventListener("beforeunload", handleUnload);
+      if (sessionIdRef.current) {
+        api.endStudySession(sessionIdRef.current).catch(() => {});
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (!sessionId) return;
+    const hb = setInterval(() => {
+      api.heartbeatStudySession(sessionId, activeField).catch(() => {});
+    }, 15000);
+    return () => clearInterval(hb);
+  }, [sessionId, activeField]);
+
+  const refreshCalendar = () => {
+    if (sessionId) {
+      api
+        .heartbeatStudySession(sessionId, activeField)
+        .then(() => api.getStudyCalendar().then(setCalendarData))
+        .catch(() => api.getStudyCalendar().then(setCalendarData).catch(() => {}));
+    } else {
+      api.getStudyCalendar().then(setCalendarData).catch(() => {});
+    }
+  };
+
+  const handleFieldChange = async (newField) => {
+    setActiveField(newField);
+    setErrorMsg("");
+    await api.saveProgress({ selectedField: newField }).catch(() => {});
+  };
 
   const handleToggleStep = async (stepId) => {
     const prev = progress.completedSteps || [];
@@ -112,6 +204,7 @@ export default function App() {
     setErrorMsg("");
     try {
       const { attempt } = await api.startExam({
+        field: activeField,
         ...config,
         candidateName: progress?.candidateName || "John Smith",
       });
@@ -140,6 +233,11 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const activeFieldName =
+    fieldsList.find((f) => f.field === activeField)?.fieldName ||
+    syllabus?.fieldName ||
+    activeField;
+
   // When inside GATE Paper Exam Center: NO app static bar is shown — pure authentic exam screen
   if (activeAttempt) {
     return (
@@ -147,7 +245,7 @@ export default function App() {
         initialAttempt={activeAttempt}
         onExitToStudio={() => {
           setActiveAttempt(null);
-          loadAll();
+          loadFieldData(activeField);
         }}
       />
     );
@@ -161,62 +259,71 @@ export default function App() {
       {/* Fixed Static App Bar (ONLY in App Studio, never inside GATE Exam Center) */}
       <header className="prism-static-bar no-print">
         <div className="prism-brand">
-          <div className="prism-brand-badge">G27</div>
-          <div>
-            <div>GATE 2027 Prep Studio</div>
-            <div style={{ fontSize: 10.5 }} className="prism-muted">
-              IIT Madras • CS &amp; GA
-            </div>
-          </div>
+          <div className="prism-brand-badge">{activeField}</div>
+          <select
+            className="prism-select"
+            style={{ width: "auto", maxWidth: 210, padding: "6px 10px", fontSize: 12.5, fontWeight: 700 }}
+            value={activeField}
+            onChange={(e) => handleFieldChange(e.target.value)}
+            title="Switch GATE Exam Field / Branch"
+          >
+            {fieldsList.length > 0 ? (
+              fieldsList.map((f) => (
+                <option key={f.field} value={f.field}>
+                  {f.field} — {f.fieldName} ({f.papers})
+                </option>
+              ))
+            ) : (
+              <option value={activeField}>{activeField} — GATE 2027</option>
+            )}
+          </select>
         </div>
 
         <nav className="prism-nav-pills">
-          <button
-            className={`prism-pill ${tab === "home" ? "active" : ""}`}
-            onClick={() => setTab("home")}
-          >
-            <Home size={14} /> Home
+          <button className={`prism-pill ${tab === "home" ? "active" : ""}`} onClick={() => setTab("home")}>
+            <Home size={13} /> Home
           </button>
-          <button
-            className={`prism-pill ${tab === "syllabus" ? "active" : ""}`}
-            onClick={() => setTab("syllabus")}
-          >
-            <ShieldCheck size={14} /> Syllabus
+          <button className={`prism-pill ${tab === "syllabus" ? "active" : ""}`} onClick={() => setTab("syllabus")}>
+            <ShieldCheck size={13} /> Syllabus
           </button>
-          <button
-            className={`prism-pill ${tab === "papers" ? "active" : ""}`}
-            onClick={() => setTab("papers")}
-          >
-            <FileText size={14} /> 25-Yr Papers
+          <button className={`prism-pill ${tab === "papers" ? "active" : ""}`} onClick={() => setTab("papers")}>
+            <FileText size={13} /> Papers &amp; Solve
           </button>
-          <button
-            className={`prism-pill ${tab === "ml" ? "active" : ""}`}
-            onClick={() => setTab("ml")}
-          >
-            <Brain size={14} /> ML &amp; Rank
+          <button className={`prism-pill ${tab === "ml" ? "active" : ""}`} onClick={() => setTab("ml")}>
+            <Brain size={13} /> ML &amp; Rank
           </button>
-          <button
-            className={`prism-pill ${tab === "vault" ? "active" : ""}`}
-            onClick={() => setTab("vault")}
-          >
-            <Zap size={14} /> Vault &amp; Blitz
+          <button className={`prism-pill ${tab === "vault" ? "active" : ""}`} onClick={() => setTab("vault")}>
+            <Zap size={13} /> Vault
+          </button>
+          <button className={`prism-pill ${tab === "calendar" ? "active" : ""}`} onClick={() => setTab("calendar")}>
+            <CalendarDays size={13} /> Calendar
           </button>
         </nav>
 
         <div className="prism-bar-actions">
           <button
+            className="prism-tag blue"
+            style={{ cursor: "pointer", fontFamily: "monospace", padding: "6px 10px" }}
+            onClick={() => setTab("calendar")}
+            title={`Session started at ${sessionStartTime.toLocaleTimeString()} — Click to open Study Calendar`}
+          >
+            <Clock size={13} />
+            {formatShortClock(elapsedSeconds)}
+          </button>
+
+          <button
             className="prism-theme-btn"
             onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
             title={theme === "dark" ? "Switch to Light Prism" : "Switch to Dark Prism"}
           >
-            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+            {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
           </button>
 
           <button
             className="btn-prism-primary"
-            style={{ padding: "8px 15px", fontSize: 12.5 }}
+            style={{ padding: "8px 14px", fontSize: 12.5 }}
             disabled={loadingExam}
-            onClick={() => handleStartExam({ mode: "ml-mock-2027" })}
+            onClick={() => handleStartExam({ field: activeField, mode: "ml-mock-2027" })}
           >
             <MonitorPlay size={14} />
             {loadingExam ? "Launching..." : "Exam Center"}
@@ -242,6 +349,8 @@ export default function App() {
 
         {tab === "home" && (
           <HomePage
+            activeField={activeField}
+            fieldName={activeFieldName}
             health={health}
             syllabus={syllabus}
             mlMetrics={mlMetrics}
@@ -258,6 +367,8 @@ export default function App() {
 
         {tab === "syllabus" && (
           <SyllabusView
+            activeField={activeField}
+            fieldName={activeFieldName}
             syllabus={syllabus}
             onStartExam={handleStartExam}
             loadingExam={loadingExam}
@@ -266,6 +377,8 @@ export default function App() {
 
         {tab === "papers" && (
           <PapersArchiveView
+            field={activeField}
+            fieldName={activeFieldName}
             papers={papers}
             bookmarks={bookmarks}
             onToggleBookmark={handleToggleBookmark}
@@ -275,7 +388,12 @@ export default function App() {
         )}
 
         {tab === "ml" && (
-          <MLLabView mlMetrics={mlMetrics} onRetrained={loadAll} />
+          <MLLabView
+            activeField={activeField}
+            fieldName={activeFieldName}
+            mlMetrics={mlMetrics}
+            onRetrained={() => loadFieldData(activeField)}
+          />
         )}
 
         {tab === "vault" && (
@@ -285,6 +403,16 @@ export default function App() {
               setBookmarks((prev) => prev.filter((b) => b.qid !== qid))
             }
             onClearBookmarks={() => setBookmarks([])}
+          />
+        )}
+
+        {tab === "calendar" && (
+          <StudyCalendarView
+            calendarData={calendarData}
+            sessionStartTime={sessionStartTime}
+            elapsedSeconds={elapsedSeconds}
+            activeField={activeField}
+            onRefresh={refreshCalendar}
           />
         )}
       </main>

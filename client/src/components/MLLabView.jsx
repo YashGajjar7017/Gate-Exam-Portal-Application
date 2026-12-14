@@ -13,7 +13,7 @@ import {
 import { api } from "../api";
 import AnalyticsCharts from "./AnalyticsCharts";
 
-export default function MLLabView({ mlMetrics, onRetrained }) {
+export default function MLLabView({ activeField = "CS", fieldName = "Computer Science & IT", mlMetrics, onRetrained }) {
   const [testText, setTestText] = useState(
     "Consider a 4-way set-associative cache of size 64 KB with 64-byte blocks and 32-bit physical addresses. Find the number of tag bits."
   );
@@ -61,8 +61,21 @@ export default function MLLabView({ mlMetrics, onRetrained }) {
               <Brain size={14} /> Trained on 25 Years of GATE CS PDFs (Converted to Text)
             </span>
             <h1 style={{ margin: "10px 0 6px", fontSize: 25 }}>
-              ML Prediction Suite, Cross-Validation Accuracy &amp; 2027 Rank Forecaster
+              [{activeField}] {fieldName} — ML Prediction Suite &amp; Pattern Analyzer
             </h1>
+            {mlMetrics?.pattern && (
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
+                <span className="prism-tag blue">Exam Pattern: {mlMetrics.pattern.gaQuestionsPerPaper} GA + {mlMetrics.pattern.coreQuestionsPerPaper} Core = 100 Marks</span>
+                <span className="prism-tag green">MCQ: {mlMetrics.pattern.mcqPct}%</span>
+                <span className="prism-tag purple">NAT: {mlMetrics.pattern.natPct}%</span>
+                <span className="prism-tag amber">MSQ: {mlMetrics.pattern.msqPct}%</span>
+                {mlMetrics?.branchClassifier && (
+                  <span className="prism-tag">
+                    35-Field Branch Classifier CV: {(mlMetrics.branchClassifier.accuracy * 100).toFixed(1)}%
+                  </span>
+                )}
+              </div>
+            )}
             <p style={{ margin: 0, fontSize: 13.5, maxWidth: 820 }} className="prism-muted">
               <strong>Architecture:</strong> {mlMetrics?.architecture || "TF-IDF + Balanced-NB + Class-Weighted LogReg + CosineCentroid + Ridge Trend"}
             </p>

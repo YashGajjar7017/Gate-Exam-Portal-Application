@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { AlertTriangle, BookCheck, Play, ShieldAlert, ShieldCheck } from "lucide-react";
 
-export default function SyllabusView({ syllabus, onStartExam, loadingExam }) {
+export default function SyllabusView({ activeField = "CS", fieldName = "Computer Science & IT", syllabus, onStartExam, loadingExam }) {
   const [filterPaper, setFilterPaper] = useState("ALL");
   const sections = syllabus?.sections || [];
   const outRules = syllabus?.outOfSyllabusRules || [];
@@ -19,7 +19,7 @@ export default function SyllabusView({ syllabus, onStartExam, loadingExam }) {
               <ShieldCheck size={14} /> Strict Syllabus Boundary Policy
             </span>
             <h1 style={{ margin: "10px 0 6px", fontSize: 25 }}>
-              Official GATE 2027 CS &amp; GA Syllabus (IIT Madras)
+              Official GATE 2027 [{activeField}] {fieldName} Syllabus
             </h1>
             <p style={{ margin: 0, fontSize: 13.5, maxWidth: 780 }} className="prism-muted">
               {syllabus?.strictBoundaryPolicy ||
@@ -33,7 +33,7 @@ export default function SyllabusView({ syllabus, onStartExam, loadingExam }) {
                 className={`prism-pill ${filterPaper === k ? "active" : ""}`}
                 onClick={() => setFilterPaper(k)}
               >
-                {k === "ALL" ? "All 14 Sections" : k === "GA" ? "General Aptitude (15m)" : "CS Core (85m)"}
+                {k === "ALL" ? `All ${sections.length} Sections` : k === "GA" ? "General Aptitude (15m)" : `${activeField} Core (85m)`}
               </button>
             ))}
           </div>
@@ -56,7 +56,7 @@ export default function SyllabusView({ syllabus, onStartExam, loadingExam }) {
               <button
                 className="btn-prism-glass btn-prism-sm"
                 disabled={loadingExam}
-                onClick={() => onStartExam({ mode: "section-drill", syllabusCode: sec.code })}
+                onClick={() => onStartExam({ field: activeField, mode: "section-drill", syllabusCode: sec.code })}
               >
                 <Play size={13} /> Practice
               </button>

@@ -13,12 +13,15 @@ async function request(path, options = {}) {
 }
 
 export const api = {
-  getHealth: () => request("/health"),
-  getSyllabus: () => request("/syllabus"),
-  getPapers: () => request("/papers"),
-  getPaperDetail: (paperId, includeOut = false) =>
-    request(`/papers/${encodeURIComponent(paperId)}?includeOut=${includeOut ? "1" : "0"}`),
-  getMlMetrics: () => request("/ml/metrics"),
+  getFields: () => request("/fields"),
+  getHealth: (field = "CS") => request(`/health?field=${encodeURIComponent(field)}`),
+  getSyllabus: (field = "CS") => request(`/syllabus?field=${encodeURIComponent(field)}`),
+  getPapers: (field = "CS") => request(`/papers?field=${encodeURIComponent(field)}`),
+  getPaperDetail: (paperId, field = "CS", includeOut = false) =>
+    request(`/papers/${encodeURIComponent(paperId)}?field=${encodeURIComponent(field)}&includeOut=${includeOut ? "1" : "0"}`),
+  solveAssist: (payload) =>
+    request("/questions/solve-assist", { method: "POST", body: JSON.stringify(payload) }),
+  getMlMetrics: (field = "CS") => request(`/ml/metrics?field=${encodeURIComponent(field)}`),
   classifyQuestion: (text) =>
     request("/ml/classify", { method: "POST", body: JSON.stringify({ text }) }),
   retrainMl: () => request("/ml/retrain", { method: "POST" }),
@@ -34,9 +37,17 @@ export const api = {
       method: "POST",
       body: JSON.stringify(payload),
     }),
-  getExamHistory: () => request("/exams/history"),
+  getExamHistory: (field = null) =>
+    request(`/exams/history${field ? `?field=${encodeURIComponent(field)}` : ""}`),
   getExamAttempt: (attemptId) => request(`/exams/${encodeURIComponent(attemptId)}`),
   getProgress: () => request("/progress"),
   saveProgress: (payload) =>
     request("/progress", { method: "POST", body: JSON.stringify(payload) }),
+  startStudySession: (field = "CS") =>
+    request("/sessions/start", { method: "POST", body: JSON.stringify({ field }) }),
+  heartbeatStudySession: (sessionId, field) =>
+    request("/sessions/heartbeat", { method: "POST", body: JSON.stringify({ sessionId, field }) }),
+  endStudySession: (sessionId) =>
+    request("/sessions/end", { method: "POST", body: JSON.stringify({ sessionId }) }),
+  getStudyCalendar: () => request("/sessions/calendar"),
 };

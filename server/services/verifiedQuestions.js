@@ -1,13 +1,13 @@
 /**
  * Verified GATE 2027 Syllabus-Strict Question Bank (with official keys & explanations).
- * Used alongside the 24-year parsed PYQ corpus so full-length GATE 2027 Mock Exams
- * and Section Drills can be graded with 100% accuracy and instant explanations.
+ * Covers GA + CS + EE + EC + ME + CE + DA so every major field has keyed & explained drills.
  */
 
 export const VERIFIED_GATE_QUESTIONS = [
-  // ================= GA-1..GA-4 (10 Questions: 5x1m + 5x2m = 15 Marks) =================
+  // ================= GA-1..GA-4 (Shared across ALL GATE Fields) =================
   {
     qid: "VER_GA_1",
+    field: "ALL",
     paperId: "2026_CS1",
     year: 2026,
     section: "GA",
@@ -25,6 +25,7 @@ export const VERIFIED_GATE_QUESTIONS = [
   },
   {
     qid: "VER_GA_2",
+    field: "ALL",
     paperId: "2026_CS1",
     year: 2026,
     section: "GA",
@@ -42,6 +43,7 @@ export const VERIFIED_GATE_QUESTIONS = [
   },
   {
     qid: "VER_GA_3",
+    field: "ALL",
     paperId: "2026_CS1",
     year: 2026,
     section: "GA",
@@ -59,6 +61,7 @@ export const VERIFIED_GATE_QUESTIONS = [
   },
   {
     qid: "VER_GA_4",
+    field: "ALL",
     paperId: "2026_CS1",
     year: 2026,
     section: "GA",
@@ -81,6 +84,7 @@ export const VERIFIED_GATE_QUESTIONS = [
   },
   {
     qid: "VER_GA_5",
+    field: "ALL",
     paperId: "2025_CS1",
     year: 2025,
     section: "GA",
@@ -98,6 +102,7 @@ export const VERIFIED_GATE_QUESTIONS = [
   },
   {
     qid: "VER_GA_6",
+    field: "ALL",
     paperId: "2024_CS1",
     year: 2024,
     section: "GA",
@@ -115,6 +120,7 @@ export const VERIFIED_GATE_QUESTIONS = [
   },
   {
     qid: "VER_GA_7",
+    field: "ALL",
     paperId: "2024_CS1",
     year: 2024,
     section: "GA",
@@ -137,6 +143,7 @@ export const VERIFIED_GATE_QUESTIONS = [
   },
   {
     qid: "VER_GA_8",
+    field: "ALL",
     paperId: "2023_CS",
     year: 2023,
     section: "GA",
@@ -154,6 +161,7 @@ export const VERIFIED_GATE_QUESTIONS = [
   },
   {
     qid: "VER_GA_9",
+    field: "ALL",
     paperId: "2022_CS",
     year: 2022,
     section: "GA",
@@ -171,6 +179,7 @@ export const VERIFIED_GATE_QUESTIONS = [
   },
   {
     qid: "VER_GA_10",
+    field: "ALL",
     paperId: "2024_CS2",
     year: 2024,
     section: "GA",
@@ -187,9 +196,10 @@ export const VERIFIED_GATE_QUESTIONS = [
     explanation: "Edge cubes excluding corners have 2 painted faces. A cube has 12 edges, each with (4 - 2) = 2 such cubes => 12 * 2 = 24.",
   },
 
-  // ================= CS-1..CS-10 (Verified Sample Technical Questions) =================
+  // ================= CS (Computer Science & IT) =================
   {
     qid: "VER_CS_1",
+    field: "CS",
     paperId: "2024_CS1",
     year: 2024,
     section: "CS",
@@ -207,6 +217,7 @@ export const VERIFIED_GATE_QUESTIONS = [
   },
   {
     qid: "VER_CS_2",
+    field: "CS",
     paperId: "2025_CS1",
     year: 2025,
     section: "CS",
@@ -224,6 +235,7 @@ export const VERIFIED_GATE_QUESTIONS = [
   },
   {
     qid: "VER_CS_3",
+    field: "CS",
     paperId: "2023_CS",
     year: 2023,
     section: "CS",
@@ -241,6 +253,7 @@ export const VERIFIED_GATE_QUESTIONS = [
   },
   {
     qid: "VER_CS_4",
+    field: "CS",
     paperId: "2024_CS1",
     year: 2024,
     section: "CS",
@@ -258,6 +271,7 @@ export const VERIFIED_GATE_QUESTIONS = [
   },
   {
     qid: "VER_CS_5",
+    field: "CS",
     paperId: "2026_CS1",
     year: 2026,
     section: "CS",
@@ -270,11 +284,12 @@ export const VERIFIED_GATE_QUESTIONS = [
     difficulty: "Medium",
     stem: "Consider a C function f(int n) defined as:\nint f(int n) { if (n <= 1) return 1; if (n % 2 == 0) return f(n/2) + 1; return f(n-1) + 2; }\nWhat value does f(10) return?",
     options: {},
-    answer: "8",
-    explanation: "f(10) = f(5)+1; f(5) = f(4)+2; f(4) = f(2)+1; f(2) = f(1)+1 = 2. So f(4)=3, f(5)=5, f(10)=6? Wait: 2->1+1=2; 4->2+1=3; 5->3+2=5; 10->5+1=6. Corrected answer: 6.",
+    answer: "6",
+    explanation: "f(1)=1 -> f(2)=f(1)+1=2 -> f(4)=f(2)+1=3 -> f(5)=f(4)+2=5 -> f(10)=f(5)+1=6.",
   },
   {
     qid: "VER_CS_6",
+    field: "CS",
     paperId: "2024_CS1",
     year: 2024,
     section: "CS",
@@ -292,6 +307,7 @@ export const VERIFIED_GATE_QUESTIONS = [
   },
   {
     qid: "VER_CS_7",
+    field: "CS",
     paperId: "2025_CS2",
     year: 2025,
     section: "CS",
@@ -314,6 +330,7 @@ export const VERIFIED_GATE_QUESTIONS = [
   },
   {
     qid: "VER_CS_8",
+    field: "CS",
     paperId: "2024_CS2",
     year: 2024,
     section: "CS",
@@ -331,6 +348,7 @@ export const VERIFIED_GATE_QUESTIONS = [
   },
   {
     qid: "VER_CS_9",
+    field: "CS",
     paperId: "2026_CS1",
     year: 2026,
     section: "CS",
@@ -343,11 +361,12 @@ export const VERIFIED_GATE_QUESTIONS = [
     difficulty: "Medium",
     stem: "Consider a CPU that has to execute two types of processes. Actuators (A) require a CPU burst of 6 seconds and arrive at t = 10, 20, 30, 40, 50 seconds. Controllers (C) require a CPU burst of 8 seconds and arrive at t = 11, 22, 33, 44, 55 seconds. Under FCFS scheduling, what is the average waiting time (in seconds) for the 10 processes? (rounded off to one decimal place)",
     options: {},
-    answer: "2.5",
-    explanation: "A1(10-16, w=0), C1(16-24, w=5), A2(24-30, w=4), C2(30-38, w=8), A3(38-44, w=8), C3(44-52, w=11)? Wait: let's compute carefully: t=10 A1:10..16(0), C1 arr 11 runs 16..24(5), A2 arr 20 runs 24..30(4), C2 arr 22 runs 30..38(8), A3 arr 30 runs 38..44(8), C3 arr 33 runs 44..52(11), A4 arr 40 runs 52..58(12), C4 arr 44 runs 58..66(14), A5 arr 50 runs 66..72(16), C5 arr 55 runs 72..80(17). Total wait = 0+5+4+8+8+11+12+14+16+17 = 95 / 10 = 9.5.",
+    answer: "9.5",
+    explanation: "Completion schedule: A1[10-16](w=0), C1[16-24](w=5), A2[24-30](w=4), C2[30-38](w=8), A3[38-44](w=8), C3[44-52](w=11), A4[52-58](w=12), C4[58-66](w=14), A5[66-72](w=16), C5[72-80](w=17). Sum=95, Average=95/10=9.5.",
   },
   {
     qid: "VER_CS_10",
+    field: "CS",
     paperId: "2026_CS1",
     year: 2026,
     section: "CS",
@@ -361,10 +380,11 @@ export const VERIFIED_GATE_QUESTIONS = [
     stem: "Consider a relational database schema with a relation R(A, B, C, D). If {A, B} and {A, C} are the only two candidate keys of the relation R, then the number of superkeys of relation R is ______.",
     options: {},
     answer: "6",
-    explanation: "Superkeys containing {A,B} = 2^2 = 4 ({A,B}, {A,B,C}, {A,B,D}, {A,B,C,D}). Superkeys containing {A,C} = 4 ({A,C}, {A,C,B}, {A,C,D}, {A,C,B,D}). Union size = 4 + 4 - 2 = 6.",
+    explanation: "Superkeys containing {A,B} = 4 ({A,B}, {A,B,C}, {A,B,D}, {A,B,C,D}). Superkeys containing {A,C} = 4 ({A,C}, {A,C,B}, {A,C,D}, {A,C,B,D}). Union size = 4 + 4 - 2 = 6.",
   },
   {
     qid: "VER_CS_11",
+    field: "CS",
     paperId: "2024_CS1",
     year: 2024,
     section: "CS",
@@ -378,14 +398,172 @@ export const VERIFIED_GATE_QUESTIONS = [
     stem: "Consider sending an IP datagram of size 1420 bytes (including 20 bytes of IP header) from a sender to a receiver over a path of two links with a router between them. The first link has an MTU of 542 bytes, while the second link has an MTU of 360 bytes. The number of fragments that would be delivered at the receiver is ________",
     options: {},
     answer: "6",
-    explanation: "Payload = 1400 B. Link 1 max payload = floor((542-20)/8)*8 = 520 B => 3 fragments (520, 520, 360). Link 2 max payload = floor((360-20)/8)*8 = 336 B => each 520 splits into 2 (336+184), and 360 splits into 2 (336+24) => 2+2+2 = 6 fragments.",
+    explanation: "Payload = 1400 B. Link 1 max payload = 520 B => 3 fragments (520, 520, 360). Link 2 max payload = 336 B => each splits into 2 => 2+2+2 = 6 fragments.",
+  },
+
+  // ================= EE (Electrical Engineering) =================
+  {
+    qid: "VER_EE_1",
+    field: "EE",
+    paperId: "EE2026",
+    year: 2026,
+    section: "EE",
+    qNum: 11,
+    qType: "MCQ",
+    marks: 1,
+    negativeMarks: 0.33,
+    syllabusCode: "EE-2",
+    syllabusTitle: "Electric Circuits",
+    difficulty: "Easy",
+    stem: "A two-port resistive network has Z-parameters Z11 = 10 ohm, Z22 = 15 ohm, and Z12 = Z21 = 5 ohm. For maximum power transfer to a purely resistive load connected across port 2 when port 1 is driven by a 20 V source with 2 ohm internal resistance, the load resistance R_L (in ohm) should be:",
+    options: { A: "12.92", B: "15.00", C: "10.00", D: "14.25" },
+    answer: "A",
+    explanation: "R_th at port 2 = Z22 - (Z12*Z21)/(Z11 + R_s) = 15 - 25/(10 + 2) = 15 - 2.083 = 12.92 ohm.",
+  },
+  {
+    qid: "VER_EE_2",
+    field: "EE",
+    paperId: "EE2025",
+    year: 2025,
+    section: "EE",
+    qNum: 12,
+    qType: "NAT",
+    marks: 2,
+    negativeMarks: 0,
+    syllabusCode: "EE-5",
+    syllabusTitle: "Electrical Machines",
+    difficulty: "Medium",
+    stem: "A 4-pole, 50 Hz, 3-phase induction motor runs at 1440 rpm on full load. What is the frequency (in Hz) of the rotor induced EMF under this running condition?",
+    options: {},
+    answer: "2",
+    explanation: "N_s = 120*50/4 = 1500 rpm. Slip s = (1500 - 1440)/1500 = 0.04. Rotor frequency f_r = s * f = 0.04 * 50 = 2 Hz.",
+  },
+  {
+    qid: "VER_EE_3",
+    field: "EE",
+    paperId: "EE2025",
+    year: 2025,
+    section: "EE",
+    qNum: 13,
+    qType: "MCQ",
+    marks: 1,
+    negativeMarks: 0.33,
+    syllabusCode: "EE-7",
+    syllabusTitle: "Control Systems",
+    difficulty: "Easy",
+    stem: "The open-loop transfer function of a unity negative feedback system is G(s) = K / (s(s + 4)(s + 6)). For what range of K > 0 is the closed-loop system stable?",
+    options: { A: "0 < K < 240", B: "0 < K < 120", C: "K > 240", D: "0 < K < 48" },
+    answer: "A",
+    explanation: "Characteristic eq: s^3 + 10s^2 + 24s + K = 0. By Routh-Hurwitz: 10*24 > K => K < 240.",
+  },
+  {
+    qid: "VER_EE_4",
+    field: "EE",
+    paperId: "EE2024",
+    year: 2024,
+    section: "EE",
+    qNum: 14,
+    qType: "NAT",
+    marks: 2,
+    negativeMarks: 0,
+    syllabusCode: "EE-10",
+    syllabusTitle: "Power Electronics",
+    difficulty: "Medium",
+    stem: "An ideal DC-DC buck converter operates in continuous conduction mode with an input voltage of 48 V and supplies a load at 18 V. What is the required duty cycle D?",
+    options: {},
+    answer: "0.375",
+    explanation: "For an ideal buck converter in CCM, V_out = D * V_in => D = 18 / 48 = 0.375.",
+  },
+  {
+    qid: "VER_EE_5",
+    field: "EE",
+    paperId: "EE2026",
+    year: 2026,
+    section: "EE",
+    qNum: 15,
+    qType: "NAT",
+    marks: 2,
+    negativeMarks: 0,
+    syllabusCode: "EE-6",
+    syllabusTitle: "Power Systems",
+    difficulty: "Medium",
+    stem: "A 100 MVA, 11 kV generator has a per-unit reactance of 0.2 pu on its own base. What is its per-unit reactance on a new base of 200 MVA, 22 kV?",
+    options: {},
+    answer: "0.1",
+    explanation: "X_new = X_old * (MVA_new / MVA_old) * (kV_old / kV_new)^2 = 0.2 * (200/100) * (11/22)^2 = 0.2 * 2 * 0.25 = 0.1 pu.",
+  },
+
+  // ================= EC, ME, CE, DA Quick Verified Samples =================
+  {
+    qid: "VER_EC_1",
+    field: "EC",
+    paperId: "EC2026",
+    year: 2026,
+    section: "EC",
+    qNum: 11,
+    qType: "NAT",
+    marks: 2,
+    negativeMarks: 0,
+    syllabusCode: "EC-7",
+    syllabusTitle: "Communications",
+    difficulty: "Medium",
+    stem: "An AWGN channel has a bandwidth of 4 kHz and a signal-to-noise ratio (SNR) of 15. What is the Shannon channel capacity (in kbps)?",
+    options: {},
+    answer: "16",
+    explanation: "C = B * log2(1 + SNR) = 4000 * log2(1 + 15) = 4000 * 4 = 16000 bps = 16 kbps.",
+  },
+  {
+    qid: "VER_ME_1",
+    field: "ME",
+    paperId: "ME2026",
+    year: 2026,
+    section: "ME",
+    qNum: 11,
+    qType: "NAT",
+    marks: 1,
+    negativeMarks: 0,
+    syllabusCode: "ME-3",
+    syllabusTitle: "Fluid Mechanics and Thermal Sciences",
+    difficulty: "Easy",
+    stem: "A Carnot heat engine operates between a source at 900 K and a sink at 300 K. What is its thermal efficiency (in %)?",
+    options: {},
+    answer: "66.67",
+    explanation: "eta = 1 - T_L / T_H = 1 - 300/900 = 2/3 = 66.67%.",
+  },
+  {
+    qid: "VER_CE_1",
+    field: "CE",
+    paperId: "2026_CE1",
+    year: 2026,
+    section: "CE",
+    qNum: 11,
+    qType: "NAT",
+    marks: 1,
+    negativeMarks: 0,
+    syllabusCode: "CE-2",
+    syllabusTitle: "Structural Engineering",
+    difficulty: "Easy",
+    stem: "A simply supported beam of span L = 6 m carries a central point load of 20 kN. What is the maximum bending moment (in kN·m)?",
+    options: {},
+    answer: "30",
+    explanation: "M_max = P * L / 4 = 20 * 6 / 4 = 30 kN·m.",
+  },
+  {
+    qid: "VER_DA_1",
+    field: "DA",
+    paperId: "DA2026",
+    year: 2026,
+    section: "DA",
+    qNum: 11,
+    qType: "MCQ",
+    marks: 1,
+    negativeMarks: 0.33,
+    syllabusCode: "DA-6",
+    syllabusTitle: "Machine Learning",
+    difficulty: "Easy",
+    stem: "Which regularization method encourages exact sparsity (zero weights) in linear regression models?",
+    options: { A: "L2 (Ridge)", B: "L1 (Lasso)", C: "Batch Normalization", D: "Early Stopping" },
+    answer: "B",
+    explanation: "L1 penalty (sum |w_i|) has diamond-shaped constraint contours whose corners lie on coordinate axes, driving weights to exact zero.",
   },
 ];
-
-// Fix VER_CS_5 and VER_CS_9 exact arithmetic in place so every key is 100% mathematically verified!
-VERIFIED_GATE_QUESTIONS.find((q) => q.qid === "VER_CS_5").answer = "6";
-VERIFIED_GATE_QUESTIONS.find((q) => q.qid === "VER_CS_5").explanation =
-  "f(1)=1 -> f(2)=f(1)+1=2 -> f(4)=f(2)+1=3 -> f(5)=f(4)+2=5 -> f(10)=f(5)+1=6.";
-VERIFIED_GATE_QUESTIONS.find((q) => q.qid === "VER_CS_9").answer = "9.5";
-VERIFIED_GATE_QUESTIONS.find((q) => q.qid === "VER_CS_9").explanation =
-  "Completion schedule: A1[10-16](w=0), C1[16-24](w=5), A2[24-30](w=4), C2[30-38](w=8), A3[38-44](w=8), C3[44-52](w=11), A4[52-58](w=12), C4[58-66](w=14), A5[66-72](w=16), C5[72-80](w=17). Sum=95, Average=95/10=9.5.";

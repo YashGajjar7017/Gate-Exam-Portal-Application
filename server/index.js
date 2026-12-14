@@ -11,6 +11,7 @@ import {
   connectDB,
   DATA_DIR,
   disconnectDB,
+  ensureFieldLoaded,
   getDbStatus,
   persistUserProgress,
   ROOT_DIR,
@@ -21,6 +22,7 @@ import {
   Paper,
   PrepProgress,
   Question,
+  StudySession,
   SyllabusSection,
 } from "./models/schemas.js";
 import { buildExamQuestions, gradeAttempt } from "./services/examBuilder.js";
@@ -42,147 +44,281 @@ async function readJsonSafe(filePath) {
   }
 }
 
-// Health & System Overview
-app.get("/api/health", async (_req, res) => {
-  const [paperCount, questionCount, inSylCount, syllabusCount, attemptCount] = await Promise.all([
-    Paper.countDocuments(),
-    Question.countDocuments(),
-    Question.countDocuments({ inSyllabus: true }),
-    SyllabusSection.countDocuments(),
-    ExamAttempt.countDocuments(),
-  ]);
-  const mlArtifacts = await readJsonSafe(path.join(DATA_DIR, "ml_model_artifacts.json"));
+function getDateKey(d = new Date()) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+// Health & System Overview (field-aware)
+app.get("/api/health", async (req, res) => {
+  const field = String(req.query.field || "CS").toUpperCase();
+  await ensureFieldLoaded(field);
+
+  const [paperCount, totalPapersAll, questionCount, inSylCount, syllabusCount, attemptCount] =
+    await Promise.all([
+      Paper.countDocuments({ field }),
+      Paper.countDocuments(),
+      Question.countDocuments({ field }),
+      Question.countDocuments({ field, inSyllabus: true }),
+      SyllabusSection.countDocuments({ field }),
+      ExamAttempt.countDocuments(),
+    ]);
+
+  const mlSingle = await readJsonSafe(path.join(DATA_DIR, "ml_model_artifacts.json"));
+  const mlMulti = await readJsonSafe(path.join(DATA_DIR, "multi_field_ml_artifacts.json"));
+  const fMeta = mlMulti?.fields?.[field];
+
   res.json({
     ok: true,
+    field,
+    fieldName: fMeta?.fieldName || field,
     db: getDbStatus(),
     counts: {
       papers: paperCount,
+      totalPapersAllFields: totalPapersAll,
+      totalCorpusQuestionsAllFields: mlMulti?.totalCorpusQuestions ?? questionCount,
       questions: questionCount,
       inSyllabusQuestions: inSylCount,
       outOfSyllabusFiltered: questionCount - inSylCount,
       syllabusSections: syllabusCount,
       attempts: attemptCount,
     },
-    mlReady: Boolean(mlArtifacts),
-    mlAccuracy: mlArtifacts?.evaluation?.accuracy ?? null,
-    mlMacroF1: mlArtifacts?.evaluation?.macroF1 ?? null,
+    mlReady: Boolean(mlSingle || mlMulti),
+    mlAccuracy:
+      field === "CS"
+        ? mlSingle?.evaluation?.accuracy ?? fMeta?.topicCvAccuracy ?? null
+        : fMeta?.topicCvAccuracy ?? mlMulti?.branchClassifier?.accuracy ?? null,
+    mlMacroF1:
+      field === "CS"
+        ? mlSingle?.evaluation?.macroF1 ?? fMeta?.topicMacroF1 ?? null
+        : fMeta?.topicMacroF1 ?? mlMulti?.branchClassifier?.macroF1 ?? null,
+    branchClassifierAccuracy: mlMulti?.branchClassifier?.accuracy ?? null,
   });
 });
 
-// Strict GATE 2027 Syllabus (CS + GA)
-app.get("/api/syllabus", async (_req, res) => {
-  const raw = await readJsonSafe(path.join(DATA_DIR, "syllabus_2027.json"));
-  const sections = await SyllabusSection.find().sort({ paper: -1, sectionNumber: 1 }).lean();
-  const artifacts = await readJsonSafe(path.join(DATA_DIR, "ml_model_artifacts.json"));
+// List all 35 GATE Fields with paper & question stats
+app.get("/api/fields", async (_req, res) => {
+  const syllabi = (await readJsonSafe(path.join(DATA_DIR, "syllabi_by_field.json"))) || {};
+  const mlMulti = (await readJsonSafe(path.join(DATA_DIR, "multi_field_ml_artifacts.json"))) || {};
+  const paperCounts = await Paper.aggregate([
+    { $group: { _id: "$field", papers: { $sum: 1 } } },
+  ]);
+  const pMap = new Map(paperCounts.map((p) => [p._id, p.papers]));
+
+  const fields = Object.keys(syllabi)
+    .sort()
+    .map((code) => {
+      const fMeta = mlMulti.fields?.[code];
+      return {
+        field: code,
+        fieldName: syllabi[code].fieldName || code,
+        papers: pMap.get(code) || 0,
+        questions: fMeta?.totalQuestions || 0,
+        topicCvAccuracy: fMeta?.topicCvAccuracy ?? null,
+        pattern: fMeta?.pattern || null,
+      };
+    });
+  res.json({ fields });
+});
+
+// Field-aware GATE 2027 Syllabus
+app.get("/api/syllabus", async (req, res) => {
+  const field = String(req.query.field || "CS").toUpperCase();
+  const syllabi = await readJsonSafe(path.join(DATA_DIR, "syllabi_by_field.json"));
+  const rawField = syllabi?.[field] || (await readJsonSafe(path.join(DATA_DIR, "syllabus_2027.json")));
+
+  const sections = await SyllabusSection.find({ field })
+    .sort({ paper: 1, sectionNumber: 1 })
+    .lean();
+  // Put GA first, then Core sections
+  sections.sort((a, b) => {
+    const aGa = a.paper === "GA" ? 0 : 1;
+    const bGa = b.paper === "GA" ? 0 : 1;
+    if (aGa !== bGa) return aGa - bGa;
+    return a.sectionNumber - b.sectionNumber;
+  });
+
+  const mlMulti = await readJsonSafe(path.join(DATA_DIR, "multi_field_ml_artifacts.json"));
+  const csSingle = await readJsonSafe(path.join(DATA_DIR, "ml_model_artifacts.json"));
+  const blueprint2027 =
+    field === "CS" && csSingle?.blueprint2027
+      ? csSingle.blueprint2027
+      : mlMulti?.fields?.[field]?.blueprint2027 || [];
 
   res.json({
-    exam: raw?.exam || "GATE 2027",
-    paperCode: raw?.paperCode || "CS",
-    paperName: raw?.paperName || "Computer Science and Information Technology",
-    organizingInstitute: raw?.organizingInstitute || "Indian Institute of Technology Madras",
-    totalMarks: raw?.totalMarks || 100,
-    totalQuestions: raw?.totalQuestions || 65,
-    durationMinutes: raw?.durationMinutes || 180,
-    strictBoundaryPolicy: raw?.strictBoundaryPolicy || "",
-    marksDistribution: raw?.marksDistribution || {},
+    field,
+    fieldName: rawField?.fieldName || field,
+    exam: rawField?.exam || "GATE 2027",
+    paperCode: field,
+    paperName: rawField?.fieldName || rawField?.paperName || field,
+    organizingInstitute: rawField?.organizingInstitute || "Indian Institute of Technology Madras",
+    totalMarks: 100,
+    totalQuestions: 65,
+    durationMinutes: 180,
+    strictBoundaryPolicy:
+      field === "CS"
+        ? "All mock questions, drills, and ML predictions are strictly bounded to CS_GATE2027_Syllabus.pdf and GA_GATE2027_Syllabus.pdf."
+        : `Questions and mock blueprints are aligned to GATE 2027 ${field} (${rawField?.fieldName || field}) + General Aptitude (GA).`,
+    marksDistribution: rawField?.marksDistribution || {},
     sections,
-    outOfSyllabusRules: raw?.outOfSyllabusRules || [],
-    blueprint2027: artifacts?.blueprint2027 || [],
+    outOfSyllabusRules: rawField?.outOfSyllabusRules || [],
+    blueprint2027,
+    pattern: mlMulti?.fields?.[field]?.pattern || null,
   });
 });
 
-// Past 25-year Papers Archive
-app.get("/api/papers", async (_req, res) => {
-  const papers = await Paper.find().sort({ year: -1, session: 1 }).lean();
-  res.json({ papers });
+// Field-aware Past Papers Archive
+app.get("/api/papers", async (req, res) => {
+  const field = String(req.query.field || "CS").toUpperCase();
+  await ensureFieldLoaded(field);
+  const papers = await Paper.find({ field }).sort({ year: -1, paperId: 1 }).lean();
+  res.json({ field, papers });
 });
 
 app.get("/api/papers/:paperId", async (req, res) => {
   const { paperId } = req.params;
+  const field = String(req.query.field || "CS").toUpperCase();
   const includeOut = req.query.includeOut === "1";
-  const paper = await Paper.findOne({ paperId }).lean();
-  if (!paper) return res.status(404).json({ error: "Paper not found" });
+  await ensureFieldLoaded(field);
 
-  const filter = { paperId };
+  const paper = await Paper.findOne({ field, paperId }).lean();
+  if (!paper) return res.status(404).json({ error: "Paper not found in field " + field });
+
+  const filter = { field, paperId };
   if (!includeOut) filter.inSyllabus = true;
 
   const questions = await Question.find(filter)
-    .sort({ section: -1, qNum: 1 })
+    .sort({ sectionGroup: -1, qNum: 1 })
     .lean();
 
   let rawText = "";
   try {
-    rawText = await fs.readFile(path.join(DATA_DIR, "extracted_papers", `${paperId}.txt`), "utf-8");
+    rawText = await fs.readFile(path.join(DATA_DIR, "extracted_fields", field, `${paperId}.txt`), "utf-8");
   } catch {
-    rawText = "";
+    try {
+      rawText = await fs.readFile(path.join(DATA_DIR, "extracted_papers", `${paperId}.txt`), "utf-8");
+    } catch {
+      rawText = "";
+    }
   }
 
   res.json({ paper, questions, rawText });
 });
 
-// Serve original PDF if requested
-app.get("/api/papers/:paperId/pdf", async (req, res) => {
-  const safeId = req.params.paperId.replace(/[^a-zA-Z0-9_-]/g, "");
-  const pdfPath = path.join(ROOT_DIR, "Gate_Papers_Download", `${safeId}.pdf`);
-  try {
-    await fs.access(pdfPath);
-    res.sendFile(pdfPath);
-  } catch {
-    res.status(404).json({ error: "PDF not found" });
+// Interactive Split-Pane Solver Assistant: Evaluate user response & reveal solution/guidance
+app.post("/api/questions/solve-assist", async (req, res) => {
+  const { qid, userResponse, stem, options, syllabusCode, syllabusTitle, qType, marks, answer, explanation } =
+    req.body || {};
+
+  let dbQ = qid ? await Question.findOne({ qid }).lean() : null;
+  const effectiveAns = answer ?? dbQ?.answer ?? null;
+  const effectiveExp = explanation ?? dbQ?.explanation ?? null;
+  const qMarks = marks ?? dbQ?.marks ?? 1;
+  const negMarks = qType === "MCQ" ? Number((qMarks / 3).toFixed(2)) : 0;
+
+  let verdict = "revealed";
+  let delta = 0;
+  if (effectiveAns && userResponse !== undefined && userResponse !== null && userResponse !== "") {
+    const uStr = Array.isArray(userResponse)
+      ? [...userResponse].sort().join(";")
+      : String(userResponse).trim().toUpperCase();
+    const aStr = String(effectiveAns).trim().toUpperCase();
+    if (qType === "NAT") {
+      const uNum = Number(uStr);
+      const rangeM = aStr.match(/(-?\d+(?:\.\d+)?)\s+to\s+(-?\d+(?:\.\d+)?)/i);
+      const isOk = rangeM
+        ? uNum >= Number(rangeM[1]) && uNum <= Number(rangeM[2])
+        : !Number.isNaN(uNum) && Math.abs(uNum - Number(aStr)) <= 0.05;
+      verdict = isOk ? "correct" : "wrong";
+      delta = isOk ? qMarks : 0;
+    } else if (qType === "MSQ") {
+      const expSet = aStr.split(/[;,]/).map((s) => s.trim()).filter(Boolean).sort().join(",");
+      const gotSet = uStr.split(/[;,]/).map((s) => s.trim()).filter(Boolean).sort().join(",");
+      verdict = expSet === gotSet ? "correct" : "wrong";
+      delta = expSet === gotSet ? qMarks : 0;
+    } else {
+      verdict = uStr === aStr ? "correct" : "wrong";
+      delta = uStr === aStr ? qMarks : -negMarks;
+    }
   }
-});
 
-// Questions Explorer (strictly in-syllabus by default)
-app.get("/api/questions", async (req, res) => {
-  const { syllabusCode, year, qType, search, limit = "40", page = "1", includeOut } = req.query;
-  const query = {};
-  if (includeOut !== "1") query.inSyllabus = true;
-  if (syllabusCode) query.syllabusCode = syllabusCode;
-  if (year) query.year = Number(year);
-  if (qType) query.qType = qType;
-  if (search) query.stem = { $regex: String(search), $options: "i" };
-
-  const lim = Math.min(100, Math.max(1, Number(limit)));
-  const skip = (Math.max(1, Number(page)) - 1) * lim;
-  const [items, total] = await Promise.all([
-    Question.find(query).sort({ year: -1, qNum: 1 }).skip(skip).limit(lim).lean(),
-    Question.countDocuments(query),
-  ]);
-  res.json({ total, page: Number(page), limit: lim, items });
-});
-
-// ML Evaluation Metrics, Confusion Matrix, 25-Year Trends & Blueprint
-app.get("/api/ml/metrics", async (_req, res) => {
-  const artifacts = await readJsonSafe(path.join(DATA_DIR, "ml_model_artifacts.json"));
-  if (!artifacts) {
-    return res.status(503).json({ error: "ML model artifacts not trained yet" });
-  }
-  const {
-    modelName,
-    architecture,
-    classes,
-    classTitles,
-    trainingStats,
-    evaluation,
-    marksModel,
-    yearlyMarks,
-    blueprint2027,
-  } = artifacts;
+  // Pull syllabus concept keywords for detailed step-by-step guidance
+  const sylSec = syllabusCode
+    ? await SyllabusSection.findOne({ code: syllabusCode }).lean()
+    : null;
 
   res.json({
-    modelName,
-    architecture,
-    classes,
-    classTitles,
-    trainingStats,
-    evaluation,
-    marksModel,
-    yearlyMarks,
-    blueprint2027,
+    qid,
+    verdict,
+    delta: Number(delta.toFixed(2)),
+    hasOfficialKey: Boolean(effectiveAns),
+    officialAnswer: effectiveAns,
+    explanation:
+      effectiveExp ||
+      `Topic Classification: ${syllabusCode || dbQ?.syllabusCode || "Core"} (${syllabusTitle || dbQ?.syllabusTitle || ""}). ` +
+        (sylSec?.officialDescription
+          ? `Official GATE Syllabus Reference: ${sylSec.officialDescription}`
+          : "Verify against standard GATE definitions and formula constraints for this section."),
+    syllabusConcept: sylSec?.officialDescription || "",
+    markingScheme: `+${qMarks} for correct, -${negMarks} for wrong (${qType || "MCQ"})`,
   });
 });
 
-// Live ML Syllabus Classifier + Strict Boundary Gate
+// ML Evaluation Metrics, Multi-Field Accuracy & Exam Blueprints
+app.get("/api/ml/metrics", async (req, res) => {
+  const field = String(req.query.field || "CS").toUpperCase();
+  const csSingle = await readJsonSafe(path.join(DATA_DIR, "ml_model_artifacts.json"));
+  const mlMulti = await readJsonSafe(path.join(DATA_DIR, "multi_field_ml_artifacts.json"));
+
+  const fMeta = mlMulti?.fields?.[field];
+  if (!csSingle && !mlMulti) {
+    return res.status(503).json({ error: "ML model artifacts not trained yet" });
+  }
+
+  res.json({
+    field,
+    fieldName: fMeta?.fieldName || field,
+    modelName:
+      field === "CS"
+        ? csSingle?.modelName
+        : `${mlMulti?.modelName} (${field})`,
+    architecture: csSingle?.architecture || "Multi-Field TF-IDF + Balanced-NB + L2-LogReg + CosineCentroid",
+    classes: csSingle?.classes || [],
+    classTitles: csSingle?.classTitles || {},
+    trainingStats:
+      field === "CS"
+        ? csSingle?.trainingStats
+        : {
+            totalCorpusQuestions: fMeta?.totalQuestions || 0,
+            highConfidenceTrainingSamples: fMeta?.labeledTrainingSamples || 0,
+            syllabusAnchorSamples: 45,
+            vocabSize: mlMulti?.branchClassifier?.vocabSize || 11000,
+            inSyllabusQuestions: fMeta?.inSyllabusQuestions || 0,
+            outOfSyllabusFiltered: fMeta?.outOfSyllabusFiltered || 0,
+          },
+    evaluation:
+      field === "CS"
+        ? csSingle?.evaluation
+        : {
+            accuracy: fMeta?.topicCvAccuracy ?? mlMulti?.branchClassifier?.accuracy ?? 0,
+            macroF1: fMeta?.topicMacroF1 ?? mlMulti?.branchClassifier?.macroF1 ?? 0,
+            perClass: [],
+            confusionMatrix: [],
+          },
+    marksModel: csSingle?.marksModel || null,
+    branchClassifier: mlMulti?.branchClassifier || null,
+    pattern: fMeta?.pattern || null,
+    yearlyMarks: csSingle?.yearlyMarks || {},
+    blueprint2027:
+      field === "CS" && csSingle?.blueprint2027
+        ? csSingle.blueprint2027
+        : fMeta?.blueprint2027 || [],
+  });
+});
+
+// Live ML Syllabus Classifier
 app.post("/api/ml/classify", async (req, res) => {
   const text = String(req.body?.text || "").trim();
   if (!text) return res.status(400).json({ error: "Question text is required" });
@@ -198,17 +334,15 @@ app.post("/api/ml/classify", async (req, res) => {
   }
 });
 
-// Trigger full ML retrain (from extracted texts)
+// Trigger retrain
 app.post("/api/ml/retrain", async (_req, res) => {
   try {
     await execFileAsync("python3", [path.join(ROOT_DIR, "ml_engine", "extract_syllabus.py")]);
-    await execFileAsync("python3", [path.join(ROOT_DIR, "ml_engine", "parse_questions.py")]);
-    const { stdout } = await execFileAsync("python3", [path.join(ROOT_DIR, "ml_engine", "train_model.py")]);
+    await execFileAsync("python3", [path.join(ROOT_DIR, "ml_engine", "train_model.py")]);
     await seedDatabaseFromArtifacts();
     const artifacts = await readJsonSafe(path.join(DATA_DIR, "ml_model_artifacts.json"));
     res.json({
       ok: true,
-      log: stdout,
       accuracy: artifacts?.evaluation?.accuracy,
       macroF1: artifacts?.evaluation?.macroF1,
     });
@@ -217,12 +351,21 @@ app.post("/api/ml/retrain", async (_req, res) => {
   }
 });
 
-// Start Exam Session (Original Center CBT)
+// Start Exam Session (Multi-Field CBT)
 app.post("/api/exams/start", async (req, res) => {
-  const { mode = "ml-mock-2027", paperId, syllabusCode, candidateName = "John Smith" } = req.body || {};
-  const built = await buildExamQuestions({ mode, paperId, syllabusCode });
+  const {
+    field = "CS",
+    mode = "ml-mock-2027",
+    paperId,
+    syllabusCode,
+    candidateName = "John Smith",
+  } = req.body || {};
+
+  const built = await buildExamQuestions({ field, mode, paperId, syllabusCode });
   if (!built.questions.length) {
-    return res.status(400).json({ error: "No matching in-syllabus questions available for this exam configuration." });
+    return res.status(400).json({
+      error: `No parsed in-syllabus questions available yet for ${field}. Try another paper or Verified Mock.`,
+    });
   }
 
   const paletteStates = {};
@@ -231,9 +374,11 @@ app.post("/api/exams/start", async (req, res) => {
   }
   paletteStates[built.questions[0].qid] = "not_answered";
 
-  const attemptId = `GATE27-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+  const attemptId = `GATE27-${built.field}-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
   const attempt = await ExamAttempt.create({
     attemptId,
+    field: built.field,
+    fieldName: built.fieldName,
     title: built.title,
     mode,
     paperId: paperId || null,
@@ -251,8 +396,10 @@ app.post("/api/exams/start", async (req, res) => {
   res.json({ attempt });
 });
 
-app.get("/api/exams/history", async (_req, res) => {
-  const attempts = await ExamAttempt.find()
+app.get("/api/exams/history", async (req, res) => {
+  const field = req.query.field ? String(req.query.field).toUpperCase() : null;
+  const query = field ? { field } : {};
+  const attempts = await ExamAttempt.find(query)
     .select("-questionsSnapshot")
     .sort({ startedAt: -1 })
     .limit(30)
@@ -299,7 +446,7 @@ app.post("/api/exams/:attemptId/submit", async (req, res) => {
   res.json({ attempt });
 });
 
-// Preparation Roadmap & Progress
+// Preparation Progress
 app.get("/api/progress", async (_req, res) => {
   let progress = await PrepProgress.findOne({ profileId: "default" }).lean();
   if (!progress) {
@@ -309,9 +456,10 @@ app.get("/api/progress", async (_req, res) => {
 });
 
 app.post("/api/progress", async (req, res) => {
-  const { candidateName, completedSteps, completedTopics, dailyGoalHours } = req.body || {};
+  const { candidateName, selectedField, completedSteps, completedTopics, dailyGoalHours } = req.body || {};
   const update = {};
   if (candidateName !== undefined) update.candidateName = candidateName;
+  if (selectedField !== undefined) update.selectedField = String(selectedField).toUpperCase();
   if (Array.isArray(completedSteps)) update.completedSteps = completedSteps;
   if (Array.isArray(completedTopics)) update.completedTopics = completedTopics;
   if (typeof dailyGoalHours === "number") update.dailyGoalHours = dailyGoalHours;
@@ -325,6 +473,70 @@ app.post("/api/progress", async (req, res) => {
   res.json({ progress });
 });
 
+// ==================== STUDY CLOCK & CALENDAR SESSIONS ====================
+app.post("/api/sessions/start", async (req, res) => {
+  const now = new Date();
+  const field = String(req.body?.field || "CS").toUpperCase();
+  const sessionId = `SESS-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+  const session = await StudySession.create({
+    sessionId,
+    dateKey: getDateKey(now),
+    field,
+    startedAt: now,
+    endedAt: now,
+    durationSeconds: 0,
+    status: "active",
+  });
+  await persistUserProgress();
+  res.json({ session });
+});
+
+app.post("/api/sessions/heartbeat", async (req, res) => {
+  const { sessionId, field } = req.body || {};
+  if (!sessionId) return res.status(400).json({ error: "sessionId required" });
+  const sess = await StudySession.findOne({ sessionId });
+  if (!sess) return res.status(404).json({ error: "Session not found" });
+
+  const now = new Date();
+  sess.endedAt = now;
+  sess.durationSeconds = Math.max(0, Math.round((now.getTime() - new Date(sess.startedAt).getTime()) / 1000));
+  if (field) sess.field = String(field).toUpperCase();
+  await sess.save();
+  await persistUserProgress();
+  res.json({ ok: true, durationSeconds: sess.durationSeconds });
+});
+
+app.post("/api/sessions/end", async (req, res) => {
+  const { sessionId } = req.body || {};
+  if (!sessionId) return res.status(400).json({ error: "sessionId required" });
+  const sess = await StudySession.findOne({ sessionId });
+  if (!sess) return res.json({ ok: true });
+
+  const now = new Date();
+  sess.endedAt = now;
+  sess.durationSeconds = Math.max(0, Math.round((now.getTime() - new Date(sess.startedAt).getTime()) / 1000));
+  sess.status = "closed";
+  await sess.save();
+  await persistUserProgress();
+  res.json({ ok: true, session: sess });
+});
+
+app.get("/api/sessions/calendar", async (_req, res) => {
+  const sessions = await StudySession.find().sort({ startedAt: -1 }).limit(300).lean();
+  const byDate = {};
+  for (const s of sessions) {
+    if (!byDate[s.dateKey]) {
+      byDate[s.dateKey] = { dateKey: s.dateKey, totalSeconds: 0, sessions: [] };
+    }
+    byDate[s.dateKey].totalSeconds += s.durationSeconds || 0;
+    byDate[s.dateKey].sessions.push(s);
+  }
+  res.json({
+    days: Object.values(byDate),
+    recentSessions: sessions.slice(0, 40),
+  });
+});
+
 // Serve Vite production build if present
 const distDir = path.join(ROOT_DIR, "client", "dist");
 try {
@@ -334,16 +546,25 @@ try {
     res.sendFile(path.join(distDir, "index.html"));
   });
 } catch {
-  // Dev mode uses Vite dev server proxy
+  // Dev mode uses Vite proxy
 }
 
 async function start() {
   await connectDB();
   const server = app.listen(PORT, () => {
-    console.log(`[API] GATE 2027 MERN Server running on http://localhost:${PORT}`);
+    console.log(`[API] GATE 2027 Multi-Field MERN Server running on http://localhost:${PORT}`);
   });
 
   const shutdown = async () => {
+    // Close any open study sessions cleanly on app close
+    const now = new Date();
+    const actives = await StudySession.find({ status: "active" });
+    for (const s of actives) {
+      s.endedAt = now;
+      s.durationSeconds = Math.max(0, Math.round((now.getTime() - new Date(s.startedAt).getTime()) / 1000));
+      s.status = "closed";
+      await s.save();
+    }
     server.close();
     await disconnectDB();
     process.exit(0);

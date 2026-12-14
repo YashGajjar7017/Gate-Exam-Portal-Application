@@ -1,0 +1,4799 @@
+[
+  {
+    "field": "AE",
+    "fieldName": "Aerospace Engineering",
+    "paperId": "AE2007",
+    "file": "AE2007.pdf",
+    "pages": 21,
+    "method": "image-only",
+    "chars": 21
+  },
+  {
+    "field": "AE",
+    "fieldName": "Aerospace Engineering",
+    "paperId": "AE2008",
+    "file": "AE2008.pdf",
+    "pages": 14,
+    "method": "image-only",
+    "chars": 14
+  },
+  {
+    "field": "AE",
+    "fieldName": "Aerospace Engineering",
+    "paperId": "AE2009",
+    "file": "AE2009.pdf",
+    "pages": 13,
+    "method": "image-only",
+    "chars": 13
+  },
+  {
+    "field": "AE",
+    "fieldName": "Aerospace Engineering",
+    "paperId": "AE2010",
+    "file": "AE2010.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 16
+  },
+  {
+    "field": "AE",
+    "fieldName": "Aerospace Engineering",
+    "paperId": "AE2011",
+    "file": "AE2011.pdf",
+    "pages": 11,
+    "method": "pdftotext",
+    "chars": 35361
+  },
+  {
+    "field": "AE",
+    "fieldName": "Aerospace Engineering",
+    "paperId": "AE2012",
+    "file": "AE2012.pdf",
+    "pages": 10,
+    "method": "pdftotext",
+    "chars": 32037
+  },
+  {
+    "field": "AE",
+    "fieldName": "Aerospace Engineering",
+    "paperId": "AE2013",
+    "file": "AE2013.pdf",
+    "pages": 19,
+    "method": "pdftotext",
+    "chars": 39807
+  },
+  {
+    "field": "AE",
+    "fieldName": "Aerospace Engineering",
+    "paperId": "AE2014",
+    "file": "AE2014.pdf",
+    "pages": 18,
+    "method": "pdftotext",
+    "chars": 54885
+  },
+  {
+    "field": "AE",
+    "fieldName": "Aerospace Engineering",
+    "paperId": "AE2015",
+    "file": "AE2015.pdf",
+    "pages": 21,
+    "method": "image-only",
+    "chars": 5074
+  },
+  {
+    "field": "AE",
+    "fieldName": "Aerospace Engineering",
+    "paperId": "AE2016",
+    "file": "AE2016.pdf",
+    "pages": 14,
+    "method": "pdftotext",
+    "chars": 29243
+  },
+  {
+    "field": "AE",
+    "fieldName": "Aerospace Engineering",
+    "paperId": "AE2017",
+    "file": "AE2017.pdf",
+    "pages": 23,
+    "method": "image-only",
+    "chars": 6390
+  },
+  {
+    "field": "AE",
+    "fieldName": "Aerospace Engineering",
+    "paperId": "AE2018",
+    "file": "AE2018.pdf",
+    "pages": 15,
+    "method": "pdftotext",
+    "chars": 31365
+  },
+  {
+    "field": "AE",
+    "fieldName": "Aerospace Engineering",
+    "paperId": "AE2019",
+    "file": "AE2019.pdf",
+    "pages": 18,
+    "method": "image-only",
+    "chars": 18
+  },
+  {
+    "field": "AE",
+    "fieldName": "Aerospace Engineering",
+    "paperId": "AE2020",
+    "file": "AE2020.pdf",
+    "pages": 17,
+    "method": "image-only",
+    "chars": 8223
+  },
+  {
+    "field": "AE",
+    "fieldName": "Aerospace Engineering",
+    "paperId": "AE2021",
+    "file": "AE2021.pdf",
+    "pages": 35,
+    "method": "image-only",
+    "chars": 35
+  },
+  {
+    "field": "AE",
+    "fieldName": "Aerospace Engineering",
+    "paperId": "AE2022",
+    "file": "AE2022.pdf",
+    "pages": 42,
+    "method": "pdftotext",
+    "chars": 29711
+  },
+  {
+    "field": "AE",
+    "fieldName": "Aerospace Engineering",
+    "paperId": "AE2023",
+    "file": "AE2023.pdf",
+    "pages": 35,
+    "method": "pdftotext",
+    "chars": 38443
+  },
+  {
+    "field": "AE",
+    "fieldName": "Aerospace Engineering",
+    "paperId": "AE2024",
+    "file": "AE2024.pdf",
+    "pages": 40,
+    "method": "pdftotext",
+    "chars": 37720
+  },
+  {
+    "field": "AE",
+    "fieldName": "Aerospace Engineering",
+    "paperId": "AE2025",
+    "file": "AE2025.pdf",
+    "pages": 34,
+    "method": "pdftotext",
+    "chars": 35368
+  },
+  {
+    "field": "AE",
+    "fieldName": "Aerospace Engineering",
+    "paperId": "AE2026",
+    "file": "AE2026.pdf",
+    "pages": 39,
+    "method": "pdftotext",
+    "chars": 36697
+  },
+  {
+    "field": "AG",
+    "fieldName": "Agricultural Engineering",
+    "paperId": "AG2007",
+    "file": "AG2007.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 16
+  },
+  {
+    "field": "AG",
+    "fieldName": "Agricultural Engineering",
+    "paperId": "AG2008",
+    "file": "AG2008.pdf",
+    "pages": 12,
+    "method": "image-only",
+    "chars": 12
+  },
+  {
+    "field": "AG",
+    "fieldName": "Agricultural Engineering",
+    "paperId": "AG2009",
+    "file": "AG2009.pdf",
+    "pages": 13,
+    "method": "image-only",
+    "chars": 13
+  },
+  {
+    "field": "AG",
+    "fieldName": "Agricultural Engineering",
+    "paperId": "AG2010",
+    "file": "AG2010.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 16
+  },
+  {
+    "field": "AG",
+    "fieldName": "Agricultural Engineering",
+    "paperId": "AG2011",
+    "file": "AG2011.pdf",
+    "pages": 10,
+    "method": "image-only",
+    "chars": 10
+  },
+  {
+    "field": "AG",
+    "fieldName": "Agricultural Engineering",
+    "paperId": "AG2012",
+    "file": "AG2012.pdf",
+    "pages": 11,
+    "method": "pdftotext",
+    "chars": 32926
+  },
+  {
+    "field": "AG",
+    "fieldName": "Agricultural Engineering",
+    "paperId": "AG2013",
+    "file": "AG2013.pdf",
+    "pages": 12,
+    "method": "pdftotext",
+    "chars": 34164
+  },
+  {
+    "field": "AG",
+    "fieldName": "Agricultural Engineering",
+    "paperId": "AG2014",
+    "file": "AG2014.pdf",
+    "pages": 14,
+    "method": "pdftotext",
+    "chars": 47292
+  },
+  {
+    "field": "AG",
+    "fieldName": "Agricultural Engineering",
+    "paperId": "AG2015",
+    "file": "AG2015.pdf",
+    "pages": 18,
+    "method": "image-only",
+    "chars": 4997
+  },
+  {
+    "field": "AG",
+    "fieldName": "Agricultural Engineering",
+    "paperId": "AG2016",
+    "file": "AG2016.pdf",
+    "pages": 13,
+    "method": "pdftotext",
+    "chars": 27823
+  },
+  {
+    "field": "AG",
+    "fieldName": "Agricultural Engineering",
+    "paperId": "AG2017",
+    "file": "AG2017.pdf",
+    "pages": 18,
+    "method": "image-only",
+    "chars": 6309
+  },
+  {
+    "field": "AG",
+    "fieldName": "Agricultural Engineering",
+    "paperId": "AG2018",
+    "file": "AG2018.pdf",
+    "pages": 14,
+    "method": "pdftotext",
+    "chars": 31635
+  },
+  {
+    "field": "AG",
+    "fieldName": "Agricultural Engineering",
+    "paperId": "AG2019",
+    "file": "AG2019.pdf",
+    "pages": 14,
+    "method": "image-only",
+    "chars": 14
+  },
+  {
+    "field": "AG",
+    "fieldName": "Agricultural Engineering",
+    "paperId": "AG2020",
+    "file": "AG2020.pdf",
+    "pages": 15,
+    "method": "image-only",
+    "chars": 8052
+  },
+  {
+    "field": "AG",
+    "fieldName": "Agricultural Engineering",
+    "paperId": "AG2021",
+    "file": "AG2021.pdf",
+    "pages": 25,
+    "method": "image-only",
+    "chars": 25
+  },
+  {
+    "field": "AG",
+    "fieldName": "Agricultural Engineering",
+    "paperId": "AG2022",
+    "file": "AG2022.pdf",
+    "pages": 27,
+    "method": "pdftotext",
+    "chars": 29493
+  },
+  {
+    "field": "AG",
+    "fieldName": "Agricultural Engineering",
+    "paperId": "AG2023",
+    "file": "AG2023.pdf",
+    "pages": 28,
+    "method": "pdftotext",
+    "chars": 34467
+  },
+  {
+    "field": "AG",
+    "fieldName": "Agricultural Engineering",
+    "paperId": "AG2024",
+    "file": "AG2024.pdf",
+    "pages": 25,
+    "method": "pdftotext",
+    "chars": 30794
+  },
+  {
+    "field": "AG",
+    "fieldName": "Agricultural Engineering",
+    "paperId": "AG2025",
+    "file": "AG2025.pdf",
+    "pages": 32,
+    "method": "pdftotext",
+    "chars": 31368
+  },
+  {
+    "field": "AG",
+    "fieldName": "Agricultural Engineering",
+    "paperId": "AG2026",
+    "file": "AG2026.pdf",
+    "pages": 33,
+    "method": "pdftotext",
+    "chars": 34763
+  },
+  {
+    "field": "AR",
+    "fieldName": "Architecture and Planning",
+    "paperId": "AR2007",
+    "file": "AR2007.pdf",
+    "pages": 17,
+    "method": "image-only",
+    "chars": 17
+  },
+  {
+    "field": "AR",
+    "fieldName": "Architecture and Planning",
+    "paperId": "AR2008",
+    "file": "AR2008.pdf",
+    "pages": 15,
+    "method": "image-only",
+    "chars": 15
+  },
+  {
+    "field": "AR",
+    "fieldName": "Architecture and Planning",
+    "paperId": "AR2009",
+    "file": "AR2009.pdf",
+    "pages": 13,
+    "method": "image-only",
+    "chars": 13
+  },
+  {
+    "field": "AR",
+    "fieldName": "Architecture and Planning",
+    "paperId": "AR2010",
+    "file": "AR2010.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 16
+  },
+  {
+    "field": "AR",
+    "fieldName": "Architecture and Planning",
+    "paperId": "AR2011",
+    "file": "AR2011.pdf",
+    "pages": 11,
+    "method": "image-only",
+    "chars": 11
+  },
+  {
+    "field": "AR",
+    "fieldName": "Architecture and Planning",
+    "paperId": "AR2012",
+    "file": "AR2012.pdf",
+    "pages": 12,
+    "method": "pdftotext",
+    "chars": 33633
+  },
+  {
+    "field": "AR",
+    "fieldName": "Architecture and Planning",
+    "paperId": "AR2013",
+    "file": "AR2013.pdf",
+    "pages": 12,
+    "method": "pdftotext",
+    "chars": 32057
+  },
+  {
+    "field": "AR",
+    "fieldName": "Architecture and Planning",
+    "paperId": "AR2014",
+    "file": "AR2014.pdf",
+    "pages": 16,
+    "method": "pdftotext",
+    "chars": 42986
+  },
+  {
+    "field": "AR",
+    "fieldName": "Architecture and Planning",
+    "paperId": "AR2015",
+    "file": "AR2015.pdf",
+    "pages": 22,
+    "method": "image-only",
+    "chars": 4775
+  },
+  {
+    "field": "AR",
+    "fieldName": "Architecture and Planning",
+    "paperId": "AR2016",
+    "file": "AR2016.pdf",
+    "pages": 13,
+    "method": "pdftotext",
+    "chars": 31446
+  },
+  {
+    "field": "AR",
+    "fieldName": "Architecture and Planning",
+    "paperId": "AR2017",
+    "file": "AR2017.pdf",
+    "pages": 20,
+    "method": "image-only",
+    "chars": 6367
+  },
+  {
+    "field": "AR",
+    "fieldName": "Architecture and Planning",
+    "paperId": "AR2018",
+    "file": "AR2018.pdf",
+    "pages": 16,
+    "method": "pdftotext",
+    "chars": 30613
+  },
+  {
+    "field": "AR",
+    "fieldName": "Architecture and Planning",
+    "paperId": "AR2019",
+    "file": "AR2019.pdf",
+    "pages": 22,
+    "method": "image-only",
+    "chars": 22
+  },
+  {
+    "field": "AR",
+    "fieldName": "Architecture and Planning",
+    "paperId": "AR2020",
+    "file": "AR2020.pdf",
+    "pages": 23,
+    "method": "image-only",
+    "chars": 8196
+  },
+  {
+    "field": "AR",
+    "fieldName": "Architecture and Planning",
+    "paperId": "AR2021",
+    "file": "AR2021.pdf",
+    "pages": 34,
+    "method": "image-only",
+    "chars": 34
+  },
+  {
+    "field": "AR",
+    "fieldName": "Architecture and Planning",
+    "paperId": "AR2022",
+    "file": "AR2022.pdf",
+    "pages": 55,
+    "method": "pdftotext",
+    "chars": 43095
+  },
+  {
+    "field": "AR",
+    "fieldName": "Architecture and Planning",
+    "paperId": "AR2023",
+    "file": "AR2023.pdf",
+    "pages": 51,
+    "method": "pdftotext",
+    "chars": 48176
+  },
+  {
+    "field": "AR",
+    "fieldName": "Architecture and Planning",
+    "paperId": "AR2024",
+    "file": "AR2024.pdf",
+    "pages": 50,
+    "method": "pdftotext",
+    "chars": 43456
+  },
+  {
+    "field": "AR",
+    "fieldName": "Architecture and Planning",
+    "paperId": "AR2025",
+    "file": "AR2025.pdf",
+    "pages": 53,
+    "method": "pdftotext",
+    "chars": 50045
+  },
+  {
+    "field": "AR",
+    "fieldName": "Architecture and Planning",
+    "paperId": "AR2026",
+    "file": "AR2026.pdf",
+    "pages": 53,
+    "method": "pdftotext",
+    "chars": 50911
+  },
+  {
+    "field": "BM",
+    "fieldName": "Biomedical Engineering",
+    "paperId": "BM2020",
+    "file": "BM2020.pdf",
+    "pages": 17,
+    "method": "image-only",
+    "chars": 8116
+  },
+  {
+    "field": "BM",
+    "fieldName": "Biomedical Engineering",
+    "paperId": "BM2021",
+    "file": "BM2021.pdf",
+    "pages": 31,
+    "method": "image-only",
+    "chars": 31
+  },
+  {
+    "field": "BM",
+    "fieldName": "Biomedical Engineering",
+    "paperId": "BM2022",
+    "file": "BM2022.pdf",
+    "pages": 47,
+    "method": "pdftotext",
+    "chars": 33633
+  },
+  {
+    "field": "BM",
+    "fieldName": "Biomedical Engineering",
+    "paperId": "BM2023",
+    "file": "BM2023.pdf",
+    "pages": 38,
+    "method": "pdftotext",
+    "chars": 35706
+  },
+  {
+    "field": "BM",
+    "fieldName": "Biomedical Engineering",
+    "paperId": "BM2024",
+    "file": "BM2024.pdf",
+    "pages": 29,
+    "method": "pdftotext",
+    "chars": 31700
+  },
+  {
+    "field": "BM",
+    "fieldName": "Biomedical Engineering",
+    "paperId": "BM2025",
+    "file": "BM2025.pdf",
+    "pages": 39,
+    "method": "pdftotext",
+    "chars": 33708
+  },
+  {
+    "field": "BM",
+    "fieldName": "Biomedical Engineering",
+    "paperId": "BM2026",
+    "file": "BM2026.pdf",
+    "pages": 43,
+    "method": "pdftotext",
+    "chars": 35622
+  },
+  {
+    "field": "BT",
+    "fieldName": "Biotechnology",
+    "paperId": "BT2010",
+    "file": "BT2010.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 16
+  },
+  {
+    "field": "BT",
+    "fieldName": "Biotechnology",
+    "paperId": "BT2011",
+    "file": "BT2011.pdf",
+    "pages": 13,
+    "method": "image-only",
+    "chars": 13
+  },
+  {
+    "field": "BT",
+    "fieldName": "Biotechnology",
+    "paperId": "BT2012",
+    "file": "BT2012.pdf",
+    "pages": 16,
+    "method": "pdftotext",
+    "chars": 32352
+  },
+  {
+    "field": "BT",
+    "fieldName": "Biotechnology",
+    "paperId": "BT2013",
+    "file": "BT2013.pdf",
+    "pages": 13,
+    "method": "pdftotext",
+    "chars": 32242
+  },
+  {
+    "field": "BT",
+    "fieldName": "Biotechnology",
+    "paperId": "BT2014",
+    "file": "BT2014.pdf",
+    "pages": 16,
+    "method": "pdftotext",
+    "chars": 47244
+  },
+  {
+    "field": "BT",
+    "fieldName": "Biotechnology",
+    "paperId": "BT2015",
+    "file": "BT2015.pdf",
+    "pages": 22,
+    "method": "image-only",
+    "chars": 4782
+  },
+  {
+    "field": "BT",
+    "fieldName": "Biotechnology",
+    "paperId": "BT2016",
+    "file": "BT2016.pdf",
+    "pages": 15,
+    "method": "pdftotext",
+    "chars": 32718
+  },
+  {
+    "field": "BT",
+    "fieldName": "Biotechnology",
+    "paperId": "BT2017",
+    "file": "BT2017.pdf",
+    "pages": 20,
+    "method": "image-only",
+    "chars": 6647
+  },
+  {
+    "field": "BT",
+    "fieldName": "Biotechnology",
+    "paperId": "BT2018",
+    "file": "BT2018.pdf",
+    "pages": 17,
+    "method": "pdftotext",
+    "chars": 30890
+  },
+  {
+    "field": "BT",
+    "fieldName": "Biotechnology",
+    "paperId": "BT2019",
+    "file": "BT2019.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 16
+  },
+  {
+    "field": "BT",
+    "fieldName": "Biotechnology",
+    "paperId": "BT2020",
+    "file": "BT2020.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 8462
+  },
+  {
+    "field": "BT",
+    "fieldName": "Biotechnology",
+    "paperId": "BT2021",
+    "file": "BT2021.pdf",
+    "pages": 27,
+    "method": "image-only",
+    "chars": 27
+  },
+  {
+    "field": "BT",
+    "fieldName": "Biotechnology",
+    "paperId": "BT2022",
+    "file": "BT2022.pdf",
+    "pages": 42,
+    "method": "pdftotext",
+    "chars": 31393
+  },
+  {
+    "field": "BT",
+    "fieldName": "Biotechnology",
+    "paperId": "BT2023",
+    "file": "BT2023.pdf",
+    "pages": 29,
+    "method": "pdftotext",
+    "chars": 29747
+  },
+  {
+    "field": "BT",
+    "fieldName": "Biotechnology",
+    "paperId": "BT2024",
+    "file": "BT2024.pdf",
+    "pages": 31,
+    "method": "pdftotext",
+    "chars": 30416
+  },
+  {
+    "field": "BT",
+    "fieldName": "Biotechnology",
+    "paperId": "BT2025",
+    "file": "BT2025.pdf",
+    "pages": 36,
+    "method": "pdftotext",
+    "chars": 32452
+  },
+  {
+    "field": "BT",
+    "fieldName": "Biotechnology",
+    "paperId": "BT2026",
+    "file": "BT2026.pdf",
+    "pages": 35,
+    "method": "pdftotext",
+    "chars": 32362
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2007_CE",
+    "file": "2007_CE.pdf",
+    "pages": 18,
+    "method": "image-only",
+    "chars": 18
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2008_CE",
+    "file": "2008_CE.pdf",
+    "pages": 14,
+    "method": "image-only",
+    "chars": 14
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2009_CE",
+    "file": "2009_CE.pdf",
+    "pages": 13,
+    "method": "image-only",
+    "chars": 13
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2010_CE",
+    "file": "2010_CE.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 16
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2011_CE",
+    "file": "2011_CE.pdf",
+    "pages": 14,
+    "method": "image-only",
+    "chars": 14
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2012_CE",
+    "file": "2012_CE.pdf",
+    "pages": 16,
+    "method": "pdftotext",
+    "chars": 37076
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2013_CE",
+    "file": "2013_CE.pdf",
+    "pages": 16,
+    "method": "pdftotext",
+    "chars": 39645
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2014_CE",
+    "file": "2014_CE.pdf",
+    "pages": 36,
+    "method": "pdftotext",
+    "chars": 100262
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2015_CE",
+    "file": "2015_CE.pdf",
+    "pages": 48,
+    "method": "image-only",
+    "chars": 9935
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2016_CE",
+    "file": "2016_CE.pdf",
+    "pages": 39,
+    "method": "pdftotext",
+    "chars": 79362
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2017_CE1",
+    "file": "2017_CE1.pdf",
+    "pages": 24,
+    "method": "image-only",
+    "chars": 3496
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2017_CE2",
+    "file": "2017_CE2.pdf",
+    "pages": 27,
+    "method": "image-only",
+    "chars": 6374
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2018_CE1",
+    "file": "2018_CE1.pdf",
+    "pages": 14,
+    "method": "pdftotext",
+    "chars": 30538
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2018_CE2",
+    "file": "2018_CE2.pdf",
+    "pages": 18,
+    "method": "pdftotext",
+    "chars": 34800
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2019_CE1",
+    "file": "2019_CE1.pdf",
+    "pages": 26,
+    "method": "image-only",
+    "chars": 38
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2019_CE2",
+    "file": "2019_CE2.pdf",
+    "pages": 22,
+    "method": "image-only",
+    "chars": 22
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2020_CE1",
+    "file": "2020_CE1.pdf",
+    "pages": 20,
+    "method": "image-only",
+    "chars": 8156
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2020_CE2",
+    "file": "2020_CE2.pdf",
+    "pages": 19,
+    "method": "image-only",
+    "chars": 8232
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2021_CE1",
+    "file": "2021_CE1.pdf",
+    "pages": 40,
+    "method": "image-only",
+    "chars": 52
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2021_CE2",
+    "file": "2021_CE2.pdf",
+    "pages": 36,
+    "method": "image-only",
+    "chars": 36
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2022_CE",
+    "file": "2022_CE.pdf",
+    "pages": 88,
+    "method": "pdftotext",
+    "chars": 84793
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2022_CE1",
+    "file": "2022_CE1.pdf",
+    "pages": 45,
+    "method": "pdftotext",
+    "chars": 40614
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2022_CE2",
+    "file": "2022_CE2.pdf",
+    "pages": 40,
+    "method": "pdftotext",
+    "chars": 40745
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2023_CE1",
+    "file": "2023_CE1.pdf",
+    "pages": 39,
+    "method": "pdftotext",
+    "chars": 43865
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2023_CE2",
+    "file": "2023_CE2.pdf",
+    "pages": 43,
+    "method": "pdftotext",
+    "chars": 46426
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2024_CE1",
+    "file": "2024_CE1.pdf",
+    "pages": 37,
+    "method": "pdftotext",
+    "chars": 43651
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2024_CE2",
+    "file": "2024_CE2.pdf",
+    "pages": 42,
+    "method": "pdftotext",
+    "chars": 44007
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2025_CE1",
+    "file": "2025_CE1.pdf",
+    "pages": 43,
+    "method": "pdftotext",
+    "chars": 39872
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2025_CE2",
+    "file": "2025_CE2.pdf",
+    "pages": 37,
+    "method": "pdftotext",
+    "chars": 40931
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2026_CE1",
+    "file": "2026_CE1.pdf",
+    "pages": 36,
+    "method": "pdftotext",
+    "chars": 37570
+  },
+  {
+    "field": "CE",
+    "fieldName": "Civil Engineering",
+    "paperId": "2026_CE2",
+    "file": "2026_CE2.pdf",
+    "pages": 42,
+    "method": "pdftotext",
+    "chars": 41418
+  },
+  {
+    "field": "CH",
+    "fieldName": "Chemical Engineering",
+    "paperId": "CH2007",
+    "file": "CH2007.pdf",
+    "pages": 31,
+    "method": "image-only",
+    "chars": 31
+  },
+  {
+    "field": "CH",
+    "fieldName": "Chemical Engineering",
+    "paperId": "CH2008",
+    "file": "CH2008.pdf",
+    "pages": 21,
+    "method": "image-only",
+    "chars": 21
+  },
+  {
+    "field": "CH",
+    "fieldName": "Chemical Engineering",
+    "paperId": "CH2009",
+    "file": "CH2009.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 16
+  },
+  {
+    "field": "CH",
+    "fieldName": "Chemical Engineering",
+    "paperId": "CH2010",
+    "file": "CH2010.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 16
+  },
+  {
+    "field": "CH",
+    "fieldName": "Chemical Engineering",
+    "paperId": "CH2011",
+    "file": "CH2011.pdf",
+    "pages": 20,
+    "method": "image-only",
+    "chars": 20
+  },
+  {
+    "field": "CH",
+    "fieldName": "Chemical Engineering",
+    "paperId": "CH2012",
+    "file": "CH2012.pdf",
+    "pages": 21,
+    "method": "pdftotext",
+    "chars": 40217
+  },
+  {
+    "field": "CH",
+    "fieldName": "Chemical Engineering",
+    "paperId": "CH2013",
+    "file": "CH2013.pdf",
+    "pages": 16,
+    "method": "pdftotext",
+    "chars": 40132
+  },
+  {
+    "field": "CH",
+    "fieldName": "Chemical Engineering",
+    "paperId": "CH2014",
+    "file": "CH2014.pdf",
+    "pages": 21,
+    "method": "pdftotext",
+    "chars": 52928
+  },
+  {
+    "field": "CH",
+    "fieldName": "Chemical Engineering",
+    "paperId": "CH2015",
+    "file": "CH2015.pdf",
+    "pages": 27,
+    "method": "image-only",
+    "chars": 4927
+  },
+  {
+    "field": "CH",
+    "fieldName": "Chemical Engineering",
+    "paperId": "CH2016",
+    "file": "CH2016.pdf",
+    "pages": 20,
+    "method": "pdftotext",
+    "chars": 50525
+  },
+  {
+    "field": "CH",
+    "fieldName": "Chemical Engineering",
+    "paperId": "CH2017",
+    "file": "CH2017.pdf",
+    "pages": 24,
+    "method": "image-only",
+    "chars": 6292
+  },
+  {
+    "field": "CH",
+    "fieldName": "Chemical Engineering",
+    "paperId": "CH2018",
+    "file": "CH2018.pdf",
+    "pages": 22,
+    "method": "pdftotext",
+    "chars": 37345
+  },
+  {
+    "field": "CH",
+    "fieldName": "Chemical Engineering",
+    "paperId": "CH2019",
+    "file": "CH2019.pdf",
+    "pages": 22,
+    "method": "image-only",
+    "chars": 22
+  },
+  {
+    "field": "CH",
+    "fieldName": "Chemical Engineering",
+    "paperId": "CH2020",
+    "file": "CH2020.pdf",
+    "pages": 27,
+    "method": "image-only",
+    "chars": 8182
+  },
+  {
+    "field": "CH",
+    "fieldName": "Chemical Engineering",
+    "paperId": "CH2021",
+    "file": "CH2021.pdf",
+    "pages": 35,
+    "method": "image-only",
+    "chars": 35
+  },
+  {
+    "field": "CH",
+    "fieldName": "Chemical Engineering",
+    "paperId": "CH2022",
+    "file": "CH2022.pdf",
+    "pages": 40,
+    "method": "pdftotext",
+    "chars": 37127
+  },
+  {
+    "field": "CH",
+    "fieldName": "Chemical Engineering",
+    "paperId": "CH2023",
+    "file": "CH2023.pdf",
+    "pages": 42,
+    "method": "pdftotext",
+    "chars": 44458
+  },
+  {
+    "field": "CH",
+    "fieldName": "Chemical Engineering",
+    "paperId": "CH2024",
+    "file": "CH2024.pdf",
+    "pages": 38,
+    "method": "pdftotext",
+    "chars": 44615
+  },
+  {
+    "field": "CH",
+    "fieldName": "Chemical Engineering",
+    "paperId": "CH2025",
+    "file": "CH2025.pdf",
+    "pages": 37,
+    "method": "pdftotext",
+    "chars": 36904
+  },
+  {
+    "field": "CH",
+    "fieldName": "Chemical Engineering",
+    "paperId": "CH2026",
+    "file": "CH2026.pdf",
+    "pages": 40,
+    "method": "pdftotext",
+    "chars": 41069
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2007_CS",
+    "file": "2007_CS.pdf",
+    "pages": 21,
+    "method": "ocr+pdftotext",
+    "chars": 29692
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2008_CS",
+    "file": "2008_CS.pdf",
+    "pages": 18,
+    "method": "ocr+pdftotext",
+    "chars": 30967
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2009_CS",
+    "file": "2009_CS.pdf",
+    "pages": 14,
+    "method": "ocr+pdftotext",
+    "chars": 25067
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2010_CS",
+    "file": "2010_CS.pdf",
+    "pages": 23,
+    "method": "ocr+pdftotext",
+    "chars": 22832
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2011_CS",
+    "file": "2011_CS.pdf",
+    "pages": 17,
+    "method": "ocr+pdftotext",
+    "chars": 29562
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2012_CS",
+    "file": "2012_CS.pdf",
+    "pages": 19,
+    "method": "ocr+pdftotext",
+    "chars": 44695
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2013_CS",
+    "file": "2013_CS.pdf",
+    "pages": 60,
+    "method": "ocr+pdftotext",
+    "chars": 162112
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2014_CS",
+    "file": "2014_CS.pdf",
+    "pages": 67,
+    "method": "ocr+pdftotext",
+    "chars": 162071
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2015_CS",
+    "file": "2015_CS.pdf",
+    "pages": 79,
+    "method": "ocr+pdftotext",
+    "chars": 97166
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2016_CS",
+    "file": "2016_CS.pdf",
+    "pages": 45,
+    "method": "ocr+pdftotext",
+    "chars": 66491
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2017_CS1",
+    "file": "2017_CS1.pdf",
+    "pages": 27,
+    "method": "ocr+pdftotext",
+    "chars": 29836
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2017_CS2",
+    "file": "2017_CS2.pdf",
+    "pages": 27,
+    "method": "ocr+pdftotext",
+    "chars": 30876
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2018_CS",
+    "file": "2018_CS.pdf",
+    "pages": 26,
+    "method": "ocr+pdftotext",
+    "chars": 47088
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2019_CS",
+    "file": "2019_CS.pdf",
+    "pages": 19,
+    "method": "ocr+pdftotext",
+    "chars": 21962
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2020_CS",
+    "file": "2020_CS.pdf",
+    "pages": 18,
+    "method": "ocr+pdftotext",
+    "chars": 33344
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2021_CS",
+    "file": "2021_CS.pdf",
+    "pages": 91,
+    "method": "ocr+pdftotext",
+    "chars": 70639
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2022_CS",
+    "file": "2022_CS.pdf",
+    "pages": 41,
+    "method": "ocr+pdftotext",
+    "chars": 39575
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2023_CS",
+    "file": "2023_CS.pdf",
+    "pages": 69,
+    "method": "ocr+pdftotext",
+    "chars": 54617
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2024_CS1",
+    "file": "2024_CS1.pdf",
+    "pages": 36,
+    "method": "ocr+pdftotext",
+    "chars": 40222
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2024_CS2",
+    "file": "2024_CS2.pdf",
+    "pages": 40,
+    "method": "ocr+pdftotext",
+    "chars": 44175
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2025_CS1",
+    "file": "2025_CS1.pdf",
+    "pages": 64,
+    "method": "ocr+pdftotext",
+    "chars": 45428
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2025_CS2",
+    "file": "2025_CS2.pdf",
+    "pages": 48,
+    "method": "ocr+pdftotext",
+    "chars": 41482
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2026_CS1",
+    "file": "2026_CS1.pdf",
+    "pages": 46,
+    "method": "ocr+pdftotext",
+    "chars": 50145
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2026_CS2",
+    "file": "2026_CS2.pdf",
+    "pages": 42,
+    "method": "ocr+pdftotext",
+    "chars": 43561
+  },
+  {
+    "field": "CY",
+    "fieldName": "Chemistry",
+    "paperId": "CY2007",
+    "file": "CY2007.pdf",
+    "pages": 21,
+    "method": "image-only",
+    "chars": 21
+  },
+  {
+    "field": "CY",
+    "fieldName": "Chemistry",
+    "paperId": "CY2008",
+    "file": "CY2008.pdf",
+    "pages": 20,
+    "method": "image-only",
+    "chars": 20
+  },
+  {
+    "field": "CY",
+    "fieldName": "Chemistry",
+    "paperId": "CY2009",
+    "file": "CY2009.pdf",
+    "pages": 14,
+    "method": "image-only",
+    "chars": 14
+  },
+  {
+    "field": "CY",
+    "fieldName": "Chemistry",
+    "paperId": "CY2010",
+    "file": "CY2010.pdf",
+    "pages": 24,
+    "method": "image-only",
+    "chars": 24
+  },
+  {
+    "field": "CY",
+    "fieldName": "Chemistry",
+    "paperId": "CY2011",
+    "file": "CY2011.pdf",
+    "pages": 15,
+    "method": "image-only",
+    "chars": 15
+  },
+  {
+    "field": "CY",
+    "fieldName": "Chemistry",
+    "paperId": "CY2012",
+    "file": "CY2012.pdf",
+    "pages": 18,
+    "method": "pdftotext",
+    "chars": 32243
+  },
+  {
+    "field": "CY",
+    "fieldName": "Chemistry",
+    "paperId": "CY2013",
+    "file": "CY2013.pdf",
+    "pages": 13,
+    "method": "pdftotext",
+    "chars": 39836
+  },
+  {
+    "field": "CY",
+    "fieldName": "Chemistry",
+    "paperId": "CY2014",
+    "file": "CY2014.pdf",
+    "pages": 16,
+    "method": "pdftotext",
+    "chars": 37101
+  },
+  {
+    "field": "CY",
+    "fieldName": "Chemistry",
+    "paperId": "CY2015",
+    "file": "CY2015.pdf",
+    "pages": 12,
+    "method": "pdftotext",
+    "chars": 19684
+  },
+  {
+    "field": "CY",
+    "fieldName": "Chemistry",
+    "paperId": "CY2016",
+    "file": "CY2016.pdf",
+    "pages": 24,
+    "method": "pdftotext",
+    "chars": 28775
+  },
+  {
+    "field": "CY",
+    "fieldName": "Chemistry",
+    "paperId": "CY2017",
+    "file": "CY2017.pdf",
+    "pages": 22,
+    "method": "image-only",
+    "chars": 3522
+  },
+  {
+    "field": "CY",
+    "fieldName": "Chemistry",
+    "paperId": "CY2018",
+    "file": "CY2018.pdf",
+    "pages": 16,
+    "method": "pdftotext",
+    "chars": 24957
+  },
+  {
+    "field": "CY",
+    "fieldName": "Chemistry",
+    "paperId": "CY2019",
+    "file": "CY2019.pdf",
+    "pages": 23,
+    "method": "image-only",
+    "chars": 23
+  },
+  {
+    "field": "CY",
+    "fieldName": "Chemistry",
+    "paperId": "CY2020",
+    "file": "CY2020.pdf",
+    "pages": 19,
+    "method": "image-only",
+    "chars": 8268
+  },
+  {
+    "field": "CY",
+    "fieldName": "Chemistry",
+    "paperId": "CY2021",
+    "file": "CY2021.pdf",
+    "pages": 32,
+    "method": "pdftotext",
+    "chars": 23363
+  },
+  {
+    "field": "CY",
+    "fieldName": "Chemistry",
+    "paperId": "CY2022",
+    "file": "CY2022.pdf",
+    "pages": 49,
+    "method": "pdftotext",
+    "chars": 27797
+  },
+  {
+    "field": "CY",
+    "fieldName": "Chemistry",
+    "paperId": "CY2023",
+    "file": "CY2023.pdf",
+    "pages": 46,
+    "method": "pdftotext",
+    "chars": 29474
+  },
+  {
+    "field": "CY",
+    "fieldName": "Chemistry",
+    "paperId": "CY2024",
+    "file": "CY2024.pdf",
+    "pages": 42,
+    "method": "pdftotext",
+    "chars": 28595
+  },
+  {
+    "field": "CY",
+    "fieldName": "Chemistry",
+    "paperId": "CY2025",
+    "file": "CY2025.pdf",
+    "pages": 46,
+    "method": "pdftotext",
+    "chars": 35550
+  },
+  {
+    "field": "CY",
+    "fieldName": "Chemistry",
+    "paperId": "CY2026",
+    "file": "CY2026.pdf",
+    "pages": 46,
+    "method": "pdftotext",
+    "chars": 29452
+  },
+  {
+    "field": "DA",
+    "fieldName": "Data Science & Artificial Intelligence",
+    "paperId": "DA2024",
+    "file": "DA2024.pdf",
+    "pages": 41,
+    "method": "pdftotext",
+    "chars": 42520
+  },
+  {
+    "field": "DA",
+    "fieldName": "Data Science & Artificial Intelligence",
+    "paperId": "DA2025",
+    "file": "DA2025.pdf",
+    "pages": 34,
+    "method": "pdftotext",
+    "chars": 45663
+  },
+  {
+    "field": "DA",
+    "fieldName": "Data Science & Artificial Intelligence",
+    "paperId": "DA2026",
+    "file": "DA2026.pdf",
+    "pages": 39,
+    "method": "pdftotext",
+    "chars": 43246
+  },
+  {
+    "field": "EC",
+    "fieldName": "Electronics and Communication Engineering",
+    "paperId": "EC2007",
+    "file": "EC2007.pdf",
+    "pages": 22,
+    "method": "image-only",
+    "chars": 22
+  },
+  {
+    "field": "EC",
+    "fieldName": "Electronics and Communication Engineering",
+    "paperId": "EC2008",
+    "file": "EC2008.pdf",
+    "pages": 24,
+    "method": "image-only",
+    "chars": 24
+  },
+  {
+    "field": "EC",
+    "fieldName": "Electronics and Communication Engineering",
+    "paperId": "EC2009",
+    "file": "EC2009.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 16
+  },
+  {
+    "field": "EC",
+    "fieldName": "Electronics and Communication Engineering",
+    "paperId": "EC2010",
+    "file": "EC2010.pdf",
+    "pages": 24,
+    "method": "image-only",
+    "chars": 24
+  },
+  {
+    "field": "EC",
+    "fieldName": "Electronics and Communication Engineering",
+    "paperId": "EC2011",
+    "file": "EC2011.pdf",
+    "pages": 17,
+    "method": "image-only",
+    "chars": 17
+  },
+  {
+    "field": "EC",
+    "fieldName": "Electronics and Communication Engineering",
+    "paperId": "EC2012",
+    "file": "EC2012.pdf",
+    "pages": 16,
+    "method": "pdftotext",
+    "chars": 45716
+  },
+  {
+    "field": "EC",
+    "fieldName": "Electronics and Communication Engineering",
+    "paperId": "EC2013",
+    "file": "EC2013.pdf",
+    "pages": 76,
+    "method": "pdftotext",
+    "chars": 172090
+  },
+  {
+    "field": "EC",
+    "fieldName": "Electronics and Communication Engineering",
+    "paperId": "EC2014",
+    "file": "EC2014.pdf",
+    "pages": 83,
+    "method": "pdftotext",
+    "chars": 200888
+  },
+  {
+    "field": "EC",
+    "fieldName": "Electronics and Communication Engineering",
+    "paperId": "EC2015",
+    "file": "EC2015.pdf",
+    "pages": 77,
+    "method": "image-only",
+    "chars": 14968
+  },
+  {
+    "field": "EC",
+    "fieldName": "Electronics and Communication Engineering",
+    "paperId": "EC2016",
+    "file": "EC2016.pdf",
+    "pages": 64,
+    "method": "pdftotext",
+    "chars": 116501
+  },
+  {
+    "field": "EC",
+    "fieldName": "Electronics and Communication Engineering",
+    "paperId": "EC2017_1",
+    "file": "EC2017_1.pdf",
+    "pages": 23,
+    "method": "image-only",
+    "chars": 3558
+  },
+  {
+    "field": "EC",
+    "fieldName": "Electronics and Communication Engineering",
+    "paperId": "EC2017_2",
+    "file": "EC2017_2.pdf",
+    "pages": 32,
+    "method": "image-only",
+    "chars": 6364
+  },
+  {
+    "field": "EC",
+    "fieldName": "Electronics and Communication Engineering",
+    "paperId": "EC2018",
+    "file": "EC2018.pdf",
+    "pages": 23,
+    "method": "pdftotext",
+    "chars": 43809
+  },
+  {
+    "field": "EC",
+    "fieldName": "Electronics and Communication Engineering",
+    "paperId": "EC2019",
+    "file": "EC2019.pdf",
+    "pages": 31,
+    "method": "image-only",
+    "chars": 31
+  },
+  {
+    "field": "EC",
+    "fieldName": "Electronics and Communication Engineering",
+    "paperId": "EC2020",
+    "file": "EC2020.pdf",
+    "pages": 20,
+    "method": "image-only",
+    "chars": 8262
+  },
+  {
+    "field": "EC",
+    "fieldName": "Electronics and Communication Engineering",
+    "paperId": "EC2021",
+    "file": "EC2021.pdf",
+    "pages": 39,
+    "method": "image-only",
+    "chars": 39
+  },
+  {
+    "field": "EC",
+    "fieldName": "Electronics and Communication Engineering",
+    "paperId": "EC2022",
+    "file": "EC2022.pdf",
+    "pages": 52,
+    "method": "pdftotext",
+    "chars": 35725
+  },
+  {
+    "field": "EC",
+    "fieldName": "Electronics and Communication Engineering",
+    "paperId": "EC2023",
+    "file": "EC2023.pdf",
+    "pages": 44,
+    "method": "pdftotext",
+    "chars": 43640
+  },
+  {
+    "field": "EC",
+    "fieldName": "Electronics and Communication Engineering",
+    "paperId": "EC2024",
+    "file": "EC2024.pdf",
+    "pages": 46,
+    "method": "pdftotext",
+    "chars": 45086
+  },
+  {
+    "field": "EC",
+    "fieldName": "Electronics and Communication Engineering",
+    "paperId": "EC2025",
+    "file": "EC2025.pdf",
+    "pages": 52,
+    "method": "pdftotext",
+    "chars": 42880
+  },
+  {
+    "field": "EC",
+    "fieldName": "Electronics and Communication Engineering",
+    "paperId": "EC2026",
+    "file": "EC2026.pdf",
+    "pages": 58,
+    "method": "pdftotext",
+    "chars": 44288
+  },
+  {
+    "field": "EE",
+    "fieldName": "Electrical Engineering",
+    "paperId": "EE2007",
+    "file": "EE2007.pdf",
+    "pages": 27,
+    "method": "image-only",
+    "chars": 27
+  },
+  {
+    "field": "EE",
+    "fieldName": "Electrical Engineering",
+    "paperId": "EE2008",
+    "file": "EE2008.pdf",
+    "pages": 24,
+    "method": "image-only",
+    "chars": 24
+  },
+  {
+    "field": "EE",
+    "fieldName": "Electrical Engineering",
+    "paperId": "EE2009",
+    "file": "EE2009.pdf",
+    "pages": 19,
+    "method": "image-only",
+    "chars": 19
+  },
+  {
+    "field": "EE",
+    "fieldName": "Electrical Engineering",
+    "paperId": "EE2010",
+    "file": "EE2010.pdf",
+    "pages": 24,
+    "method": "image-only",
+    "chars": 24
+  },
+  {
+    "field": "EE",
+    "fieldName": "Electrical Engineering",
+    "paperId": "EE2011",
+    "file": "EE2011.pdf",
+    "pages": 18,
+    "method": "image-only",
+    "chars": 18
+  },
+  {
+    "field": "EE",
+    "fieldName": "Electrical Engineering",
+    "paperId": "EE2012",
+    "file": "EE2012.pdf",
+    "pages": 16,
+    "method": "pdftotext",
+    "chars": 45326
+  },
+  {
+    "field": "EE",
+    "fieldName": "Electrical Engineering",
+    "paperId": "EE2013",
+    "file": "EE2013.pdf",
+    "pages": 68,
+    "method": "pdftotext",
+    "chars": 143298
+  },
+  {
+    "field": "EE",
+    "fieldName": "Electrical Engineering",
+    "paperId": "EE2014",
+    "file": "EE2014.pdf",
+    "pages": 65,
+    "method": "pdftotext",
+    "chars": 168304
+  },
+  {
+    "field": "EE",
+    "fieldName": "Electrical Engineering",
+    "paperId": "EE2015",
+    "file": "EE2015.pdf",
+    "pages": 57,
+    "method": "image-only",
+    "chars": 9748
+  },
+  {
+    "field": "EE",
+    "fieldName": "Electrical Engineering",
+    "paperId": "EE2016",
+    "file": "EE2016.pdf",
+    "pages": 37,
+    "method": "pdftotext",
+    "chars": 68324
+  },
+  {
+    "field": "EE",
+    "fieldName": "Electrical Engineering",
+    "paperId": "EE2017_1",
+    "file": "EE2017_1.pdf",
+    "pages": 27,
+    "method": "image-only",
+    "chars": 6233
+  },
+  {
+    "field": "EE",
+    "fieldName": "Electrical Engineering",
+    "paperId": "EE2017_2",
+    "file": "EE2017_2.pdf",
+    "pages": 26,
+    "method": "image-only",
+    "chars": 6194
+  },
+  {
+    "field": "EE",
+    "fieldName": "Electrical Engineering",
+    "paperId": "EE2018",
+    "file": "EE2018.pdf",
+    "pages": 20,
+    "method": "pdftotext",
+    "chars": 43842
+  },
+  {
+    "field": "EE",
+    "fieldName": "Electrical Engineering",
+    "paperId": "EE2019",
+    "file": "EE2019.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 16
+  },
+  {
+    "field": "EE",
+    "fieldName": "Electrical Engineering",
+    "paperId": "EE2020",
+    "file": "EE2020.pdf",
+    "pages": 20,
+    "method": "image-only",
+    "chars": 8266
+  },
+  {
+    "field": "EE",
+    "fieldName": "Electrical Engineering",
+    "paperId": "EE2021",
+    "file": "EE2021.pdf",
+    "pages": 33,
+    "method": "image-only",
+    "chars": 33
+  },
+  {
+    "field": "EE",
+    "fieldName": "Electrical Engineering",
+    "paperId": "EE2022",
+    "file": "EE2022.pdf",
+    "pages": 36,
+    "method": "pdftotext",
+    "chars": 27635
+  },
+  {
+    "field": "EE",
+    "fieldName": "Electrical Engineering",
+    "paperId": "EE2023",
+    "file": "EE2023.pdf",
+    "pages": 42,
+    "method": "pdftotext",
+    "chars": 48431
+  },
+  {
+    "field": "EE",
+    "fieldName": "Electrical Engineering",
+    "paperId": "EE2024",
+    "file": "EE2024.pdf",
+    "pages": 46,
+    "method": "pdftotext",
+    "chars": 47757
+  },
+  {
+    "field": "EE",
+    "fieldName": "Electrical Engineering",
+    "paperId": "EE2025",
+    "file": "EE2025.pdf",
+    "pages": 50,
+    "method": "pdftotext",
+    "chars": 48743
+  },
+  {
+    "field": "EE",
+    "fieldName": "Electrical Engineering",
+    "paperId": "EE2026",
+    "file": "EE2026.pdf",
+    "pages": 55,
+    "method": "pdftotext",
+    "chars": 45656
+  },
+  {
+    "field": "ES",
+    "fieldName": "Environmental Science & Engineering",
+    "paperId": "ES2021",
+    "file": "ES2021.pdf",
+    "pages": 31,
+    "method": "image-only",
+    "chars": 31
+  },
+  {
+    "field": "ES",
+    "fieldName": "Environmental Science & Engineering",
+    "paperId": "ES2022",
+    "file": "ES2022.pdf",
+    "pages": 37,
+    "method": "pdftotext",
+    "chars": 39770
+  },
+  {
+    "field": "ES",
+    "fieldName": "Environmental Science & Engineering",
+    "paperId": "ES2023",
+    "file": "ES2023.pdf",
+    "pages": 40,
+    "method": "pdftotext",
+    "chars": 47015
+  },
+  {
+    "field": "ES",
+    "fieldName": "Environmental Science & Engineering",
+    "paperId": "ES2024",
+    "file": "ES2024.pdf",
+    "pages": 33,
+    "method": "pdftotext",
+    "chars": 33137
+  },
+  {
+    "field": "ES",
+    "fieldName": "Environmental Science & Engineering",
+    "paperId": "ES2025",
+    "file": "ES2025.pdf",
+    "pages": 39,
+    "method": "pdftotext",
+    "chars": 42092
+  },
+  {
+    "field": "ES",
+    "fieldName": "Environmental Science & Engineering",
+    "paperId": "ES2026",
+    "file": "ES2026.pdf",
+    "pages": 40,
+    "method": "pdftotext",
+    "chars": 37073
+  },
+  {
+    "field": "EY",
+    "fieldName": "Ecology and Evolution",
+    "paperId": "EY2014",
+    "file": "EY2014.pdf",
+    "pages": 25,
+    "method": "pdftotext",
+    "chars": 55256
+  },
+  {
+    "field": "EY",
+    "fieldName": "Ecology and Evolution",
+    "paperId": "EY2015",
+    "file": "EY2015.pdf",
+    "pages": 28,
+    "method": "image-only",
+    "chars": 4776
+  },
+  {
+    "field": "EY",
+    "fieldName": "Ecology and Evolution",
+    "paperId": "EY2016",
+    "file": "EY2016.pdf",
+    "pages": 14,
+    "method": "pdftotext",
+    "chars": 31588
+  },
+  {
+    "field": "EY",
+    "fieldName": "Ecology and Evolution",
+    "paperId": "EY2017",
+    "file": "EY2017.pdf",
+    "pages": 25,
+    "method": "image-only",
+    "chars": 3558
+  },
+  {
+    "field": "EY",
+    "fieldName": "Ecology and Evolution",
+    "paperId": "EY2018",
+    "file": "EY2018.pdf",
+    "pages": 27,
+    "method": "pdftotext",
+    "chars": 35744
+  },
+  {
+    "field": "EY",
+    "fieldName": "Ecology and Evolution",
+    "paperId": "EY2019",
+    "file": "EY2019.pdf",
+    "pages": 26,
+    "method": "image-only",
+    "chars": 26
+  },
+  {
+    "field": "EY",
+    "fieldName": "Ecology and Evolution",
+    "paperId": "EY2020",
+    "file": "EY2020.pdf",
+    "pages": 18,
+    "method": "image-only",
+    "chars": 8318
+  },
+  {
+    "field": "EY",
+    "fieldName": "Ecology and Evolution",
+    "paperId": "EY2021",
+    "file": "EY2021.pdf",
+    "pages": 47,
+    "method": "image-only",
+    "chars": 47
+  },
+  {
+    "field": "EY",
+    "fieldName": "Ecology and Evolution",
+    "paperId": "EY2022",
+    "file": "EY2022.pdf",
+    "pages": 45,
+    "method": "pdftotext",
+    "chars": 34088
+  },
+  {
+    "field": "EY",
+    "fieldName": "Ecology and Evolution",
+    "paperId": "EY2023",
+    "file": "EY2023.pdf",
+    "pages": 45,
+    "method": "pdftotext",
+    "chars": 40466
+  },
+  {
+    "field": "EY",
+    "fieldName": "Ecology and Evolution",
+    "paperId": "EY2024",
+    "file": "EY2024.pdf",
+    "pages": 46,
+    "method": "pdftotext",
+    "chars": 43163
+  },
+  {
+    "field": "EY",
+    "fieldName": "Ecology and Evolution",
+    "paperId": "EY2025",
+    "file": "EY2025.pdf",
+    "pages": 45,
+    "method": "pdftotext",
+    "chars": 45803
+  },
+  {
+    "field": "EY",
+    "fieldName": "Ecology and Evolution",
+    "paperId": "EY2026",
+    "file": "EY2026.pdf",
+    "pages": 48,
+    "method": "pdftotext",
+    "chars": 40335
+  },
+  {
+    "field": "GE",
+    "fieldName": "Geomatics Engineering",
+    "paperId": "GE2022",
+    "file": "GE2022.pdf",
+    "pages": 45,
+    "method": "pdftotext",
+    "chars": 32807
+  },
+  {
+    "field": "GE",
+    "fieldName": "Geomatics Engineering",
+    "paperId": "GE2023",
+    "file": "GE2023.pdf",
+    "pages": 46,
+    "method": "pdftotext",
+    "chars": 48450
+  },
+  {
+    "field": "GE",
+    "fieldName": "Geomatics Engineering",
+    "paperId": "GE2024",
+    "file": "GE2024.pdf",
+    "pages": 44,
+    "method": "pdftotext",
+    "chars": 39502
+  },
+  {
+    "field": "GE",
+    "fieldName": "Geomatics Engineering",
+    "paperId": "GE2025",
+    "file": "GE2025.pdf",
+    "pages": 49,
+    "method": "pdftotext",
+    "chars": 46726
+  },
+  {
+    "field": "GE",
+    "fieldName": "Geomatics Engineering",
+    "paperId": "GE2026",
+    "file": "GE2026.pdf",
+    "pages": 52,
+    "method": "pdftotext",
+    "chars": 44006
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2007_GG",
+    "file": "2007_GG.pdf",
+    "pages": 14,
+    "method": "image-only",
+    "chars": 14
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2008_GG",
+    "file": "2008_GG.pdf",
+    "pages": 12,
+    "method": "image-only",
+    "chars": 12
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2009_GG",
+    "file": "2009_GG.pdf",
+    "pages": 20,
+    "method": "image-only",
+    "chars": 20
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2010_GG",
+    "file": "2010_GG.pdf",
+    "pages": 24,
+    "method": "image-only",
+    "chars": 24
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2011_GG",
+    "file": "2011_GG.pdf",
+    "pages": 19,
+    "method": "pdftotext",
+    "chars": 40451
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2012_GG",
+    "file": "2012_GG.pdf",
+    "pages": 18,
+    "method": "pdftotext",
+    "chars": 40021
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2013_GG",
+    "file": "2013_GG.pdf",
+    "pages": 19,
+    "method": "pdftotext",
+    "chars": 43279
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2014_GG",
+    "file": "2014_GG.pdf",
+    "pages": 24,
+    "method": "pdftotext",
+    "chars": 63316
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2015_GG",
+    "file": "2015_GG.pdf",
+    "pages": 32,
+    "method": "image-only",
+    "chars": 6659
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2016_GG",
+    "file": "2016_GG.pdf",
+    "pages": 22,
+    "method": "pdftotext",
+    "chars": 42204
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2017_GG",
+    "file": "2017_GG.pdf",
+    "pages": 29,
+    "method": "image-only",
+    "chars": 5421
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2018_GG",
+    "file": "2018_GG.pdf",
+    "pages": 22,
+    "method": "pdftotext",
+    "chars": 39469
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2019_GG",
+    "file": "2019_GG.pdf",
+    "pages": 25,
+    "method": "image-only",
+    "chars": 25
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2020_GG",
+    "file": "2020_GG.pdf",
+    "pages": 21,
+    "method": "image-only",
+    "chars": 10622
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2021_GG",
+    "file": "2021_GG.pdf",
+    "pages": 26,
+    "method": "image-only",
+    "chars": 7872
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2022_GG",
+    "file": "2022_GG.pdf",
+    "pages": 71,
+    "method": "pdftotext",
+    "chars": 62394
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2023_GG1",
+    "file": "2023_GG1.pdf",
+    "pages": 34,
+    "method": "pdftotext",
+    "chars": 28840
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2023_GG2",
+    "file": "2023_GG2.pdf",
+    "pages": 34,
+    "method": "pdftotext",
+    "chars": 31244
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2024_GG1",
+    "file": "2024_GG1.pdf",
+    "pages": 35,
+    "method": "pdftotext",
+    "chars": 31555
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2024_GG2",
+    "file": "2024_GG2.pdf",
+    "pages": 33,
+    "method": "pdftotext",
+    "chars": 31038
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2025_GG1",
+    "file": "2025_GG1.pdf",
+    "pages": 39,
+    "method": "pdftotext",
+    "chars": 31766
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2025_GG2",
+    "file": "2025_GG2.pdf",
+    "pages": 42,
+    "method": "pdftotext",
+    "chars": 35494
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2026_GG1",
+    "file": "2026_GG1.pdf",
+    "pages": 41,
+    "method": "pdftotext",
+    "chars": 30486
+  },
+  {
+    "field": "GG",
+    "fieldName": "Geology and Geophysics",
+    "paperId": "2026_GG2",
+    "file": "2026_GG2.pdf",
+    "pages": 38,
+    "method": "pdftotext",
+    "chars": 28920
+  },
+  {
+    "field": "IN",
+    "fieldName": "Instrumentation Engineering",
+    "paperId": "IN2007",
+    "file": "IN2007.pdf",
+    "pages": 27,
+    "method": "image-only",
+    "chars": 27
+  },
+  {
+    "field": "IN",
+    "fieldName": "Instrumentation Engineering",
+    "paperId": "IN2008",
+    "file": "IN2008.pdf",
+    "pages": 17,
+    "method": "image-only",
+    "chars": 17
+  },
+  {
+    "field": "IN",
+    "fieldName": "Instrumentation Engineering",
+    "paperId": "IN2009",
+    "file": "IN2009.pdf",
+    "pages": 14,
+    "method": "image-only",
+    "chars": 14
+  },
+  {
+    "field": "IN",
+    "fieldName": "Instrumentation Engineering",
+    "paperId": "IN2010",
+    "file": "IN2010.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 16
+  },
+  {
+    "field": "IN",
+    "fieldName": "Instrumentation Engineering",
+    "paperId": "IN2011",
+    "file": "IN2011.pdf",
+    "pages": 14,
+    "method": "image-only",
+    "chars": 14
+  },
+  {
+    "field": "IN",
+    "fieldName": "Instrumentation Engineering",
+    "paperId": "IN2012",
+    "file": "IN2012.pdf",
+    "pages": 15,
+    "method": "pdftotext",
+    "chars": 44616
+  },
+  {
+    "field": "IN",
+    "fieldName": "Instrumentation Engineering",
+    "paperId": "IN2013",
+    "file": "IN2013.pdf",
+    "pages": 68,
+    "method": "pdftotext",
+    "chars": 157340
+  },
+  {
+    "field": "IN",
+    "fieldName": "Instrumentation Engineering",
+    "paperId": "IN2014",
+    "file": "IN2014.pdf",
+    "pages": 22,
+    "method": "pdftotext",
+    "chars": 53722
+  },
+  {
+    "field": "IN",
+    "fieldName": "Instrumentation Engineering",
+    "paperId": "IN2015",
+    "file": "IN2015.pdf",
+    "pages": 26,
+    "method": "image-only",
+    "chars": 4837
+  },
+  {
+    "field": "IN",
+    "fieldName": "Instrumentation Engineering",
+    "paperId": "IN2016",
+    "file": "IN2016.pdf",
+    "pages": 17,
+    "method": "pdftotext",
+    "chars": 32296
+  },
+  {
+    "field": "IN",
+    "fieldName": "Instrumentation Engineering",
+    "paperId": "IN2017",
+    "file": "IN2017.pdf",
+    "pages": 26,
+    "method": "image-only",
+    "chars": 3499
+  },
+  {
+    "field": "IN",
+    "fieldName": "Instrumentation Engineering",
+    "paperId": "IN2018",
+    "file": "IN2018.pdf",
+    "pages": 16,
+    "method": "pdftotext",
+    "chars": 30019
+  },
+  {
+    "field": "IN",
+    "fieldName": "Instrumentation Engineering",
+    "paperId": "IN2019",
+    "file": "IN2019.pdf",
+    "pages": 24,
+    "method": "image-only",
+    "chars": 24
+  },
+  {
+    "field": "IN",
+    "fieldName": "Instrumentation Engineering",
+    "paperId": "IN2020",
+    "file": "IN2020.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 8012
+  },
+  {
+    "field": "IN",
+    "fieldName": "Instrumentation Engineering",
+    "paperId": "IN2021",
+    "file": "IN2021.pdf",
+    "pages": 32,
+    "method": "image-only",
+    "chars": 32
+  },
+  {
+    "field": "IN",
+    "fieldName": "Instrumentation Engineering",
+    "paperId": "IN2022",
+    "file": "IN2022.pdf",
+    "pages": 40,
+    "method": "pdftotext",
+    "chars": 31224
+  },
+  {
+    "field": "IN",
+    "fieldName": "Instrumentation Engineering",
+    "paperId": "IN2023",
+    "file": "IN2023.pdf",
+    "pages": 35,
+    "method": "pdftotext",
+    "chars": 32792
+  },
+  {
+    "field": "IN",
+    "fieldName": "Instrumentation Engineering",
+    "paperId": "IN2024",
+    "file": "IN2024.pdf",
+    "pages": 43,
+    "method": "pdftotext",
+    "chars": 35695
+  },
+  {
+    "field": "IN",
+    "fieldName": "Instrumentation Engineering",
+    "paperId": "IN2025",
+    "file": "IN2025.pdf",
+    "pages": 65,
+    "method": "pdftotext",
+    "chars": 39144
+  },
+  {
+    "field": "IN",
+    "fieldName": "Instrumentation Engineering",
+    "paperId": "IN2026",
+    "file": "IN2026.pdf",
+    "pages": 46,
+    "method": "pdftotext",
+    "chars": 34063
+  },
+  {
+    "field": "MA",
+    "fieldName": "Mathematics",
+    "paperId": "MA2007",
+    "file": "MA2007.pdf",
+    "pages": 20,
+    "method": "image-only",
+    "chars": 20
+  },
+  {
+    "field": "MA",
+    "fieldName": "Mathematics",
+    "paperId": "MA2008",
+    "file": "MA2008.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 16
+  },
+  {
+    "field": "MA",
+    "fieldName": "Mathematics",
+    "paperId": "MA2009",
+    "file": "MA2009.pdf",
+    "pages": 13,
+    "method": "image-only",
+    "chars": 13
+  },
+  {
+    "field": "MA",
+    "fieldName": "Mathematics",
+    "paperId": "MA2010",
+    "file": "MA2010.pdf",
+    "pages": 24,
+    "method": "image-only",
+    "chars": 24
+  },
+  {
+    "field": "MA",
+    "fieldName": "Mathematics",
+    "paperId": "MA2011",
+    "file": "MA2011.pdf",
+    "pages": 15,
+    "method": "image-only",
+    "chars": 15
+  },
+  {
+    "field": "MA",
+    "fieldName": "Mathematics",
+    "paperId": "MA2012",
+    "file": "MA2012.pdf",
+    "pages": 15,
+    "method": "pdftotext",
+    "chars": 46400
+  },
+  {
+    "field": "MA",
+    "fieldName": "Mathematics",
+    "paperId": "MA2013",
+    "file": "MA2013.pdf",
+    "pages": 14,
+    "method": "pdftotext",
+    "chars": 37584
+  },
+  {
+    "field": "MA",
+    "fieldName": "Mathematics",
+    "paperId": "MA2014",
+    "file": "MA2014.pdf",
+    "pages": 19,
+    "method": "pdftotext",
+    "chars": 58255
+  },
+  {
+    "field": "MA",
+    "fieldName": "Mathematics",
+    "paperId": "MA2015",
+    "file": "MA2015.pdf",
+    "pages": 19,
+    "method": "image-only",
+    "chars": 4828
+  },
+  {
+    "field": "MA",
+    "fieldName": "Mathematics",
+    "paperId": "MA2016",
+    "file": "MA2016.pdf",
+    "pages": 21,
+    "method": "pdftotext",
+    "chars": 36713
+  },
+  {
+    "field": "MA",
+    "fieldName": "Mathematics",
+    "paperId": "MA2017",
+    "file": "MA2017.pdf",
+    "pages": 22,
+    "method": "image-only",
+    "chars": 5999
+  },
+  {
+    "field": "MA",
+    "fieldName": "Mathematics",
+    "paperId": "MA2018",
+    "file": "MA2018.pdf",
+    "pages": 16,
+    "method": "pdftotext",
+    "chars": 29885
+  },
+  {
+    "field": "MA",
+    "fieldName": "Mathematics",
+    "paperId": "MA2019",
+    "file": "MA2019.pdf",
+    "pages": 23,
+    "method": "image-only",
+    "chars": 23
+  },
+  {
+    "field": "MA",
+    "fieldName": "Mathematics",
+    "paperId": "MA2020",
+    "file": "MA2020.pdf",
+    "pages": 17,
+    "method": "image-only",
+    "chars": 8076
+  },
+  {
+    "field": "MA",
+    "fieldName": "Mathematics",
+    "paperId": "MA2021",
+    "file": "MA2021.pdf",
+    "pages": 32,
+    "method": "image-only",
+    "chars": 32
+  },
+  {
+    "field": "MA",
+    "fieldName": "Mathematics",
+    "paperId": "MA2022",
+    "file": "MA2022.pdf",
+    "pages": 66,
+    "method": "pdftotext",
+    "chars": 39039
+  },
+  {
+    "field": "MA",
+    "fieldName": "Mathematics",
+    "paperId": "MA2023",
+    "file": "MA2023.pdf",
+    "pages": 53,
+    "method": "pdftotext",
+    "chars": 50673
+  },
+  {
+    "field": "MA",
+    "fieldName": "Mathematics",
+    "paperId": "MA2024",
+    "file": "MA2024.pdf",
+    "pages": 36,
+    "method": "pdftotext",
+    "chars": 42005
+  },
+  {
+    "field": "MA",
+    "fieldName": "Mathematics",
+    "paperId": "MA2025",
+    "file": "MA2025.pdf",
+    "pages": 49,
+    "method": "pdftotext",
+    "chars": 52460
+  },
+  {
+    "field": "MA",
+    "fieldName": "Mathematics",
+    "paperId": "MA2026",
+    "file": "MA2026.pdf",
+    "pages": 48,
+    "method": "pdftotext",
+    "chars": 44515
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2007",
+    "file": "ME2007.pdf",
+    "pages": 19,
+    "method": "image-only",
+    "chars": 19
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2008",
+    "file": "ME2008.pdf",
+    "pages": 21,
+    "method": "image-only",
+    "chars": 21
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2009",
+    "file": "ME2009.pdf",
+    "pages": 12,
+    "method": "image-only",
+    "chars": 12
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2010",
+    "file": "ME2010.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 16
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2011",
+    "file": "ME2011.pdf",
+    "pages": 14,
+    "method": "image-only",
+    "chars": 14
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2012",
+    "file": "ME2012.pdf",
+    "pages": 15,
+    "method": "pdftotext",
+    "chars": 40591
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2013",
+    "file": "ME2013.pdf",
+    "pages": 56,
+    "method": "pdftotext",
+    "chars": 141620
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2014",
+    "file": "ME2014.pdf",
+    "pages": 75,
+    "method": "pdftotext",
+    "chars": 191052
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2015",
+    "file": "ME2015.pdf",
+    "pages": 70,
+    "method": "image-only",
+    "chars": 14873
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2016",
+    "file": "ME2016.pdf",
+    "pages": 52,
+    "method": "pdftotext",
+    "chars": 100699
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2017_1",
+    "file": "ME2017_1.pdf",
+    "pages": 19,
+    "method": "image-only",
+    "chars": 3567
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2017_2",
+    "file": "ME2017_2.pdf",
+    "pages": 21,
+    "method": "image-only",
+    "chars": 6238
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2018_1",
+    "file": "ME2018_1.pdf",
+    "pages": 20,
+    "method": "pdftotext",
+    "chars": 32423
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2018_2",
+    "file": "ME2018_2.pdf",
+    "pages": 21,
+    "method": "pdftotext",
+    "chars": 34241
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2019_1",
+    "file": "ME2019_1.pdf",
+    "pages": 25,
+    "method": "image-only",
+    "chars": 25
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2019_2",
+    "file": "ME2019_2.pdf",
+    "pages": 25,
+    "method": "image-only",
+    "chars": 25
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2020_1",
+    "file": "ME2020_1.pdf",
+    "pages": 19,
+    "method": "image-only",
+    "chars": 8043
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2020_2",
+    "file": "ME2020_2.pdf",
+    "pages": 20,
+    "method": "image-only",
+    "chars": 8030
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2021_1",
+    "file": "ME2021_1.pdf",
+    "pages": 35,
+    "method": "image-only",
+    "chars": 35
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2021_2",
+    "file": "ME2021_2.pdf",
+    "pages": 33,
+    "method": "image-only",
+    "chars": 33
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2022_1",
+    "file": "ME2022_1.pdf",
+    "pages": 46,
+    "method": "pdftotext",
+    "chars": 41668
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2022_2",
+    "file": "ME2022_2.pdf",
+    "pages": 49,
+    "method": "pdftotext",
+    "chars": 45360
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2023",
+    "file": "ME2023.pdf",
+    "pages": 56,
+    "method": "pdftotext",
+    "chars": 41616
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2024",
+    "file": "ME2024.pdf",
+    "pages": 35,
+    "method": "pdftotext",
+    "chars": 37760
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2025",
+    "file": "ME2025.pdf",
+    "pages": 41,
+    "method": "pdftotext",
+    "chars": 35098
+  },
+  {
+    "field": "ME",
+    "fieldName": "Mechanical Engineering",
+    "paperId": "ME2026",
+    "file": "ME2026.pdf",
+    "pages": 44,
+    "method": "pdftotext",
+    "chars": 38631
+  },
+  {
+    "field": "MN",
+    "fieldName": "Mining Engineering",
+    "paperId": "MN2007",
+    "file": "MN2007.pdf",
+    "pages": 17,
+    "method": "image-only",
+    "chars": 17
+  },
+  {
+    "field": "MN",
+    "fieldName": "Mining Engineering",
+    "paperId": "MN2008",
+    "file": "MN2008.pdf",
+    "pages": 17,
+    "method": "image-only",
+    "chars": 17
+  },
+  {
+    "field": "MN",
+    "fieldName": "Mining Engineering",
+    "paperId": "MN2009",
+    "file": "MN2009.pdf",
+    "pages": 12,
+    "method": "image-only",
+    "chars": 12
+  },
+  {
+    "field": "MN",
+    "fieldName": "Mining Engineering",
+    "paperId": "MN2010",
+    "file": "MN2010.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 16
+  },
+  {
+    "field": "MN",
+    "fieldName": "Mining Engineering",
+    "paperId": "MN2011",
+    "file": "MN2011.pdf",
+    "pages": 12,
+    "method": "pdftotext",
+    "chars": 31667
+  },
+  {
+    "field": "MN",
+    "fieldName": "Mining Engineering",
+    "paperId": "MN2012",
+    "file": "MN2012.pdf",
+    "pages": 13,
+    "method": "pdftotext",
+    "chars": 39190
+  },
+  {
+    "field": "MN",
+    "fieldName": "Mining Engineering",
+    "paperId": "MN2013",
+    "file": "MN2013.pdf",
+    "pages": 15,
+    "method": "pdftotext",
+    "chars": 35044
+  },
+  {
+    "field": "MN",
+    "fieldName": "Mining Engineering",
+    "paperId": "MN2014",
+    "file": "MN2014.pdf",
+    "pages": 15,
+    "method": "pdftotext",
+    "chars": 46706
+  },
+  {
+    "field": "MN",
+    "fieldName": "Mining Engineering",
+    "paperId": "MN2015",
+    "file": "MN2015.pdf",
+    "pages": 21,
+    "method": "image-only",
+    "chars": 4981
+  },
+  {
+    "field": "MN",
+    "fieldName": "Mining Engineering",
+    "paperId": "MN2016",
+    "file": "MN2016.pdf",
+    "pages": 19,
+    "method": "pdftotext",
+    "chars": 31455
+  },
+  {
+    "field": "MN",
+    "fieldName": "Mining Engineering",
+    "paperId": "MN2017",
+    "file": "MN2017.pdf",
+    "pages": 24,
+    "method": "image-only",
+    "chars": 6672
+  },
+  {
+    "field": "MN",
+    "fieldName": "Mining Engineering",
+    "paperId": "MN2018",
+    "file": "MN2018.pdf",
+    "pages": 17,
+    "method": "pdftotext",
+    "chars": 30574
+  },
+  {
+    "field": "MN",
+    "fieldName": "Mining Engineering",
+    "paperId": "MN2019",
+    "file": "MN2019.pdf",
+    "pages": 18,
+    "method": "image-only",
+    "chars": 18
+  },
+  {
+    "field": "MN",
+    "fieldName": "Mining Engineering",
+    "paperId": "MN2020",
+    "file": "MN2020.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 8020
+  },
+  {
+    "field": "MN",
+    "fieldName": "Mining Engineering",
+    "paperId": "MN2021",
+    "file": "MN2021.pdf",
+    "pages": 31,
+    "method": "image-only",
+    "chars": 31
+  },
+  {
+    "field": "MN",
+    "fieldName": "Mining Engineering",
+    "paperId": "MN2022",
+    "file": "MN2022.pdf",
+    "pages": 35,
+    "method": "pdftotext",
+    "chars": 29627
+  },
+  {
+    "field": "MN",
+    "fieldName": "Mining Engineering",
+    "paperId": "MN2023",
+    "file": "MN2023.pdf",
+    "pages": 34,
+    "method": "pdftotext",
+    "chars": 34559
+  },
+  {
+    "field": "MN",
+    "fieldName": "Mining Engineering",
+    "paperId": "MN2024",
+    "file": "MN2024.pdf",
+    "pages": 32,
+    "method": "pdftotext",
+    "chars": 36839
+  },
+  {
+    "field": "MN",
+    "fieldName": "Mining Engineering",
+    "paperId": "MN2025",
+    "file": "MN2025.pdf",
+    "pages": 39,
+    "method": "pdftotext",
+    "chars": 35599
+  },
+  {
+    "field": "MN",
+    "fieldName": "Mining Engineering",
+    "paperId": "MN2026",
+    "file": "MN2026.pdf",
+    "pages": 47,
+    "method": "pdftotext",
+    "chars": 35097
+  },
+  {
+    "field": "MT",
+    "fieldName": "Metallurgical Engineering",
+    "paperId": "MT2007",
+    "file": "MT2007.pdf",
+    "pages": 15,
+    "method": "image-only",
+    "chars": 15
+  },
+  {
+    "field": "MT",
+    "fieldName": "Metallurgical Engineering",
+    "paperId": "MT2008",
+    "file": "MT2008.pdf",
+    "pages": 12,
+    "method": "image-only",
+    "chars": 12
+  },
+  {
+    "field": "MT",
+    "fieldName": "Metallurgical Engineering",
+    "paperId": "MT2009",
+    "file": "MT2009.pdf",
+    "pages": 12,
+    "method": "image-only",
+    "chars": 12
+  },
+  {
+    "field": "MT",
+    "fieldName": "Metallurgical Engineering",
+    "paperId": "MT2010",
+    "file": "MT2010.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 16
+  },
+  {
+    "field": "MT",
+    "fieldName": "Metallurgical Engineering",
+    "paperId": "MT2011",
+    "file": "MT2011.pdf",
+    "pages": 11,
+    "method": "image-only",
+    "chars": 11
+  },
+  {
+    "field": "MT",
+    "fieldName": "Metallurgical Engineering",
+    "paperId": "MT2012",
+    "file": "MT2012.pdf",
+    "pages": 13,
+    "method": "pdftotext",
+    "chars": 34196
+  },
+  {
+    "field": "MT",
+    "fieldName": "Metallurgical Engineering",
+    "paperId": "MT2013",
+    "file": "MT2013.pdf",
+    "pages": 12,
+    "method": "pdftotext",
+    "chars": 30044
+  },
+  {
+    "field": "MT",
+    "fieldName": "Metallurgical Engineering",
+    "paperId": "MT2014",
+    "file": "MT2014.pdf",
+    "pages": 16,
+    "method": "pdftotext",
+    "chars": 43801
+  },
+  {
+    "field": "MT",
+    "fieldName": "Metallurgical Engineering",
+    "paperId": "MT2015",
+    "file": "MT2015.pdf",
+    "pages": 23,
+    "method": "image-only",
+    "chars": 4815
+  },
+  {
+    "field": "MT",
+    "fieldName": "Metallurgical Engineering",
+    "paperId": "MT2016",
+    "file": "MT2016.pdf",
+    "pages": 17,
+    "method": "pdftotext",
+    "chars": 32579
+  },
+  {
+    "field": "MT",
+    "fieldName": "Metallurgical Engineering",
+    "paperId": "MT2017",
+    "file": "MT2017.pdf",
+    "pages": 22,
+    "method": "image-only",
+    "chars": 6575
+  },
+  {
+    "field": "MT",
+    "fieldName": "Metallurgical Engineering",
+    "paperId": "MT2018",
+    "file": "MT2018.pdf",
+    "pages": 27,
+    "method": "pdftotext",
+    "chars": 36827
+  },
+  {
+    "field": "MT",
+    "fieldName": "Metallurgical Engineering",
+    "paperId": "MT2019",
+    "file": "MT2019.pdf",
+    "pages": 27,
+    "method": "image-only",
+    "chars": 27
+  },
+  {
+    "field": "MT",
+    "fieldName": "Metallurgical Engineering",
+    "paperId": "MT2020",
+    "file": "MT2020.pdf",
+    "pages": 17,
+    "method": "image-only",
+    "chars": 8222
+  },
+  {
+    "field": "MT",
+    "fieldName": "Metallurgical Engineering",
+    "paperId": "MT2021",
+    "file": "MT2021.pdf",
+    "pages": 30,
+    "method": "image-only",
+    "chars": 30
+  },
+  {
+    "field": "MT",
+    "fieldName": "Metallurgical Engineering",
+    "paperId": "MT2022",
+    "file": "MT2022.pdf",
+    "pages": 36,
+    "method": "pdftotext",
+    "chars": 32339
+  },
+  {
+    "field": "MT",
+    "fieldName": "Metallurgical Engineering",
+    "paperId": "MT2023",
+    "file": "MT2023.pdf",
+    "pages": 38,
+    "method": "pdftotext",
+    "chars": 34482
+  },
+  {
+    "field": "MT",
+    "fieldName": "Metallurgical Engineering",
+    "paperId": "MT2024",
+    "file": "MT2024.pdf",
+    "pages": 37,
+    "method": "pdftotext",
+    "chars": 37981
+  },
+  {
+    "field": "MT",
+    "fieldName": "Metallurgical Engineering",
+    "paperId": "MT2025",
+    "file": "MT2025.pdf",
+    "pages": 51,
+    "method": "pdftotext",
+    "chars": 35061
+  },
+  {
+    "field": "MT",
+    "fieldName": "Metallurgical Engineering",
+    "paperId": "MT2026",
+    "file": "MT2026.pdf",
+    "pages": 65,
+    "method": "pdftotext",
+    "chars": 38759
+  },
+  {
+    "field": "NM",
+    "fieldName": "Naval Architecture & Marine Engineering",
+    "paperId": "NM2022",
+    "file": "NM2022.pdf",
+    "pages": 34,
+    "method": "pdftotext",
+    "chars": 30931
+  },
+  {
+    "field": "NM",
+    "fieldName": "Naval Architecture & Marine Engineering",
+    "paperId": "NM2023",
+    "file": "NM2023.pdf",
+    "pages": 45,
+    "method": "pdftotext",
+    "chars": 37058
+  },
+  {
+    "field": "NM",
+    "fieldName": "Naval Architecture & Marine Engineering",
+    "paperId": "NM2024",
+    "file": "NM2024.pdf",
+    "pages": 42,
+    "method": "pdftotext",
+    "chars": 35310
+  },
+  {
+    "field": "NM",
+    "fieldName": "Naval Architecture & Marine Engineering",
+    "paperId": "NM2025",
+    "file": "NM2025.pdf",
+    "pages": 39,
+    "method": "pdftotext",
+    "chars": 33020
+  },
+  {
+    "field": "NM",
+    "fieldName": "Naval Architecture & Marine Engineering",
+    "paperId": "NM2026",
+    "file": "NM2026.pdf",
+    "pages": 40,
+    "method": "pdftotext",
+    "chars": 35101
+  },
+  {
+    "field": "PE",
+    "fieldName": "Petroleum Engineering",
+    "paperId": "PE2016",
+    "file": "PE2016.pdf",
+    "pages": 16,
+    "method": "pdftotext",
+    "chars": 32762
+  },
+  {
+    "field": "PE",
+    "fieldName": "Petroleum Engineering",
+    "paperId": "PE2017",
+    "file": "PE2017.pdf",
+    "pages": 22,
+    "method": "image-only",
+    "chars": 6525
+  },
+  {
+    "field": "PE",
+    "fieldName": "Petroleum Engineering",
+    "paperId": "PE2018",
+    "file": "PE2018.pdf",
+    "pages": 22,
+    "method": "pdftotext",
+    "chars": 42781
+  },
+  {
+    "field": "PE",
+    "fieldName": "Petroleum Engineering",
+    "paperId": "PE2019",
+    "file": "PE2019.pdf",
+    "pages": 20,
+    "method": "image-only",
+    "chars": 20
+  },
+  {
+    "field": "PE",
+    "fieldName": "Petroleum Engineering",
+    "paperId": "PE2020",
+    "file": "PE2020.pdf",
+    "pages": 20,
+    "method": "image-only",
+    "chars": 8113
+  },
+  {
+    "field": "PE",
+    "fieldName": "Petroleum Engineering",
+    "paperId": "PE2021",
+    "file": "PE2021.pdf",
+    "pages": 37,
+    "method": "image-only",
+    "chars": 37
+  },
+  {
+    "field": "PE",
+    "fieldName": "Petroleum Engineering",
+    "paperId": "PE2022",
+    "file": "PE2022.pdf",
+    "pages": 42,
+    "method": "pdftotext",
+    "chars": 38917
+  },
+  {
+    "field": "PE",
+    "fieldName": "Petroleum Engineering",
+    "paperId": "PE2023",
+    "file": "PE2023.pdf",
+    "pages": 36,
+    "method": "pdftotext",
+    "chars": 37153
+  },
+  {
+    "field": "PE",
+    "fieldName": "Petroleum Engineering",
+    "paperId": "PE2024",
+    "file": "PE2024.pdf",
+    "pages": 39,
+    "method": "pdftotext",
+    "chars": 41403
+  },
+  {
+    "field": "PE",
+    "fieldName": "Petroleum Engineering",
+    "paperId": "PE2025",
+    "file": "PE2025.pdf",
+    "pages": 38,
+    "method": "pdftotext",
+    "chars": 39965
+  },
+  {
+    "field": "PE",
+    "fieldName": "Petroleum Engineering",
+    "paperId": "PE2026",
+    "file": "PE2026.pdf",
+    "pages": 40,
+    "method": "pdftotext",
+    "chars": 36260
+  },
+  {
+    "field": "PH",
+    "fieldName": "Physics",
+    "paperId": "PH2007",
+    "file": "PH2007.pdf",
+    "pages": 17,
+    "method": "image-only",
+    "chars": 17
+  },
+  {
+    "field": "PH",
+    "fieldName": "Physics",
+    "paperId": "PH2008",
+    "file": "PH2008.pdf",
+    "pages": 20,
+    "method": "image-only",
+    "chars": 20
+  },
+  {
+    "field": "PH",
+    "fieldName": "Physics",
+    "paperId": "PH2009",
+    "file": "PH2009.pdf",
+    "pages": 14,
+    "method": "image-only",
+    "chars": 14
+  },
+  {
+    "field": "PH",
+    "fieldName": "Physics",
+    "paperId": "PH2010",
+    "file": "PH2010.pdf",
+    "pages": 24,
+    "method": "image-only",
+    "chars": 24
+  },
+  {
+    "field": "PH",
+    "fieldName": "Physics",
+    "paperId": "PH2011",
+    "file": "PH2011.pdf",
+    "pages": 14,
+    "method": "image-only",
+    "chars": 14
+  },
+  {
+    "field": "PH",
+    "fieldName": "Physics",
+    "paperId": "PH2012",
+    "file": "PH2012.pdf",
+    "pages": 16,
+    "method": "pdftotext",
+    "chars": 46367
+  },
+  {
+    "field": "PH",
+    "fieldName": "Physics",
+    "paperId": "PH2013",
+    "file": "PH2013.pdf",
+    "pages": 13,
+    "method": "pdftotext",
+    "chars": 32642
+  },
+  {
+    "field": "PH",
+    "fieldName": "Physics",
+    "paperId": "PH2014",
+    "file": "PH2014.pdf",
+    "pages": 18,
+    "method": "pdftotext",
+    "chars": 51381
+  },
+  {
+    "field": "PH",
+    "fieldName": "Physics",
+    "paperId": "PH2015",
+    "file": "PH2015.pdf",
+    "pages": 27,
+    "method": "image-only",
+    "chars": 4828
+  },
+  {
+    "field": "PH",
+    "fieldName": "Physics",
+    "paperId": "PH2016",
+    "file": "PH2016.pdf",
+    "pages": 15,
+    "method": "pdftotext",
+    "chars": 28929
+  },
+  {
+    "field": "PH",
+    "fieldName": "Physics",
+    "paperId": "PH2017",
+    "file": "PH2017.pdf",
+    "pages": 20,
+    "method": "image-only",
+    "chars": 6289
+  },
+  {
+    "field": "PH",
+    "fieldName": "Physics",
+    "paperId": "PH2018",
+    "file": "PH2018.pdf",
+    "pages": 17,
+    "method": "pdftotext",
+    "chars": 31995
+  },
+  {
+    "field": "PH",
+    "fieldName": "Physics",
+    "paperId": "PH2019",
+    "file": "PH2019.pdf",
+    "pages": 21,
+    "method": "image-only",
+    "chars": 21
+  },
+  {
+    "field": "PH",
+    "fieldName": "Physics",
+    "paperId": "PH2020",
+    "file": "PH2020.pdf",
+    "pages": 17,
+    "method": "image-only",
+    "chars": 8391
+  },
+  {
+    "field": "PH",
+    "fieldName": "Physics",
+    "paperId": "PH2021",
+    "file": "PH2021.pdf",
+    "pages": 40,
+    "method": "image-only",
+    "chars": 40
+  },
+  {
+    "field": "PH",
+    "fieldName": "Physics",
+    "paperId": "PH2022",
+    "file": "PH2022.pdf",
+    "pages": 42,
+    "method": "pdftotext",
+    "chars": 32764
+  },
+  {
+    "field": "PH",
+    "fieldName": "Physics",
+    "paperId": "PH2023",
+    "file": "PH2023.pdf",
+    "pages": 48,
+    "method": "pdftotext",
+    "chars": 48004
+  },
+  {
+    "field": "PH",
+    "fieldName": "Physics",
+    "paperId": "PH2024",
+    "file": "PH2024.pdf",
+    "pages": 44,
+    "method": "pdftotext",
+    "chars": 43800
+  },
+  {
+    "field": "PH",
+    "fieldName": "Physics",
+    "paperId": "PH2025",
+    "file": "PH2025.pdf",
+    "pages": 39,
+    "method": "pdftotext",
+    "chars": 43865
+  },
+  {
+    "field": "PH",
+    "fieldName": "Physics",
+    "paperId": "PH2026",
+    "file": "PH2026.pdf",
+    "pages": 40,
+    "method": "pdftotext",
+    "chars": 40789
+  },
+  {
+    "field": "PI",
+    "fieldName": "Production and Industrial Engineering",
+    "paperId": "PI2007",
+    "file": "PI2007.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 16
+  },
+  {
+    "field": "PI",
+    "fieldName": "Production and Industrial Engineering",
+    "paperId": "PI2008",
+    "file": "PI2008.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 16
+  },
+  {
+    "field": "PI",
+    "fieldName": "Production and Industrial Engineering",
+    "paperId": "PI2009",
+    "file": "PI2009.pdf",
+    "pages": 13,
+    "method": "image-only",
+    "chars": 13
+  },
+  {
+    "field": "PI",
+    "fieldName": "Production and Industrial Engineering",
+    "paperId": "PI2010",
+    "file": "PI2010.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 16
+  },
+  {
+    "field": "PI",
+    "fieldName": "Production and Industrial Engineering",
+    "paperId": "PI2011",
+    "file": "PI2011.pdf",
+    "pages": 12,
+    "method": "image-only",
+    "chars": 12
+  },
+  {
+    "field": "PI",
+    "fieldName": "Production and Industrial Engineering",
+    "paperId": "PI2012",
+    "file": "PI2012.pdf",
+    "pages": 14,
+    "method": "pdftotext",
+    "chars": 35918
+  },
+  {
+    "field": "PI",
+    "fieldName": "Production and Industrial Engineering",
+    "paperId": "PI2013",
+    "file": "PI2013.pdf",
+    "pages": 56,
+    "method": "pdftotext",
+    "chars": 147594
+  },
+  {
+    "field": "PI",
+    "fieldName": "Production and Industrial Engineering",
+    "paperId": "PI2014",
+    "file": "PI2014.pdf",
+    "pages": 19,
+    "method": "pdftotext",
+    "chars": 51796
+  },
+  {
+    "field": "PI",
+    "fieldName": "Production and Industrial Engineering",
+    "paperId": "PI2015",
+    "file": "PI2015.pdf",
+    "pages": 22,
+    "method": "image-only",
+    "chars": 4866
+  },
+  {
+    "field": "PI",
+    "fieldName": "Production and Industrial Engineering",
+    "paperId": "PI2016",
+    "file": "PI2016.pdf",
+    "pages": 18,
+    "method": "pdftotext",
+    "chars": 34343
+  },
+  {
+    "field": "PI",
+    "fieldName": "Production and Industrial Engineering",
+    "paperId": "PI2017",
+    "file": "PI2017.pdf",
+    "pages": 26,
+    "method": "image-only",
+    "chars": 6545
+  },
+  {
+    "field": "PI",
+    "fieldName": "Production and Industrial Engineering",
+    "paperId": "PI2018",
+    "file": "PI2018.pdf",
+    "pages": 16,
+    "method": "pdftotext",
+    "chars": 30118
+  },
+  {
+    "field": "PI",
+    "fieldName": "Production and Industrial Engineering",
+    "paperId": "PI2019",
+    "file": "PI2019.pdf",
+    "pages": 21,
+    "method": "image-only",
+    "chars": 21
+  },
+  {
+    "field": "PI",
+    "fieldName": "Production and Industrial Engineering",
+    "paperId": "PI2020",
+    "file": "PI2020.pdf",
+    "pages": 17,
+    "method": "image-only",
+    "chars": 8425
+  },
+  {
+    "field": "PI",
+    "fieldName": "Production and Industrial Engineering",
+    "paperId": "PI2021",
+    "file": "PI2021.pdf",
+    "pages": 33,
+    "method": "image-only",
+    "chars": 33
+  },
+  {
+    "field": "PI",
+    "fieldName": "Production and Industrial Engineering",
+    "paperId": "PI2022",
+    "file": "PI2022.pdf",
+    "pages": 36,
+    "method": "pdftotext",
+    "chars": 31387
+  },
+  {
+    "field": "PI",
+    "fieldName": "Production and Industrial Engineering",
+    "paperId": "PI2023",
+    "file": "PI2023.pdf",
+    "pages": 32,
+    "method": "pdftotext",
+    "chars": 33291
+  },
+  {
+    "field": "PI",
+    "fieldName": "Production and Industrial Engineering",
+    "paperId": "PI2024",
+    "file": "PI2024.pdf",
+    "pages": 36,
+    "method": "pdftotext",
+    "chars": 37739
+  },
+  {
+    "field": "PI",
+    "fieldName": "Production and Industrial Engineering",
+    "paperId": "PI2025",
+    "file": "PI2025.pdf",
+    "pages": 35,
+    "method": "pdftotext",
+    "chars": 32571
+  },
+  {
+    "field": "PI",
+    "fieldName": "Production and Industrial Engineering",
+    "paperId": "PI2026",
+    "file": "PI2026.pdf",
+    "pages": 47,
+    "method": "pdftotext",
+    "chars": 43862
+  },
+  {
+    "field": "ST",
+    "fieldName": "Statistics",
+    "paperId": "ST2019",
+    "file": "ST2019.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 16
+  },
+  {
+    "field": "ST",
+    "fieldName": "Statistics",
+    "paperId": "ST2020",
+    "file": "ST2020.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 8220
+  },
+  {
+    "field": "ST",
+    "fieldName": "Statistics",
+    "paperId": "ST2021",
+    "file": "ST2021.pdf",
+    "pages": 30,
+    "method": "image-only",
+    "chars": 30
+  },
+  {
+    "field": "ST",
+    "fieldName": "Statistics",
+    "paperId": "ST2022",
+    "file": "ST2022.pdf",
+    "pages": 40,
+    "method": "pdftotext",
+    "chars": 38838
+  },
+  {
+    "field": "ST",
+    "fieldName": "Statistics",
+    "paperId": "ST2023",
+    "file": "ST2023.pdf",
+    "pages": 48,
+    "method": "pdftotext",
+    "chars": 52855
+  },
+  {
+    "field": "ST",
+    "fieldName": "Statistics",
+    "paperId": "ST2024",
+    "file": "ST2024.pdf",
+    "pages": 47,
+    "method": "pdftotext",
+    "chars": 58302
+  },
+  {
+    "field": "ST",
+    "fieldName": "Statistics",
+    "paperId": "ST2025",
+    "file": "ST2025.pdf",
+    "pages": 36,
+    "method": "pdftotext",
+    "chars": 42998
+  },
+  {
+    "field": "ST",
+    "fieldName": "Statistics",
+    "paperId": "ST2026",
+    "file": "ST2026.pdf",
+    "pages": 50,
+    "method": "pdftotext",
+    "chars": 52272
+  },
+  {
+    "field": "TF",
+    "fieldName": "Textile Engineering and Fibre Science",
+    "paperId": "TF2007",
+    "file": "TF2007.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 16
+  },
+  {
+    "field": "TF",
+    "fieldName": "Textile Engineering and Fibre Science",
+    "paperId": "TF2008",
+    "file": "TF2008.pdf",
+    "pages": 15,
+    "method": "image-only",
+    "chars": 15
+  },
+  {
+    "field": "TF",
+    "fieldName": "Textile Engineering and Fibre Science",
+    "paperId": "TF2009",
+    "file": "TF2009.pdf",
+    "pages": 12,
+    "method": "image-only",
+    "chars": 12
+  },
+  {
+    "field": "TF",
+    "fieldName": "Textile Engineering and Fibre Science",
+    "paperId": "TF2010",
+    "file": "TF2010.pdf",
+    "pages": 16,
+    "method": "image-only",
+    "chars": 16
+  },
+  {
+    "field": "TF",
+    "fieldName": "Textile Engineering and Fibre Science",
+    "paperId": "TF2011",
+    "file": "TF2011.pdf",
+    "pages": 12,
+    "method": "pdftotext",
+    "chars": 28376
+  },
+  {
+    "field": "TF",
+    "fieldName": "Textile Engineering and Fibre Science",
+    "paperId": "TF2012",
+    "file": "TF2012.pdf",
+    "pages": 12,
+    "method": "pdftotext",
+    "chars": 29966
+  },
+  {
+    "field": "TF",
+    "fieldName": "Textile Engineering and Fibre Science",
+    "paperId": "TF2013",
+    "file": "TF2013.pdf",
+    "pages": 12,
+    "method": "pdftotext",
+    "chars": 29134
+  },
+  {
+    "field": "TF",
+    "fieldName": "Textile Engineering and Fibre Science",
+    "paperId": "TF2014",
+    "file": "TF2014.pdf",
+    "pages": 14,
+    "method": "pdftotext",
+    "chars": 41318
+  },
+  {
+    "field": "TF",
+    "fieldName": "Textile Engineering and Fibre Science",
+    "paperId": "TF2015",
+    "file": "TF2015.pdf",
+    "pages": 21,
+    "method": "image-only",
+    "chars": 4783
+  },
+  {
+    "field": "TF",
+    "fieldName": "Textile Engineering and Fibre Science",
+    "paperId": "TF2016",
+    "file": "TF2016.pdf",
+    "pages": 12,
+    "method": "pdftotext",
+    "chars": 27234
+  },
+  {
+    "field": "TF",
+    "fieldName": "Textile Engineering and Fibre Science",
+    "paperId": "TF2017",
+    "file": "TF2017.pdf",
+    "pages": 20,
+    "method": "image-only",
+    "chars": 6425
+  },
+  {
+    "field": "TF",
+    "fieldName": "Textile Engineering and Fibre Science",
+    "paperId": "TF2018",
+    "file": "TF2018.pdf",
+    "pages": 15,
+    "method": "pdftotext",
+    "chars": 28668
+  },
+  {
+    "field": "TF",
+    "fieldName": "Textile Engineering and Fibre Science",
+    "paperId": "TF2019",
+    "file": "TF2019.pdf",
+    "pages": 14,
+    "method": "image-only",
+    "chars": 14
+  },
+  {
+    "field": "TF",
+    "fieldName": "Textile Engineering and Fibre Science",
+    "paperId": "TF2020",
+    "file": "TF2020.pdf",
+    "pages": 12,
+    "method": "image-only",
+    "chars": 8148
+  },
+  {
+    "field": "TF",
+    "fieldName": "Textile Engineering and Fibre Science",
+    "paperId": "TF2021",
+    "file": "TF2021.pdf",
+    "pages": 27,
+    "method": "image-only",
+    "chars": 27
+  },
+  {
+    "field": "TF",
+    "fieldName": "Textile Engineering and Fibre Science",
+    "paperId": "TF2022",
+    "file": "TF2022.pdf",
+    "pages": 32,
+    "method": "pdftotext",
+    "chars": 26529
+  },
+  {
+    "field": "TF",
+    "fieldName": "Textile Engineering and Fibre Science",
+    "paperId": "TF2023",
+    "file": "TF2023.pdf",
+    "pages": 31,
+    "method": "pdftotext",
+    "chars": 30652
+  },
+  {
+    "field": "TF",
+    "fieldName": "Textile Engineering and Fibre Science",
+    "paperId": "TF2024",
+    "file": "TF2024.pdf",
+    "pages": 34,
+    "method": "pdftotext",
+    "chars": 33394
+  },
+  {
+    "field": "TF",
+    "fieldName": "Textile Engineering and Fibre Science",
+    "paperId": "TF2025",
+    "file": "TF2025.pdf",
+    "pages": 35,
+    "method": "pdftotext",
+    "chars": 29848
+  },
+  {
+    "field": "TF",
+    "fieldName": "Textile Engineering and Fibre Science",
+    "paperId": "TF2026",
+    "file": "TF2026.pdf",
+    "pages": 32,
+    "method": "pdftotext",
+    "chars": 27813
+  },
+  {
+    "field": "XE",
+    "fieldName": "Engineering Sciences",
+    "paperId": "XE2007",
+    "file": "XE2007.pdf",
+    "pages": 50,
+    "method": "image-only",
+    "chars": 50
+  },
+  {
+    "field": "XE",
+    "fieldName": "Engineering Sciences",
+    "paperId": "XE2008",
+    "file": "XE2008.pdf",
+    "pages": 60,
+    "method": "image-only",
+    "chars": 60
+  },
+  {
+    "field": "XE",
+    "fieldName": "Engineering Sciences",
+    "paperId": "XE2009",
+    "file": "XE2009.pdf",
+    "pages": 33,
+    "method": "image-only",
+    "chars": 33
+  },
+  {
+    "field": "XE",
+    "fieldName": "Engineering Sciences",
+    "paperId": "XE2010",
+    "file": "XE2010.pdf",
+    "pages": 40,
+    "method": "image-only",
+    "chars": 40
+  },
+  {
+    "field": "XE",
+    "fieldName": "Engineering Sciences",
+    "paperId": "XE2011",
+    "file": "XE2011.pdf",
+    "pages": 32,
+    "method": "image-only",
+    "chars": 32
+  },
+  {
+    "field": "XE",
+    "fieldName": "Engineering Sciences",
+    "paperId": "XE2012",
+    "file": "XE2012.pdf",
+    "pages": 33,
+    "method": "pdftotext",
+    "chars": 88903
+  },
+  {
+    "field": "XE",
+    "fieldName": "Engineering Sciences",
+    "paperId": "XE2013",
+    "file": "XE2013.pdf",
+    "pages": 37,
+    "method": "pdftotext",
+    "chars": 81932
+  },
+  {
+    "field": "XE",
+    "fieldName": "Engineering Sciences",
+    "paperId": "XE2014",
+    "file": "XE2014.pdf",
+    "pages": 47,
+    "method": "pdftotext",
+    "chars": 120601
+  },
+  {
+    "field": "XE",
+    "fieldName": "Engineering Sciences",
+    "paperId": "XE2015",
+    "file": "XE2015.pdf",
+    "pages": 50,
+    "method": "image-only",
+    "chars": 11305
+  },
+  {
+    "field": "XE",
+    "fieldName": "Engineering Sciences",
+    "paperId": "XE2016",
+    "file": "XE2016.pdf",
+    "pages": 38,
+    "method": "pdftotext",
+    "chars": 79981
+  },
+  {
+    "field": "XE",
+    "fieldName": "Engineering Sciences",
+    "paperId": "XE2017",
+    "file": "XE2017.pdf",
+    "pages": 98,
+    "method": "image-only",
+    "chars": 22496
+  },
+  {
+    "field": "XE",
+    "fieldName": "Engineering Sciences",
+    "paperId": "XE2018",
+    "file": "XE2018.pdf",
+    "pages": 48,
+    "method": "pdftotext",
+    "chars": 88134
+  },
+  {
+    "field": "XE",
+    "fieldName": "Engineering Sciences",
+    "paperId": "XE2019",
+    "file": "XE2019.pdf",
+    "pages": 48,
+    "method": "image-only",
+    "chars": 48
+  },
+  {
+    "field": "XE",
+    "fieldName": "Engineering Sciences",
+    "paperId": "XE2020",
+    "file": "XE2020.pdf",
+    "pages": 45,
+    "method": "image-only",
+    "chars": 16923
+  },
+  {
+    "field": "XE",
+    "fieldName": "Engineering Sciences",
+    "paperId": "XE2021",
+    "file": "XE2021.pdf",
+    "pages": 93,
+    "method": "image-only",
+    "chars": 93
+  },
+  {
+    "field": "XE",
+    "fieldName": "Engineering Sciences",
+    "paperId": "XE2022",
+    "file": "XE2022.pdf",
+    "pages": 114,
+    "method": "pdftotext",
+    "chars": 86891
+  },
+  {
+    "field": "XE",
+    "fieldName": "Engineering Sciences",
+    "paperId": "XE2023",
+    "file": "XE2023.pdf",
+    "pages": 100,
+    "method": "pdftotext",
+    "chars": 99244
+  },
+  {
+    "field": "XE",
+    "fieldName": "Engineering Sciences",
+    "paperId": "XE2024",
+    "file": "XE2024.pdf",
+    "pages": 104,
+    "method": "pdftotext",
+    "chars": 95996
+  },
+  {
+    "field": "XE",
+    "fieldName": "Engineering Sciences",
+    "paperId": "XE2025",
+    "file": "XE2025.pdf",
+    "pages": 106,
+    "method": "pdftotext",
+    "chars": 107630
+  },
+  {
+    "field": "XE",
+    "fieldName": "Engineering Sciences",
+    "paperId": "XE2026",
+    "file": "XE2026.pdf",
+    "pages": 124,
+    "method": "pdftotext",
+    "chars": 113195
+  },
+  {
+    "field": "XH-C1",
+    "fieldName": "Humanities & Social Sciences — Economics",
+    "paperId": "XH_C1-2022",
+    "file": "XH_C1-2022.pdf",
+    "pages": 42,
+    "method": "pdftotext",
+    "chars": 40272
+  },
+  {
+    "field": "XH-C1",
+    "fieldName": "Humanities & Social Sciences — Economics",
+    "paperId": "XH_C1-2023",
+    "file": "XH_C1-2023.pdf",
+    "pages": 42,
+    "method": "pdftotext",
+    "chars": 41763
+  },
+  {
+    "field": "XH-C1",
+    "fieldName": "Humanities & Social Sciences — Economics",
+    "paperId": "XH_C1-2024",
+    "file": "XH_C1-2024.pdf",
+    "pages": 36,
+    "method": "pdftotext",
+    "chars": 48707
+  },
+  {
+    "field": "XH-C1",
+    "fieldName": "Humanities & Social Sciences — Economics",
+    "paperId": "XH-C1-2021",
+    "file": "XH-C1-2021.pdf",
+    "pages": 247,
+    "method": "image-only",
+    "chars": 247
+  },
+  {
+    "field": "XH-C1",
+    "fieldName": "Humanities & Social Sciences — Economics",
+    "paperId": "XH-C1-2025",
+    "file": "XH-C1-2025.pdf",
+    "pages": 40,
+    "method": "pdftotext",
+    "chars": 43369
+  },
+  {
+    "field": "XH-C1",
+    "fieldName": "Humanities & Social Sciences — Economics",
+    "paperId": "XH-C1-2026",
+    "file": "XH-C1-2026.pdf",
+    "pages": 46,
+    "method": "pdftotext",
+    "chars": 47945
+  },
+  {
+    "field": "XH-C2",
+    "fieldName": "Humanities & Social Sciences — English",
+    "paperId": "XH_C2-2022",
+    "file": "XH_C2-2022.pdf",
+    "pages": 44,
+    "method": "pdftotext",
+    "chars": 35737
+  },
+  {
+    "field": "XH-C2",
+    "fieldName": "Humanities & Social Sciences — English",
+    "paperId": "XH_C2-2023",
+    "file": "XH_C2-2023.pdf",
+    "pages": 41,
+    "method": "pdftotext",
+    "chars": 33863
+  },
+  {
+    "field": "XH-C2",
+    "fieldName": "Humanities & Social Sciences — English",
+    "paperId": "XH_C2-2024",
+    "file": "XH_C2-2024.pdf",
+    "pages": 41,
+    "method": "pdftotext",
+    "chars": 45395
+  },
+  {
+    "field": "XH-C2",
+    "fieldName": "Humanities & Social Sciences — English",
+    "paperId": "XH-C2-2025",
+    "file": "XH-C2-2025.pdf",
+    "pages": 40,
+    "method": "pdftotext",
+    "chars": 38036
+  },
+  {
+    "field": "XH-C2",
+    "fieldName": "Humanities & Social Sciences — English",
+    "paperId": "XH-C2-2026",
+    "file": "XH-C2-2026.pdf",
+    "pages": 48,
+    "method": "pdftotext",
+    "chars": 38206
+  },
+  {
+    "field": "XH-C3",
+    "fieldName": "Humanities & Social Sciences — Linguistics",
+    "paperId": "XH_C3-2022",
+    "file": "XH_C3-2022.pdf",
+    "pages": 44,
+    "method": "pdftotext",
+    "chars": 33365
+  },
+  {
+    "field": "XH-C3",
+    "fieldName": "Humanities & Social Sciences — Linguistics",
+    "paperId": "XH_C3-2023",
+    "file": "XH_C3-2023.pdf",
+    "pages": 43,
+    "method": "pdftotext",
+    "chars": 33364
+  },
+  {
+    "field": "XH-C3",
+    "fieldName": "Humanities & Social Sciences — Linguistics",
+    "paperId": "XH_C3-2024",
+    "file": "XH_C3-2024.pdf",
+    "pages": 43,
+    "method": "pdftotext",
+    "chars": 47626
+  },
+  {
+    "field": "XH-C3",
+    "fieldName": "Humanities & Social Sciences — Linguistics",
+    "paperId": "XH-C3-2025",
+    "file": "XH-C3-2025.pdf",
+    "pages": 44,
+    "method": "pdftotext",
+    "chars": 32222
+  },
+  {
+    "field": "XH-C3",
+    "fieldName": "Humanities & Social Sciences — Linguistics",
+    "paperId": "XH-C3-2026",
+    "file": "XH-C3-2026.pdf",
+    "pages": 50,
+    "method": "pdftotext",
+    "chars": 44618
+  },
+  {
+    "field": "XH-C4",
+    "fieldName": "Humanities & Social Sciences — Philosophy",
+    "paperId": "XH_C4-2022",
+    "file": "XH_C4-2022.pdf",
+    "pages": 41,
+    "method": "pdftotext",
+    "chars": 37677
+  },
+  {
+    "field": "XH-C4",
+    "fieldName": "Humanities & Social Sciences — Philosophy",
+    "paperId": "XH_C4-2023",
+    "file": "XH_C4-2023.pdf",
+    "pages": 40,
+    "method": "pdftotext",
+    "chars": 42000
+  },
+  {
+    "field": "XH-C4",
+    "fieldName": "Humanities & Social Sciences — Philosophy",
+    "paperId": "XH_C4-2024",
+    "file": "XH_C4-2024.pdf",
+    "pages": 39,
+    "method": "pdftotext",
+    "chars": 41900
+  },
+  {
+    "field": "XH-C4",
+    "fieldName": "Humanities & Social Sciences — Philosophy",
+    "paperId": "XH-C4-2025",
+    "file": "XH-C4-2025.pdf",
+    "pages": 42,
+    "method": "pdftotext",
+    "chars": 40049
+  },
+  {
+    "field": "XH-C4",
+    "fieldName": "Humanities & Social Sciences — Philosophy",
+    "paperId": "XH-C4-2026",
+    "file": "XH-C4-2026.pdf",
+    "pages": 49,
+    "method": "pdftotext",
+    "chars": 42226
+  },
+  {
+    "field": "XH-C5",
+    "fieldName": "Humanities & Social Sciences — Psychology",
+    "paperId": "XH_C5-2022",
+    "file": "XH_C5-2022.pdf",
+    "pages": 36,
+    "method": "pdftotext",
+    "chars": 29671
+  },
+  {
+    "field": "XH-C5",
+    "fieldName": "Humanities & Social Sciences — Psychology",
+    "paperId": "XH_C5-2023",
+    "file": "XH_C5-2023.pdf",
+    "pages": 44,
+    "method": "pdftotext",
+    "chars": 40343
+  },
+  {
+    "field": "XH-C5",
+    "fieldName": "Humanities & Social Sciences — Psychology",
+    "paperId": "XH_C5-2024",
+    "file": "XH_C5-2024.pdf",
+    "pages": 38,
+    "method": "pdftotext",
+    "chars": 37529
+  },
+  {
+    "field": "XH-C5",
+    "fieldName": "Humanities & Social Sciences — Psychology",
+    "paperId": "XH-C5-2025",
+    "file": "XH-C5-2025.pdf",
+    "pages": 43,
+    "method": "pdftotext",
+    "chars": 38184
+  },
+  {
+    "field": "XH-C5",
+    "fieldName": "Humanities & Social Sciences — Psychology",
+    "paperId": "XH-C5-2026",
+    "file": "XH-C5-2026.pdf",
+    "pages": 46,
+    "method": "pdftotext",
+    "chars": 39258
+  },
+  {
+    "field": "XH-C6",
+    "fieldName": "Humanities & Social Sciences — Sociology",
+    "paperId": "XH_C6-2022",
+    "file": "XH_C6-2022.pdf",
+    "pages": 41,
+    "method": "pdftotext",
+    "chars": 33013
+  },
+  {
+    "field": "XH-C6",
+    "fieldName": "Humanities & Social Sciences — Sociology",
+    "paperId": "XH_C6-2023",
+    "file": "XH_C6-2023.pdf",
+    "pages": 43,
+    "method": "pdftotext",
+    "chars": 36766
+  },
+  {
+    "field": "XH-C6",
+    "fieldName": "Humanities & Social Sciences — Sociology",
+    "paperId": "XH_C6-2024",
+    "file": "XH_C6-2024.pdf",
+    "pages": 40,
+    "method": "pdftotext",
+    "chars": 41203
+  },
+  {
+    "field": "XH-C6",
+    "fieldName": "Humanities & Social Sciences — Sociology",
+    "paperId": "XH-C6-2025",
+    "file": "XH-C6-2025.pdf",
+    "pages": 45,
+    "method": "pdftotext",
+    "chars": 41639
+  },
+  {
+    "field": "XH-C6",
+    "fieldName": "Humanities & Social Sciences — Sociology",
+    "paperId": "XH-C6-2026",
+    "file": "XH-C6-2026.pdf",
+    "pages": 47,
+    "method": "pdftotext",
+    "chars": 43067
+  },
+  {
+    "field": "XL",
+    "fieldName": "Life Sciences",
+    "paperId": "XL2007",
+    "file": "XL2007.pdf",
+    "pages": 35,
+    "method": "image-only",
+    "chars": 35
+  },
+  {
+    "field": "XL",
+    "fieldName": "Life Sciences",
+    "paperId": "XL2008",
+    "file": "XL2008.pdf",
+    "pages": 21,
+    "method": "image-only",
+    "chars": 21
+  },
+  {
+    "field": "XL",
+    "fieldName": "Life Sciences",
+    "paperId": "XL2009",
+    "file": "XL2009.pdf",
+    "pages": 24,
+    "method": "image-only",
+    "chars": 24
+  },
+  {
+    "field": "XL",
+    "fieldName": "Life Sciences",
+    "paperId": "XL2010",
+    "file": "XL2010.pdf",
+    "pages": 24,
+    "method": "image-only",
+    "chars": 24
+  },
+  {
+    "field": "XL",
+    "fieldName": "Life Sciences",
+    "paperId": "XL2011",
+    "file": "XL2011.pdf",
+    "pages": 23,
+    "method": "image-only",
+    "chars": 23
+  },
+  {
+    "field": "XL",
+    "fieldName": "Life Sciences",
+    "paperId": "XL2012",
+    "file": "XL2012.pdf",
+    "pages": 25,
+    "method": "pdftotext",
+    "chars": 66309
+  },
+  {
+    "field": "XL",
+    "fieldName": "Life Sciences",
+    "paperId": "XL2013",
+    "file": "XL2013.pdf",
+    "pages": 27,
+    "method": "pdftotext",
+    "chars": 67653
+  },
+  {
+    "field": "XL",
+    "fieldName": "Life Sciences",
+    "paperId": "XL2014",
+    "file": "XL2014.pdf",
+    "pages": 33,
+    "method": "pdftotext",
+    "chars": 93973
+  },
+  {
+    "field": "XL",
+    "fieldName": "Life Sciences",
+    "paperId": "XL2015",
+    "file": "XL2015.pdf",
+    "pages": 40,
+    "method": "image-only",
+    "chars": 8817
+  },
+  {
+    "field": "XL",
+    "fieldName": "Life Sciences",
+    "paperId": "XL2016",
+    "file": "XL2016.pdf",
+    "pages": 31,
+    "method": "pdftotext",
+    "chars": 63489
+  },
+  {
+    "field": "XL",
+    "fieldName": "Life Sciences",
+    "paperId": "XL2017",
+    "file": "XL2017.pdf",
+    "pages": 59,
+    "method": "image-only",
+    "chars": 16271
+  },
+  {
+    "field": "XL",
+    "fieldName": "Life Sciences",
+    "paperId": "XL2018",
+    "file": "XL2018.pdf",
+    "pages": 31,
+    "method": "pdftotext",
+    "chars": 62476
+  },
+  {
+    "field": "XL",
+    "fieldName": "Life Sciences",
+    "paperId": "XL2019",
+    "file": "XL2019.pdf",
+    "pages": 35,
+    "method": "image-only",
+    "chars": 35
+  },
+  {
+    "field": "XL",
+    "fieldName": "Life Sciences",
+    "paperId": "XL2020",
+    "file": "XL2020.pdf",
+    "pages": 28,
+    "method": "image-only",
+    "chars": 13438
+  },
+  {
+    "field": "XL",
+    "fieldName": "Life Sciences",
+    "paperId": "XL2021",
+    "file": "XL2021.pdf",
+    "pages": 67,
+    "method": "image-only",
+    "chars": 67
+  },
+  {
+    "field": "XL",
+    "fieldName": "Life Sciences",
+    "paperId": "XL2022",
+    "file": "XL2022.pdf",
+    "pages": 71,
+    "method": "pdftotext",
+    "chars": 53832
+  },
+  {
+    "field": "XL",
+    "fieldName": "Life Sciences",
+    "paperId": "XL2023",
+    "file": "XL2023.pdf",
+    "pages": 71,
+    "method": "pdftotext",
+    "chars": 66941
+  },
+  {
+    "field": "XL",
+    "fieldName": "Life Sciences",
+    "paperId": "XL2024",
+    "file": "XL2024.pdf",
+    "pages": 71,
+    "method": "pdftotext",
+    "chars": 56833
+  },
+  {
+    "field": "XL",
+    "fieldName": "Life Sciences",
+    "paperId": "XL2025",
+    "file": "XL2025.pdf",
+    "pages": 76,
+    "method": "pdftotext",
+    "chars": 63671
+  },
+  {
+    "field": "XL",
+    "fieldName": "Life Sciences",
+    "paperId": "XL2026",
+    "file": "XL2026.pdf",
+    "pages": 81,
+    "method": "pdftotext",
+    "chars": 67337
+  }
+]

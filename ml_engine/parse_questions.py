@@ -77,39 +77,28 @@ def extract_answer_keys(raw_text: str):
 def parse_options(block: str):
     # Strip trailing 2015 "Options :\n 1. ..." markers from OCR
     clean_block = re.split(r"\n\s*Options\s*:\s*\n", block, maxsplit=1)[0]
+    if len(clean_block) > 4000:
+        clean_block = clean_block[:4000]
 
-    opt_pattern = re.compile(
-        r"(?:^|\n|\s)\(A\)\s*(.*?)\s+(?:\(B\))\s*(.*?)\s+(?:\(C\))\s*(.*?)\s+(?:\(D\))\s*(.*)$",
-        re.S,
-    )
-    m = opt_pattern.search(clean_block)
-    if not m:
-        lines = clean_block.splitlines()
-        opt_indices = {}
-        for idx, ln in enumerate(lines):
-            om = re.match(r"^\s*\(([A-D])\)\s*(.*)$", ln)
-            if om:
-                opt_indices[om.group(1)] = (idx, om.group(2))
-        if len(opt_indices) >= 3 and "A" in opt_indices and "B" in opt_indices:
-            first_idx = opt_indices["A"][0]
-            stem = "\n".join(lines[:first_idx]).strip()
-            opts = {}
-            order = sorted(opt_indices.items(), key=lambda x: x[1][0])
-            for i, (label, (start_i, first_txt)) in enumerate(order):
-                end_i = order[i + 1][1][0] if i + 1 < len(order) else len(lines)
-                rest = [first_txt] + [lines[k].strip() for k in range(start_i + 1, end_i)]
-                opts[label] = re.sub(r"\s+", " ", " ".join(rest)).strip()
+    # O(N) linear scan for (A) ... (B) ... (C) ... (D) ... without catastrophic regex backtracking
+    markers = list(re.finditer(r"(?:^|\s)\(([A-D])\)\s*", clean_block))
+    pos_map = {}
+    for m in markers:
+        lbl = m.group(1)
+        if lbl not in pos_map:
+            pos_map[lbl] = (m.start(), m.end())
+
+    if "A" in pos_map and "B" in pos_map and pos_map["A"][0] < pos_map["B"][0]:
+        order = sorted(pos_map.items(), key=lambda x: x[1][0])
+        stem = clean_block[: order[0][1][0]].strip()
+        opts = {}
+        for i, (lbl, (_, val_start)) in enumerate(order):
+            val_end = order[i + 1][1][0] if i + 1 < len(order) else len(clean_block)
+            opts[lbl] = re.sub(r"\s+", " ", clean_block[val_start:val_end]).strip()
+        if len(opts) >= 3:
             return stem, opts
-        return clean_block.strip(), {}
 
-    stem = clean_block[: m.start()].strip()
-    opts = {
-        "A": re.sub(r"\s+", " ", m.group(1)).strip(),
-        "B": re.sub(r"\s+", " ", m.group(2)).strip(),
-        "C": re.sub(r"\s+", " ", m.group(3)).strip(),
-        "D": re.sub(r"\s+", " ", m.group(4)).strip(),
-    }
-    return stem, opts
+    return clean_block.strip(), {}
 
 
 def infer_qtype(stem: str, opts: dict) -> str:

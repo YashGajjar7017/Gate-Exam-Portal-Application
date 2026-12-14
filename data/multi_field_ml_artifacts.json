@@ -1,0 +1,3886 @@
+{
+  "modelName": "GATE-MultiField-35Branch-Suite-v1",
+  "totalFields": 35,
+  "totalCorpusQuestions": 27372,
+  "branchClassifier": {
+    "modelName": "GATE-35-Field-Classifier-v1",
+    "samples": 7646,
+    "vocabSize": 11000,
+    "accuracy": 0.608,
+    "macroF1": 0.6233,
+    "perField": [
+      {
+        "code": "AE",
+        "support": 220,
+        "precision": 0.8013,
+        "recall": 0.55,
+        "f1": 0.6523
+      },
+      {
+        "code": "AG",
+        "support": 220,
+        "precision": 0.7107,
+        "recall": 0.5136,
+        "f1": 0.5963
+      },
+      {
+        "code": "AR",
+        "support": 220,
+        "precision": 0.9167,
+        "recall": 0.65,
+        "f1": 0.7606
+      },
+      {
+        "code": "BM",
+        "support": 220,
+        "precision": 0.6885,
+        "recall": 0.8136,
+        "f1": 0.7458
+      },
+      {
+        "code": "BT",
+        "support": 220,
+        "precision": 0.6516,
+        "recall": 0.4591,
+        "f1": 0.5387
+      },
+      {
+        "code": "CE",
+        "support": 220,
+        "precision": 0.7478,
+        "recall": 0.3909,
+        "f1": 0.5134
+      },
+      {
+        "code": "CH",
+        "support": 220,
+        "precision": 0.5782,
+        "recall": 0.3864,
+        "f1": 0.4632
+      },
+      {
+        "code": "CS",
+        "support": 220,
+        "precision": 0.7453,
+        "recall": 0.5455,
+        "f1": 0.6299
+      },
+      {
+        "code": "CY",
+        "support": 220,
+        "precision": 0.8323,
+        "recall": 0.5864,
+        "f1": 0.688
+      },
+      {
+        "code": "DA",
+        "support": 166,
+        "precision": 0.6722,
+        "recall": 0.7289,
+        "f1": 0.6994
+      },
+      {
+        "code": "EC",
+        "support": 220,
+        "precision": 0.197,
+        "recall": 0.65,
+        "f1": 0.3023
+      },
+      {
+        "code": "EE",
+        "support": 220,
+        "precision": 0.2613,
+        "recall": 0.5273,
+        "f1": 0.3494
+      },
+      {
+        "code": "ES",
+        "support": 220,
+        "precision": 0.722,
+        "recall": 0.7909,
+        "f1": 0.7549
+      },
+      {
+        "code": "EY",
+        "support": 220,
+        "precision": 0.835,
+        "recall": 0.7818,
+        "f1": 0.8075
+      },
+      {
+        "code": "GE",
+        "support": 220,
+        "precision": 0.7538,
+        "recall": 0.9045,
+        "f1": 0.8223
+      },
+      {
+        "code": "GG",
+        "support": 220,
+        "precision": 0.8661,
+        "recall": 0.5,
+        "f1": 0.634
+      },
+      {
+        "code": "IN",
+        "support": 220,
+        "precision": 0.75,
+        "recall": 0.4909,
+        "f1": 0.5934
+      },
+      {
+        "code": "MA",
+        "support": 220,
+        "precision": 0.6583,
+        "recall": 0.5955,
+        "f1": 0.6253
+      },
+      {
+        "code": "ME",
+        "support": 220,
+        "precision": 0.25,
+        "recall": 0.3864,
+        "f1": 0.3036
+      },
+      {
+        "code": "MN",
+        "support": 220,
+        "precision": 0.9029,
+        "recall": 0.4227,
+        "f1": 0.5759
+      },
+      {
+        "code": "MT",
+        "support": 220,
+        "precision": 0.8676,
+        "recall": 0.5364,
+        "f1": 0.6629
+      },
+      {
+        "code": "NM",
+        "support": 220,
+        "precision": 0.7306,
+        "recall": 0.8136,
+        "f1": 0.7699
+      },
+      {
+        "code": "PE",
+        "support": 220,
+        "precision": 0.8667,
+        "recall": 0.65,
+        "f1": 0.7429
+      },
+      {
+        "code": "PH",
+        "support": 220,
+        "precision": 0.7558,
+        "recall": 0.5909,
+        "f1": 0.6633
+      },
+      {
+        "code": "PI",
+        "support": 220,
+        "precision": 0.8108,
+        "recall": 0.4091,
+        "f1": 0.5438
+      },
+      {
+        "code": "ST",
+        "support": 220,
+        "precision": 0.6022,
+        "recall": 0.9773,
+        "f1": 0.7452
+      },
+      {
+        "code": "TF",
+        "support": 220,
+        "precision": 0.9241,
+        "recall": 0.6636,
+        "f1": 0.7725
+      },
+      {
+        "code": "XE",
+        "support": 220,
+        "precision": 0.4698,
+        "recall": 0.6364,
+        "f1": 0.5405
+      },
+      {
+        "code": "XH-C1",
+        "support": 220,
+        "precision": 0.6865,
+        "recall": 0.5773,
+        "f1": 0.6272
+      },
+      {
+        "code": "XH-C2",
+        "support": 220,
+        "precision": 0.5344,
+        "recall": 0.6364,
+        "f1": 0.5809
+      },
+      {
+        "code": "XH-C3",
+        "support": 220,
+        "precision": 0.564,
+        "recall": 0.6409,
+        "f1": 0.6
+      },
+      {
+        "code": "XH-C4",
+        "support": 220,
+        "precision": 0.6132,
+        "recall": 0.6773,
+        "f1": 0.6436
+      },
+      {
+        "code": "XH-C5",
+        "support": 220,
+        "precision": 0.6364,
+        "recall": 0.5409,
+        "f1": 0.5848
+      },
+      {
+        "code": "XH-C6",
+        "support": 220,
+        "precision": 0.6585,
+        "recall": 0.6136,
+        "f1": 0.6353
+      },
+      {
+        "code": "XL",
+        "support": 220,
+        "precision": 0.6192,
+        "recall": 0.6727,
+        "f1": 0.6449
+      }
+    ]
+  },
+  "fields": {
+    "AE": {
+      "field": "AE",
+      "fieldName": "Aerospace Engineering",
+      "totalQuestions": 871,
+      "inSyllabusQuestions": 871,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 255,
+      "topicCvAccuracy": 0.7059,
+      "topicMacroF1": 0.5977,
+      "pattern": {
+        "mcqPct": 55.1,
+        "msqPct": 4.4,
+        "natPct": 40.5,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 19,
+          "historicalMarks": 20,
+          "recent2022_2026Marks": 5,
+          "mlPredicted2027Marks": 2.3
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 438,
+          "historicalMarks": 528,
+          "recent2022_2026Marks": 47,
+          "mlPredicted2027Marks": 10.1
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 5,
+          "historicalMarks": 6,
+          "recent2022_2026Marks": 3,
+          "mlPredicted2027Marks": 1.3
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 22,
+          "historicalMarks": 32,
+          "recent2022_2026Marks": 23,
+          "mlPredicted2027Marks": 1.3
+        },
+        {
+          "code": "AE-1",
+          "title": "Engineering Mathematics",
+          "paper": "AE",
+          "officialTargetMarks": 17,
+          "historicalQuestions": 182,
+          "historicalMarks": 279,
+          "recent2022_2026Marks": 108,
+          "mlPredicted2027Marks": 31.7
+        },
+        {
+          "code": "AE-2",
+          "title": "Flight Mechanics & Space Dynamics",
+          "paper": "AE",
+          "officialTargetMarks": 17,
+          "historicalQuestions": 82,
+          "historicalMarks": 130,
+          "recent2022_2026Marks": 130,
+          "mlPredicted2027Marks": 18.0
+        },
+        {
+          "code": "AE-3",
+          "title": "Aerodynamics",
+          "paper": "AE",
+          "officialTargetMarks": 17,
+          "historicalQuestions": 27,
+          "historicalMarks": 37,
+          "recent2022_2026Marks": 37,
+          "mlPredicted2027Marks": 9.4
+        },
+        {
+          "code": "AE-4",
+          "title": "Structures",
+          "paper": "AE",
+          "officialTargetMarks": 17,
+          "historicalQuestions": 33,
+          "historicalMarks": 55,
+          "recent2022_2026Marks": 55,
+          "mlPredicted2027Marks": 11.0
+        },
+        {
+          "code": "AE-5",
+          "title": "Propulsion",
+          "paper": "AE",
+          "officialTargetMarks": 17,
+          "historicalQuestions": 63,
+          "historicalMarks": 97,
+          "recent2022_2026Marks": 95,
+          "mlPredicted2027Marks": 14.9
+        }
+      ]
+    },
+    "AG": {
+      "field": "AG",
+      "fieldName": "Agricultural Engineering",
+      "totalQuestions": 802,
+      "inSyllabusQuestions": 802,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 236,
+      "topicCvAccuracy": 0.6356,
+      "topicMacroF1": 0.4777,
+      "pattern": {
+        "mcqPct": 55.2,
+        "msqPct": 0.0,
+        "natPct": 44.8,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 21,
+          "historicalMarks": 23,
+          "recent2022_2026Marks": 11,
+          "mlPredicted2027Marks": 2.4
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 375,
+          "historicalMarks": 454,
+          "recent2022_2026Marks": 50,
+          "mlPredicted2027Marks": 10.1
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 2,
+          "historicalMarks": 3,
+          "recent2022_2026Marks": 3,
+          "mlPredicted2027Marks": 1.3
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 17,
+          "historicalMarks": 26,
+          "recent2022_2026Marks": 13,
+          "mlPredicted2027Marks": 1.3
+        },
+        {
+          "code": "AG-1",
+          "title": "Engineering Mathematics",
+          "paper": "AG",
+          "officialTargetMarks": 12,
+          "historicalQuestions": 52,
+          "historicalMarks": 75,
+          "recent2022_2026Marks": 29,
+          "mlPredicted2027Marks": 11.1
+        },
+        {
+          "code": "AG-2",
+          "title": "Farm Machinery",
+          "paper": "AG",
+          "officialTargetMarks": 12,
+          "historicalQuestions": 81,
+          "historicalMarks": 128,
+          "recent2022_2026Marks": 126,
+          "mlPredicted2027Marks": 16.0
+        },
+        {
+          "code": "AG-3",
+          "title": "Farm Power",
+          "paper": "AG",
+          "officialTargetMarks": 12,
+          "historicalQuestions": 12,
+          "historicalMarks": 19,
+          "recent2022_2026Marks": 19,
+          "mlPredicted2027Marks": 6.0
+        },
+        {
+          "code": "AG-4",
+          "title": "Soil and Water Conservation Engineering",
+          "paper": "AG",
+          "officialTargetMarks": 12,
+          "historicalQuestions": 10,
+          "historicalMarks": 17,
+          "recent2022_2026Marks": 17,
+          "mlPredicted2027Marks": 5.8
+        },
+        {
+          "code": "AG-5",
+          "title": "Irrigation and Drainage Engineering",
+          "paper": "AG",
+          "officialTargetMarks": 12,
+          "historicalQuestions": 105,
+          "historicalMarks": 154,
+          "recent2022_2026Marks": 154,
+          "mlPredicted2027Marks": 18.5
+        },
+        {
+          "code": "AG-6",
+          "title": "Agricultural Process Engineering",
+          "paper": "AG",
+          "officialTargetMarks": 12,
+          "historicalQuestions": 95,
+          "historicalMarks": 153,
+          "recent2022_2026Marks": 29,
+          "mlPredicted2027Marks": 18.4
+        },
+        {
+          "code": "AG-7",
+          "title": "Dairy and Food Engineering",
+          "paper": "AG",
+          "officialTargetMarks": 12,
+          "historicalQuestions": 32,
+          "historicalMarks": 51,
+          "recent2022_2026Marks": 51,
+          "mlPredicted2027Marks": 8.9
+        }
+      ]
+    },
+    "AR": {
+      "field": "AR",
+      "fieldName": "Architecture and Planning",
+      "totalQuestions": 859,
+      "inSyllabusQuestions": 859,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 77,
+      "topicCvAccuracy": 0.7922,
+      "topicMacroF1": 0.5259,
+      "pattern": {
+        "mcqPct": 63.0,
+        "msqPct": 4.3,
+        "natPct": 32.7,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 32,
+          "historicalMarks": 41,
+          "recent2022_2026Marks": 17,
+          "mlPredicted2027Marks": 2.7
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 373,
+          "historicalMarks": 449,
+          "recent2022_2026Marks": 50,
+          "mlPredicted2027Marks": 9.4
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 8,
+          "historicalMarks": 12,
+          "recent2022_2026Marks": 7,
+          "mlPredicted2027Marks": 1.4
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 39,
+          "historicalMarks": 41,
+          "recent2022_2026Marks": 5,
+          "mlPredicted2027Marks": 1.5
+        },
+        {
+          "code": "AR-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "AR",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 4,
+          "historicalMarks": 6,
+          "recent2022_2026Marks": 6,
+          "mlPredicted2027Marks": 5.7
+        },
+        {
+          "code": "AR-2",
+          "title": "Architecture and Planning Core Systems & Analysis",
+          "paper": "AR",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 402,
+          "historicalMarks": 656,
+          "recent2022_2026Marks": 572,
+          "mlPredicted2027Marks": 66.8
+        },
+        {
+          "code": "AR-3",
+          "title": "Applied Architecture and Planning & Problem Solving",
+          "paper": "AR",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 1,
+          "historicalMarks": 2,
+          "recent2022_2026Marks": 2,
+          "mlPredicted2027Marks": 12.4
+        }
+      ]
+    },
+    "BM": {
+      "field": "BM",
+      "fieldName": "Biomedical Engineering",
+      "totalQuestions": 316,
+      "inSyllabusQuestions": 316,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 20,
+      "topicCvAccuracy": null,
+      "topicMacroF1": null,
+      "pattern": {
+        "mcqPct": 64.2,
+        "msqPct": 5.7,
+        "natPct": 30.1,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 8,
+          "historicalMarks": 10,
+          "recent2022_2026Marks": 10,
+          "mlPredicted2027Marks": 3.5
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 13,
+          "historicalMarks": 20,
+          "recent2022_2026Marks": 20,
+          "mlPredicted2027Marks": 4.9
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 9,
+          "historicalMarks": 15,
+          "recent2022_2026Marks": 15,
+          "mlPredicted2027Marks": 3.4
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 11,
+          "historicalMarks": 17,
+          "recent2022_2026Marks": 17,
+          "mlPredicted2027Marks": 3.3
+        },
+        {
+          "code": "BM-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "BM",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 70,
+          "historicalMarks": 104,
+          "recent2022_2026Marks": 104,
+          "mlPredicted2027Marks": 18.8
+        },
+        {
+          "code": "BM-2",
+          "title": "Biomedical Engineering Core Systems & Analysis",
+          "paper": "BM",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 147,
+          "historicalMarks": 228,
+          "recent2022_2026Marks": 228,
+          "mlPredicted2027Marks": 41.9
+        },
+        {
+          "code": "BM-3",
+          "title": "Applied Biomedical Engineering & Problem Solving",
+          "paper": "BM",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 58,
+          "historicalMarks": 93,
+          "recent2022_2026Marks": 93,
+          "mlPredicted2027Marks": 24.3
+        }
+      ]
+    },
+    "BT": {
+      "field": "BT",
+      "fieldName": "Biotechnology",
+      "totalQuestions": 794,
+      "inSyllabusQuestions": 794,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 51,
+      "topicCvAccuracy": null,
+      "topicMacroF1": null,
+      "pattern": {
+        "mcqPct": 59.4,
+        "msqPct": 3.1,
+        "natPct": 37.4,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 103,
+          "historicalMarks": 115,
+          "recent2022_2026Marks": 14,
+          "mlPredicted2027Marks": 3.9
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 94,
+          "historicalMarks": 120,
+          "recent2022_2026Marks": 25,
+          "mlPredicted2027Marks": 3.9
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 69,
+          "historicalMarks": 85,
+          "recent2022_2026Marks": 15,
+          "mlPredicted2027Marks": 2.6
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 198,
+          "historicalMarks": 235,
+          "recent2022_2026Marks": 23,
+          "mlPredicted2027Marks": 4.6
+        },
+        {
+          "code": "BT-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "BT",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 81,
+          "historicalMarks": 118,
+          "recent2022_2026Marks": 118,
+          "mlPredicted2027Marks": 18.0
+        },
+        {
+          "code": "BT-2",
+          "title": "Biotechnology Core Systems & Analysis",
+          "paper": "BT",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 8,
+          "historicalMarks": 11,
+          "recent2022_2026Marks": 11,
+          "mlPredicted2027Marks": 13.4
+        },
+        {
+          "code": "BT-3",
+          "title": "Applied Biotechnology & Problem Solving",
+          "paper": "BT",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 241,
+          "historicalMarks": 381,
+          "recent2022_2026Marks": 296,
+          "mlPredicted2027Marks": 53.5
+        }
+      ]
+    },
+    "CE": {
+      "field": "CE",
+      "fieldName": "Civil Engineering",
+      "totalQuestions": 1570,
+      "inSyllabusQuestions": 1570,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 286,
+      "topicCvAccuracy": 0.8042,
+      "topicMacroF1": 0.7265,
+      "pattern": {
+        "mcqPct": 53.2,
+        "msqPct": 2.9,
+        "natPct": 43.9,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 34,
+          "historicalMarks": 35,
+          "recent2022_2026Marks": 16,
+          "mlPredicted2027Marks": 2.4
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 643,
+          "historicalMarks": 794,
+          "recent2022_2026Marks": 140,
+          "mlPredicted2027Marks": 10.2
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 11,
+          "historicalMarks": 19,
+          "recent2022_2026Marks": 17,
+          "mlPredicted2027Marks": 1.4
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 17,
+          "historicalMarks": 24,
+          "recent2022_2026Marks": 14,
+          "mlPredicted2027Marks": 1.0
+        },
+        {
+          "code": "CE-1",
+          "title": "Engineering Mathematics",
+          "paper": "CE",
+          "officialTargetMarks": 13,
+          "historicalQuestions": 87,
+          "historicalMarks": 128,
+          "recent2022_2026Marks": 65,
+          "mlPredicted2027Marks": 9.8
+        },
+        {
+          "code": "CE-2",
+          "title": "Structural Engineering",
+          "paper": "CE",
+          "officialTargetMarks": 18,
+          "historicalQuestions": 65,
+          "historicalMarks": 95,
+          "recent2022_2026Marks": 95,
+          "mlPredicted2027Marks": 10.2
+        },
+        {
+          "code": "CE-3",
+          "title": "Geotechnical Engineering",
+          "paper": "CE",
+          "officialTargetMarks": 14,
+          "historicalQuestions": 482,
+          "historicalMarks": 749,
+          "recent2022_2026Marks": 747,
+          "mlPredicted2027Marks": 35.8
+        },
+        {
+          "code": "CE-4",
+          "title": "Water Resources Engineering",
+          "paper": "CE",
+          "officialTargetMarks": 14,
+          "historicalQuestions": 167,
+          "historicalMarks": 264,
+          "recent2022_2026Marks": 18,
+          "mlPredicted2027Marks": 15.8
+        },
+        {
+          "code": "CE-5",
+          "title": "Environmental Engineering",
+          "paper": "CE",
+          "officialTargetMarks": 12,
+          "historicalQuestions": 42,
+          "historicalMarks": 63,
+          "recent2022_2026Marks": 63,
+          "mlPredicted2027Marks": 6.8
+        },
+        {
+          "code": "CE-6",
+          "title": "Transportation and Geomatics Engineering",
+          "paper": "CE",
+          "officialTargetMarks": 14,
+          "historicalQuestions": 22,
+          "historicalMarks": 41,
+          "recent2022_2026Marks": 41,
+          "mlPredicted2027Marks": 6.6
+        }
+      ]
+    },
+    "CH": {
+      "field": "CH",
+      "fieldName": "Chemical Engineering",
+      "totalQuestions": 802,
+      "inSyllabusQuestions": 802,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 201,
+      "topicCvAccuracy": 0.7363,
+      "topicMacroF1": 0.3886,
+      "pattern": {
+        "mcqPct": 54.5,
+        "msqPct": 1.4,
+        "natPct": 44.1,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 15,
+          "historicalMarks": 15,
+          "recent2022_2026Marks": 5,
+          "mlPredicted2027Marks": 2.3
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 369,
+          "historicalMarks": 446,
+          "recent2022_2026Marks": 44,
+          "mlPredicted2027Marks": 9.9
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 2,
+          "historicalMarks": 4,
+          "recent2022_2026Marks": 4,
+          "mlPredicted2027Marks": 1.3
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 29,
+          "historicalMarks": 41,
+          "recent2022_2026Marks": 24,
+          "mlPredicted2027Marks": 1.5
+        },
+        {
+          "code": "CH-1",
+          "title": "Engineering Mathematics",
+          "paper": "CH",
+          "officialTargetMarks": 13,
+          "historicalQuestions": 2,
+          "historicalMarks": 2,
+          "recent2022_2026Marks": 2,
+          "mlPredicted2027Marks": 4.7
+        },
+        {
+          "code": "CH-2",
+          "title": "Process Calculations and Thermodynamics",
+          "paper": "CH",
+          "officialTargetMarks": 14,
+          "historicalQuestions": 11,
+          "historicalMarks": 17,
+          "recent2022_2026Marks": 17,
+          "mlPredicted2027Marks": 6.5
+        },
+        {
+          "code": "CH-3",
+          "title": "Fluid Mechanics and Mechanical Operations",
+          "paper": "CH",
+          "officialTargetMarks": 14,
+          "historicalQuestions": 0,
+          "historicalMarks": 0,
+          "recent2022_2026Marks": 0,
+          "mlPredicted2027Marks": 4.9
+        },
+        {
+          "code": "CH-4",
+          "title": "Heat and Mass Transfer",
+          "paper": "CH",
+          "officialTargetMarks": 16,
+          "historicalQuestions": 43,
+          "historicalMarks": 72,
+          "recent2022_2026Marks": 72,
+          "mlPredicted2027Marks": 12.3
+        },
+        {
+          "code": "CH-5",
+          "title": "Chemical Reaction Engineering",
+          "paper": "CH",
+          "officialTargetMarks": 12,
+          "historicalQuestions": 325,
+          "historicalMarks": 495,
+          "recent2022_2026Marks": 323,
+          "mlPredicted2027Marks": 50.0
+        },
+        {
+          "code": "CH-6",
+          "title": "Instrumentation, Process Control and Plant Design",
+          "paper": "CH",
+          "officialTargetMarks": 16,
+          "historicalQuestions": 6,
+          "historicalMarks": 11,
+          "recent2022_2026Marks": 11,
+          "mlPredicted2027Marks": 6.6
+        }
+      ]
+    },
+    "CS": {
+      "field": "CS",
+      "fieldName": "Computer Science & IT",
+      "totalQuestions": 2223,
+      "inSyllabusQuestions": 2213,
+      "outOfSyllabusFiltered": 10,
+      "labeledTrainingSamples": 643,
+      "topicCvAccuracy": 0.8958,
+      "topicMacroF1": 0.8773,
+      "pattern": {
+        "mcqPct": 52.5,
+        "msqPct": 5.0,
+        "natPct": 42.1,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 76,
+          "historicalMarks": 89,
+          "recent2022_2026Marks": 15,
+          "mlPredicted2027Marks": 2.6
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 798,
+          "historicalMarks": 1013,
+          "recent2022_2026Marks": 68,
+          "mlPredicted2027Marks": 8.5
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 209,
+          "historicalMarks": 256,
+          "recent2022_2026Marks": 26,
+          "mlPredicted2027Marks": 2.8
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 33,
+          "historicalMarks": 42,
+          "recent2022_2026Marks": 19,
+          "mlPredicted2027Marks": 1.1
+        },
+        {
+          "code": "CS-1",
+          "title": "Engineering Mathematics",
+          "paper": "CS",
+          "officialTargetMarks": 13,
+          "historicalQuestions": 271,
+          "historicalMarks": 395,
+          "recent2022_2026Marks": 197,
+          "mlPredicted2027Marks": 17.5
+        },
+        {
+          "code": "CS-2",
+          "title": "Digital Logic",
+          "paper": "CS",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 109,
+          "historicalMarks": 163,
+          "recent2022_2026Marks": 27,
+          "mlPredicted2027Marks": 7.1
+        },
+        {
+          "code": "CS-3",
+          "title": "Computer Organization and Architecture",
+          "paper": "CS",
+          "officialTargetMarks": 8,
+          "historicalQuestions": 68,
+          "historicalMarks": 115,
+          "recent2022_2026Marks": 64,
+          "mlPredicted2027Marks": 6.6
+        },
+        {
+          "code": "CS-4",
+          "title": "Programming and Data Structures",
+          "paper": "CS",
+          "officialTargetMarks": 10,
+          "historicalQuestions": 309,
+          "historicalMarks": 490,
+          "recent2022_2026Marks": 121,
+          "mlPredicted2027Marks": 19.5
+        },
+        {
+          "code": "CS-5",
+          "title": "Algorithms",
+          "paper": "CS",
+          "officialTargetMarks": 8,
+          "historicalQuestions": 34,
+          "historicalMarks": 54,
+          "recent2022_2026Marks": 23,
+          "mlPredicted2027Marks": 4.6
+        },
+        {
+          "code": "CS-6",
+          "title": "Theory of Computation",
+          "paper": "CS",
+          "officialTargetMarks": 8,
+          "historicalQuestions": 86,
+          "historicalMarks": 133,
+          "recent2022_2026Marks": 57,
+          "mlPredicted2027Marks": 7.1
+        },
+        {
+          "code": "CS-7",
+          "title": "Compiler Design",
+          "paper": "CS",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 32,
+          "historicalMarks": 50,
+          "recent2022_2026Marks": 33,
+          "mlPredicted2027Marks": 3.4
+        },
+        {
+          "code": "CS-8",
+          "title": "Operating System",
+          "paper": "CS",
+          "officialTargetMarks": 9,
+          "historicalQuestions": 78,
+          "historicalMarks": 118,
+          "recent2022_2026Marks": 59,
+          "mlPredicted2027Marks": 7.0
+        },
+        {
+          "code": "CS-9",
+          "title": "Databases",
+          "paper": "CS",
+          "officialTargetMarks": 8,
+          "historicalQuestions": 40,
+          "historicalMarks": 64,
+          "recent2022_2026Marks": 37,
+          "mlPredicted2027Marks": 4.9
+        },
+        {
+          "code": "CS-10",
+          "title": "Computer Networks",
+          "paper": "CS",
+          "officialTargetMarks": 8,
+          "historicalQuestions": 70,
+          "historicalMarks": 108,
+          "recent2022_2026Marks": 62,
+          "mlPredicted2027Marks": 6.3
+        }
+      ]
+    },
+    "CY": {
+      "field": "CY",
+      "fieldName": "Chemistry",
+      "totalQuestions": 847,
+      "inSyllabusQuestions": 847,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 43,
+      "topicCvAccuracy": null,
+      "topicMacroF1": null,
+      "pattern": {
+        "mcqPct": 54.4,
+        "msqPct": 0.1,
+        "natPct": 45.5,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 166,
+          "historicalMarks": 187,
+          "recent2022_2026Marks": 17,
+          "mlPredicted2027Marks": 4.9
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 92,
+          "historicalMarks": 120,
+          "recent2022_2026Marks": 23,
+          "mlPredicted2027Marks": 3.9
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 55,
+          "historicalMarks": 73,
+          "recent2022_2026Marks": 17,
+          "mlPredicted2027Marks": 2.3
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 166,
+          "historicalMarks": 200,
+          "recent2022_2026Marks": 21,
+          "mlPredicted2027Marks": 3.9
+        },
+        {
+          "code": "CY-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "CY",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 61,
+          "historicalMarks": 89,
+          "recent2022_2026Marks": 59,
+          "mlPredicted2027Marks": 14.0
+        },
+        {
+          "code": "CY-2",
+          "title": "Chemistry Core Systems & Analysis",
+          "paper": "CY",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 5,
+          "historicalMarks": 7,
+          "recent2022_2026Marks": 7,
+          "mlPredicted2027Marks": 12.9
+        },
+        {
+          "code": "CY-3",
+          "title": "Applied Chemistry & Problem Solving",
+          "paper": "CY",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 302,
+          "historicalMarks": 467,
+          "recent2022_2026Marks": 349,
+          "mlPredicted2027Marks": 58.1
+        }
+      ]
+    },
+    "DA": {
+      "field": "DA",
+      "fieldName": "Data Science & Artificial Intelligence",
+      "totalQuestions": 198,
+      "inSyllabusQuestions": 198,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 71,
+      "topicCvAccuracy": 0.8028,
+      "topicMacroF1": 0.5364,
+      "pattern": {
+        "mcqPct": 58.1,
+        "msqPct": 15.7,
+        "natPct": 26.3,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 3,
+          "historicalMarks": 4,
+          "recent2022_2026Marks": 4,
+          "mlPredicted2027Marks": 2.8
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 25,
+          "historicalMarks": 37,
+          "recent2022_2026Marks": 37,
+          "mlPredicted2027Marks": 9.2
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 1,
+          "historicalMarks": 1,
+          "recent2022_2026Marks": 1,
+          "mlPredicted2027Marks": 1.4
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 2,
+          "historicalMarks": 4,
+          "recent2022_2026Marks": 4,
+          "mlPredicted2027Marks": 1.6
+        },
+        {
+          "code": "DA-1",
+          "title": "Probability and Statistics",
+          "paper": "DA",
+          "officialTargetMarks": 18,
+          "historicalQuestions": 41,
+          "historicalMarks": 62,
+          "recent2022_2026Marks": 62,
+          "mlPredicted2027Marks": 19.6
+        },
+        {
+          "code": "DA-2",
+          "title": "Linear Algebra",
+          "paper": "DA",
+          "officialTargetMarks": 13,
+          "historicalQuestions": 17,
+          "historicalMarks": 26,
+          "recent2022_2026Marks": 26,
+          "mlPredicted2027Marks": 10.1
+        },
+        {
+          "code": "DA-3",
+          "title": "Calculus and Optimization",
+          "paper": "DA",
+          "officialTargetMarks": 10,
+          "historicalQuestions": 0,
+          "historicalMarks": 0,
+          "recent2022_2026Marks": 0,
+          "mlPredicted2027Marks": 3.5
+        },
+        {
+          "code": "DA-4",
+          "title": "Programming, Data Structures and Algorithms",
+          "paper": "DA",
+          "officialTargetMarks": 16,
+          "historicalQuestions": 78,
+          "historicalMarks": 126,
+          "recent2022_2026Marks": 126,
+          "mlPredicted2027Marks": 32.6
+        },
+        {
+          "code": "DA-5",
+          "title": "Database Management and Warehousing",
+          "paper": "DA",
+          "officialTargetMarks": 10,
+          "historicalQuestions": 22,
+          "historicalMarks": 32,
+          "recent2022_2026Marks": 32,
+          "mlPredicted2027Marks": 10.4
+        },
+        {
+          "code": "DA-6",
+          "title": "Machine Learning",
+          "paper": "DA",
+          "officialTargetMarks": 10,
+          "historicalQuestions": 6,
+          "historicalMarks": 8,
+          "recent2022_2026Marks": 8,
+          "mlPredicted2027Marks": 5.2
+        },
+        {
+          "code": "DA-7",
+          "title": "AI",
+          "paper": "DA",
+          "officialTargetMarks": 8,
+          "historicalQuestions": 3,
+          "historicalMarks": 4,
+          "recent2022_2026Marks": 4,
+          "mlPredicted2027Marks": 3.7
+        }
+      ]
+    },
+    "EC": {
+      "field": "EC",
+      "fieldName": "Electronics and Communication Engineering",
+      "totalQuestions": 1288,
+      "inSyllabusQuestions": 1288,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 137,
+      "topicCvAccuracy": 0.7591,
+      "topicMacroF1": 0.4239,
+      "pattern": {
+        "mcqPct": 53.4,
+        "msqPct": 1.6,
+        "natPct": 45.0,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 46,
+          "historicalMarks": 59,
+          "recent2022_2026Marks": 21,
+          "mlPredicted2027Marks": 2.6
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 672,
+          "historicalMarks": 782,
+          "recent2022_2026Marks": 48,
+          "mlPredicted2027Marks": 9.5
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 65,
+          "historicalMarks": 92,
+          "recent2022_2026Marks": 8,
+          "mlPredicted2027Marks": 2.1
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 1,
+          "historicalMarks": 2,
+          "recent2022_2026Marks": 2,
+          "mlPredicted2027Marks": 0.8
+        },
+        {
+          "code": "EC-1",
+          "title": "Engineering Mathematics",
+          "paper": "EC",
+          "officialTargetMarks": 13,
+          "historicalQuestions": 337,
+          "historicalMarks": 521,
+          "recent2022_2026Marks": 268,
+          "mlPredicted2027Marks": 41.2
+        },
+        {
+          "code": "EC-2",
+          "title": "Networks, Signals and Systems",
+          "paper": "EC",
+          "officialTargetMarks": 12,
+          "historicalQuestions": 6,
+          "historicalMarks": 10,
+          "recent2022_2026Marks": 10,
+          "mlPredicted2027Marks": 4.9
+        },
+        {
+          "code": "EC-3",
+          "title": "Electronic Devices",
+          "paper": "EC",
+          "officialTargetMarks": 9,
+          "historicalQuestions": 112,
+          "historicalMarks": 176,
+          "recent2022_2026Marks": 100,
+          "mlPredicted2027Marks": 15.5
+        },
+        {
+          "code": "EC-4",
+          "title": "Analog Circuits",
+          "paper": "EC",
+          "officialTargetMarks": 10,
+          "historicalQuestions": 1,
+          "historicalMarks": 1,
+          "recent2022_2026Marks": 1,
+          "mlPredicted2027Marks": 3.6
+        },
+        {
+          "code": "EC-5",
+          "title": "Digital Circuits",
+          "paper": "EC",
+          "officialTargetMarks": 10,
+          "historicalQuestions": 1,
+          "historicalMarks": 2,
+          "recent2022_2026Marks": 2,
+          "mlPredicted2027Marks": 3.6
+        },
+        {
+          "code": "EC-6",
+          "title": "Control Systems",
+          "paper": "EC",
+          "officialTargetMarks": 8,
+          "historicalQuestions": 36,
+          "historicalMarks": 58,
+          "recent2022_2026Marks": 26,
+          "mlPredicted2027Marks": 6.9
+        },
+        {
+          "code": "EC-7",
+          "title": "Communications",
+          "paper": "EC",
+          "officialTargetMarks": 12,
+          "historicalQuestions": 7,
+          "historicalMarks": 11,
+          "recent2022_2026Marks": 11,
+          "mlPredicted2027Marks": 5.0
+        },
+        {
+          "code": "EC-8",
+          "title": "Electromagnetics",
+          "paper": "EC",
+          "officialTargetMarks": 11,
+          "historicalQuestions": 4,
+          "historicalMarks": 7,
+          "recent2022_2026Marks": 7,
+          "mlPredicted2027Marks": 4.3
+        }
+      ]
+    },
+    "EE": {
+      "field": "EE",
+      "fieldName": "Electrical Engineering",
+      "totalQuestions": 1113,
+      "inSyllabusQuestions": 1113,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 180,
+      "topicCvAccuracy": 0.7722,
+      "topicMacroF1": 0.6031,
+      "pattern": {
+        "mcqPct": 56.2,
+        "msqPct": 1.0,
+        "natPct": 42.9,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 44,
+          "historicalMarks": 57,
+          "recent2022_2026Marks": 21,
+          "mlPredicted2027Marks": 2.7
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 561,
+          "historicalMarks": 661,
+          "recent2022_2026Marks": 51,
+          "mlPredicted2027Marks": 9.7
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 35,
+          "historicalMarks": 51,
+          "recent2022_2026Marks": 5,
+          "mlPredicted2027Marks": 1.8
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 1,
+          "historicalMarks": 1,
+          "recent2022_2026Marks": 1,
+          "mlPredicted2027Marks": 0.8
+        },
+        {
+          "code": "EE-1",
+          "title": "Engineering Mathematics",
+          "paper": "EE",
+          "officialTargetMarks": 13,
+          "historicalQuestions": 169,
+          "historicalMarks": 253,
+          "recent2022_2026Marks": 78,
+          "mlPredicted2027Marks": 23.7
+        },
+        {
+          "code": "EE-2",
+          "title": "Electric Circuits",
+          "paper": "EE",
+          "officialTargetMarks": 10,
+          "historicalQuestions": 9,
+          "historicalMarks": 14,
+          "recent2022_2026Marks": 14,
+          "mlPredicted2027Marks": 4.6
+        },
+        {
+          "code": "EE-3",
+          "title": "Electromagnetic Fields",
+          "paper": "EE",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 5,
+          "historicalMarks": 8,
+          "recent2022_2026Marks": 8,
+          "mlPredicted2027Marks": 2.4
+        },
+        {
+          "code": "EE-4",
+          "title": "Signals and Systems",
+          "paper": "EE",
+          "officialTargetMarks": 7,
+          "historicalQuestions": 20,
+          "historicalMarks": 29,
+          "recent2022_2026Marks": 29,
+          "mlPredicted2027Marks": 4.6
+        },
+        {
+          "code": "EE-5",
+          "title": "Electrical Machines",
+          "paper": "EE",
+          "officialTargetMarks": 12,
+          "historicalQuestions": 48,
+          "historicalMarks": 72,
+          "recent2022_2026Marks": 72,
+          "mlPredicted2027Marks": 9.6
+        },
+        {
+          "code": "EE-6",
+          "title": "Power Systems",
+          "paper": "EE",
+          "officialTargetMarks": 10,
+          "historicalQuestions": 143,
+          "historicalMarks": 235,
+          "recent2022_2026Marks": 106,
+          "mlPredicted2027Marks": 21.3
+        },
+        {
+          "code": "EE-7",
+          "title": "Control Systems",
+          "paper": "EE",
+          "officialTargetMarks": 9,
+          "historicalQuestions": 19,
+          "historicalMarks": 28,
+          "recent2022_2026Marks": 28,
+          "mlPredicted2027Marks": 5.3
+        },
+        {
+          "code": "EE-8",
+          "title": "Electrical and Electronic Measurements",
+          "paper": "EE",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 1,
+          "historicalMarks": 1,
+          "recent2022_2026Marks": 1,
+          "mlPredicted2027Marks": 1.8
+        },
+        {
+          "code": "EE-9",
+          "title": "Analog and Digital Electronics",
+          "paper": "EE",
+          "officialTargetMarks": 7,
+          "historicalQuestions": 52,
+          "historicalMarks": 80,
+          "recent2022_2026Marks": 80,
+          "mlPredicted2027Marks": 8.5
+        },
+        {
+          "code": "EE-10",
+          "title": "Power Electronics",
+          "paper": "EE",
+          "officialTargetMarks": 7,
+          "historicalQuestions": 6,
+          "historicalMarks": 10,
+          "recent2022_2026Marks": 10,
+          "mlPredicted2027Marks": 3.2
+        }
+      ]
+    },
+    "ES": {
+      "field": "ES",
+      "fieldName": "Environmental Science & Engineering",
+      "totalQuestions": 328,
+      "inSyllabusQuestions": 328,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 28,
+      "topicCvAccuracy": null,
+      "topicMacroF1": null,
+      "pattern": {
+        "mcqPct": 59.1,
+        "msqPct": 7.0,
+        "natPct": 33.8,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 9,
+          "historicalMarks": 11,
+          "recent2022_2026Marks": 11,
+          "mlPredicted2027Marks": 3.2
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 21,
+          "historicalMarks": 33,
+          "recent2022_2026Marks": 33,
+          "mlPredicted2027Marks": 5.7
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 8,
+          "historicalMarks": 13,
+          "recent2022_2026Marks": 13,
+          "mlPredicted2027Marks": 2.7
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 15,
+          "historicalMarks": 23,
+          "recent2022_2026Marks": 23,
+          "mlPredicted2027Marks": 3.4
+        },
+        {
+          "code": "ES-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "ES",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 104,
+          "historicalMarks": 169,
+          "recent2022_2026Marks": 169,
+          "mlPredicted2027Marks": 27.2
+        },
+        {
+          "code": "ES-2",
+          "title": "Environmental Science & Engineering Core Systems & Analysis",
+          "paper": "ES",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 144,
+          "historicalMarks": 212,
+          "recent2022_2026Marks": 212,
+          "mlPredicted2027Marks": 39.8
+        },
+        {
+          "code": "ES-3",
+          "title": "Applied Environmental Science & Engineering & Problem Solving",
+          "paper": "ES",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 27,
+          "historicalMarks": 44,
+          "recent2022_2026Marks": 44,
+          "mlPredicted2027Marks": 18.0
+        }
+      ]
+    },
+    "EY": {
+      "field": "EY",
+      "fieldName": "Ecology and Evolution",
+      "totalQuestions": 631,
+      "inSyllabusQuestions": 631,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 52,
+      "topicCvAccuracy": null,
+      "topicMacroF1": null,
+      "pattern": {
+        "mcqPct": 71.2,
+        "msqPct": 1.6,
+        "natPct": 27.3,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 36,
+          "historicalMarks": 40,
+          "recent2022_2026Marks": 8,
+          "mlPredicted2027Marks": 3.0
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 114,
+          "historicalMarks": 144,
+          "recent2022_2026Marks": 45,
+          "mlPredicted2027Marks": 5.5
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 36,
+          "historicalMarks": 48,
+          "recent2022_2026Marks": 13,
+          "mlPredicted2027Marks": 2.4
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 115,
+          "historicalMarks": 138,
+          "recent2022_2026Marks": 11,
+          "mlPredicted2027Marks": 4.2
+        },
+        {
+          "code": "EY-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "EY",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 112,
+          "historicalMarks": 157,
+          "recent2022_2026Marks": 72,
+          "mlPredicted2027Marks": 22.3
+        },
+        {
+          "code": "EY-2",
+          "title": "Ecology and Evolution Core Systems & Analysis",
+          "paper": "EY",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 185,
+          "historicalMarks": 301,
+          "recent2022_2026Marks": 301,
+          "mlPredicted2027Marks": 44.9
+        },
+        {
+          "code": "EY-3",
+          "title": "Applied Ecology and Evolution & Problem Solving",
+          "paper": "EY",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 33,
+          "historicalMarks": 52,
+          "recent2022_2026Marks": 52,
+          "mlPredicted2027Marks": 17.9
+        }
+      ]
+    },
+    "GE": {
+      "field": "GE",
+      "fieldName": "Geomatics Engineering",
+      "totalQuestions": 418,
+      "inSyllabusQuestions": 418,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 28,
+      "topicCvAccuracy": null,
+      "topicMacroF1": null,
+      "pattern": {
+        "mcqPct": 65.8,
+        "msqPct": 9.6,
+        "natPct": 24.6,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 7,
+          "historicalMarks": 7,
+          "recent2022_2026Marks": 7,
+          "mlPredicted2027Marks": 2.8
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 21,
+          "historicalMarks": 32,
+          "recent2022_2026Marks": 32,
+          "mlPredicted2027Marks": 5.7
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 8,
+          "historicalMarks": 15,
+          "recent2022_2026Marks": 15,
+          "mlPredicted2027Marks": 3.0
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 15,
+          "historicalMarks": 23,
+          "recent2022_2026Marks": 23,
+          "mlPredicted2027Marks": 3.5
+        },
+        {
+          "code": "GE-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "GE",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 148,
+          "historicalMarks": 258,
+          "recent2022_2026Marks": 258,
+          "mlPredicted2027Marks": 28.7
+        },
+        {
+          "code": "GE-2",
+          "title": "Geomatics Engineering Core Systems & Analysis",
+          "paper": "GE",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 138,
+          "historicalMarks": 219,
+          "recent2022_2026Marks": 219,
+          "mlPredicted2027Marks": 32.2
+        },
+        {
+          "code": "GE-3",
+          "title": "Applied Geomatics Engineering & Problem Solving",
+          "paper": "GE",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 81,
+          "historicalMarks": 130,
+          "recent2022_2026Marks": 130,
+          "mlPredicted2027Marks": 24.1
+        }
+      ]
+    },
+    "GG": {
+      "field": "GG",
+      "fieldName": "Geology and Geophysics",
+      "totalQuestions": 1406,
+      "inSyllabusQuestions": 1406,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 91,
+      "topicCvAccuracy": 0.8681,
+      "topicMacroF1": 0.6367,
+      "pattern": {
+        "mcqPct": 66.3,
+        "msqPct": 3.1,
+        "natPct": 30.6,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 94,
+          "historicalMarks": 122,
+          "recent2022_2026Marks": 29,
+          "mlPredicted2027Marks": 3.2
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 541,
+          "historicalMarks": 659,
+          "recent2022_2026Marks": 88,
+          "mlPredicted2027Marks": 8.3
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 37,
+          "historicalMarks": 68,
+          "recent2022_2026Marks": 4,
+          "mlPredicted2027Marks": 1.9
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 76,
+          "historicalMarks": 86,
+          "recent2022_2026Marks": 16,
+          "mlPredicted2027Marks": 1.6
+        },
+        {
+          "code": "GG-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "GG",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 0,
+          "historicalMarks": 0,
+          "recent2022_2026Marks": 0,
+          "mlPredicted2027Marks": 5.2
+        },
+        {
+          "code": "GG-2",
+          "title": "Geology and Geophysics Core Systems & Analysis",
+          "paper": "GG",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 477,
+          "historicalMarks": 739,
+          "recent2022_2026Marks": 735,
+          "mlPredicted2027Marks": 52.2
+        },
+        {
+          "code": "GG-3",
+          "title": "Applied Geology and Geophysics & Problem Solving",
+          "paper": "GG",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 181,
+          "historicalMarks": 283,
+          "recent2022_2026Marks": 115,
+          "mlPredicted2027Marks": 27.5
+        }
+      ]
+    },
+    "IN": {
+      "field": "IN",
+      "fieldName": "Instrumentation Engineering",
+      "totalQuestions": 817,
+      "inSyllabusQuestions": 817,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 126,
+      "topicCvAccuracy": 0.746,
+      "topicMacroF1": 0.6435,
+      "pattern": {
+        "mcqPct": 53.1,
+        "msqPct": 0.6,
+        "natPct": 46.3,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 53,
+          "historicalMarks": 71,
+          "recent2022_2026Marks": 28,
+          "mlPredicted2027Marks": 3.2
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 335,
+          "historicalMarks": 395,
+          "recent2022_2026Marks": 31,
+          "mlPredicted2027Marks": 8.8
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 36,
+          "historicalMarks": 46,
+          "recent2022_2026Marks": 10,
+          "mlPredicted2027Marks": 2.0
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 6,
+          "historicalMarks": 9,
+          "recent2022_2026Marks": 8,
+          "mlPredicted2027Marks": 1.0
+        },
+        {
+          "code": "IN-1",
+          "title": "Engineering Mathematics",
+          "paper": "IN",
+          "officialTargetMarks": 13,
+          "historicalQuestions": 253,
+          "historicalMarks": 387,
+          "recent2022_2026Marks": 217,
+          "mlPredicted2027Marks": 40.4
+        },
+        {
+          "code": "IN-2",
+          "title": "Electricity and Magnetism / Electrical Circuits",
+          "paper": "IN",
+          "officialTargetMarks": 12,
+          "historicalQuestions": 7,
+          "historicalMarks": 10,
+          "recent2022_2026Marks": 8,
+          "mlPredicted2027Marks": 5.1
+        },
+        {
+          "code": "IN-3",
+          "title": "Signals, Systems and Control Systems",
+          "paper": "IN",
+          "officialTargetMarks": 16,
+          "historicalQuestions": 13,
+          "historicalMarks": 21,
+          "recent2022_2026Marks": 21,
+          "mlPredicted2027Marks": 7.5
+        },
+        {
+          "code": "IN-4",
+          "title": "Analog and Digital Electronics",
+          "paper": "IN",
+          "officialTargetMarks": 16,
+          "historicalQuestions": 5,
+          "historicalMarks": 7,
+          "recent2022_2026Marks": 7,
+          "mlPredicted2027Marks": 6.2
+        },
+        {
+          "code": "IN-5",
+          "title": "Measurements, Sensors and Industrial Instrumentation",
+          "paper": "IN",
+          "officialTargetMarks": 18,
+          "historicalQuestions": 97,
+          "historicalMarks": 150,
+          "recent2022_2026Marks": 150,
+          "mlPredicted2027Marks": 20.2
+        },
+        {
+          "code": "IN-6",
+          "title": "Communication and Optical Instrumentation",
+          "paper": "IN",
+          "officialTargetMarks": 10,
+          "historicalQuestions": 12,
+          "historicalMarks": 22,
+          "recent2022_2026Marks": 22,
+          "mlPredicted2027Marks": 5.5
+        }
+      ]
+    },
+    "MA": {
+      "field": "MA",
+      "fieldName": "Mathematics",
+      "totalQuestions": 747,
+      "inSyllabusQuestions": 747,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 87,
+      "topicCvAccuracy": 0.7701,
+      "topicMacroF1": 0.6951,
+      "pattern": {
+        "mcqPct": 52.1,
+        "msqPct": 7.0,
+        "natPct": 41.0,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 114,
+          "historicalMarks": 143,
+          "recent2022_2026Marks": 38,
+          "mlPredicted2027Marks": 4.5
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 192,
+          "historicalMarks": 229,
+          "recent2022_2026Marks": 22,
+          "mlPredicted2027Marks": 6.1
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 34,
+          "historicalMarks": 44,
+          "recent2022_2026Marks": 5,
+          "mlPredicted2027Marks": 2.0
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 75,
+          "historicalMarks": 90,
+          "recent2022_2026Marks": 13,
+          "mlPredicted2027Marks": 2.4
+        },
+        {
+          "code": "MA-1",
+          "title": "Calculus & Real Analysis",
+          "paper": "MA",
+          "officialTargetMarks": 18,
+          "historicalQuestions": 10,
+          "historicalMarks": 16,
+          "recent2022_2026Marks": 16,
+          "mlPredicted2027Marks": 8.0
+        },
+        {
+          "code": "MA-2",
+          "title": "Linear Algebra & Modern Algebra",
+          "paper": "MA",
+          "officialTargetMarks": 18,
+          "historicalQuestions": 48,
+          "historicalMarks": 76,
+          "recent2022_2026Marks": 69,
+          "mlPredicted2027Marks": 14.5
+        },
+        {
+          "code": "MA-3",
+          "title": "Complex Analysis",
+          "paper": "MA",
+          "officialTargetMarks": 12,
+          "historicalQuestions": 4,
+          "historicalMarks": 7,
+          "recent2022_2026Marks": 7,
+          "mlPredicted2027Marks": 5.0
+        },
+        {
+          "code": "MA-4",
+          "title": "Ordinary and Partial Differential Equations",
+          "paper": "MA",
+          "officialTargetMarks": 14,
+          "historicalQuestions": 72,
+          "historicalMarks": 105,
+          "recent2022_2026Marks": 58,
+          "mlPredicted2027Marks": 16.2
+        },
+        {
+          "code": "MA-5",
+          "title": "Topology, Functional Analysis & Numerical Analysis",
+          "paper": "MA",
+          "officialTargetMarks": 23,
+          "historicalQuestions": 198,
+          "historicalMarks": 308,
+          "recent2022_2026Marks": 190,
+          "mlPredicted2027Marks": 41.3
+        }
+      ]
+    },
+    "ME": {
+      "field": "ME",
+      "fieldName": "Mechanical Engineering",
+      "totalQuestions": 1398,
+      "inSyllabusQuestions": 1398,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 244,
+      "topicCvAccuracy": 0.8197,
+      "topicMacroF1": 0.7686,
+      "pattern": {
+        "mcqPct": 52.2,
+        "msqPct": 0.7,
+        "natPct": 47.1,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 72,
+          "historicalMarks": 84,
+          "recent2022_2026Marks": 12,
+          "mlPredicted2027Marks": 2.7
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 717,
+          "historicalMarks": 856,
+          "recent2022_2026Marks": 68,
+          "mlPredicted2027Marks": 9.2
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 10,
+          "historicalMarks": 16,
+          "recent2022_2026Marks": 10,
+          "mlPredicted2027Marks": 1.3
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 100,
+          "historicalMarks": 118,
+          "recent2022_2026Marks": 4,
+          "mlPredicted2027Marks": 1.8
+        },
+        {
+          "code": "ME-1",
+          "title": "Engineering Mathematics",
+          "paper": "ME",
+          "officialTargetMarks": 13,
+          "historicalQuestions": 195,
+          "historicalMarks": 292,
+          "recent2022_2026Marks": 87,
+          "mlPredicted2027Marks": 25.3
+        },
+        {
+          "code": "ME-2",
+          "title": "Applied Mechanics and Design",
+          "paper": "ME",
+          "officialTargetMarks": 22,
+          "historicalQuestions": 66,
+          "historicalMarks": 101,
+          "recent2022_2026Marks": 100,
+          "mlPredicted2027Marks": 14.9
+        },
+        {
+          "code": "ME-3",
+          "title": "Fluid Mechanics and Thermal Sciences",
+          "paper": "ME",
+          "officialTargetMarks": 28,
+          "historicalQuestions": 195,
+          "historicalMarks": 320,
+          "recent2022_2026Marks": 263,
+          "mlPredicted2027Marks": 32.6
+        },
+        {
+          "code": "ME-4",
+          "title": "Materials, Manufacturing and Industrial Engineering",
+          "paper": "ME",
+          "officialTargetMarks": 22,
+          "historicalQuestions": 43,
+          "historicalMarks": 64,
+          "recent2022_2026Marks": 64,
+          "mlPredicted2027Marks": 12.3
+        }
+      ]
+    },
+    "MN": {
+      "field": "MN",
+      "fieldName": "Mining Engineering",
+      "totalQuestions": 875,
+      "inSyllabusQuestions": 875,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 77,
+      "topicCvAccuracy": null,
+      "topicMacroF1": null,
+      "pattern": {
+        "mcqPct": 56.5,
+        "msqPct": 0.1,
+        "natPct": 43.4,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 80,
+          "historicalMarks": 96,
+          "recent2022_2026Marks": 14,
+          "mlPredicted2027Marks": 3.5
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 182,
+          "historicalMarks": 218,
+          "recent2022_2026Marks": 40,
+          "mlPredicted2027Marks": 5.5
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 52,
+          "historicalMarks": 71,
+          "recent2022_2026Marks": 13,
+          "mlPredicted2027Marks": 2.3
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 142,
+          "historicalMarks": 173,
+          "recent2022_2026Marks": 12,
+          "mlPredicted2027Marks": 3.6
+        },
+        {
+          "code": "MN-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "MN",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 238,
+          "historicalMarks": 385,
+          "recent2022_2026Marks": 173,
+          "mlPredicted2027Marks": 37.4
+        },
+        {
+          "code": "MN-2",
+          "title": "Mining Engineering Core Systems & Analysis",
+          "paper": "MN",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 149,
+          "historicalMarks": 227,
+          "recent2022_2026Marks": 209,
+          "mlPredicted2027Marks": 31.2
+        },
+        {
+          "code": "MN-3",
+          "title": "Applied Mining Engineering & Problem Solving",
+          "paper": "MN",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 32,
+          "historicalMarks": 49,
+          "recent2022_2026Marks": 41,
+          "mlPredicted2027Marks": 16.3
+        }
+      ]
+    },
+    "MT": {
+      "field": "MT",
+      "fieldName": "Metallurgical Engineering",
+      "totalQuestions": 802,
+      "inSyllabusQuestions": 802,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 61,
+      "topicCvAccuracy": 0.7869,
+      "topicMacroF1": 0.5958,
+      "pattern": {
+        "mcqPct": 59.0,
+        "msqPct": 2.2,
+        "natPct": 38.8,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 34,
+          "historicalMarks": 43,
+          "recent2022_2026Marks": 6,
+          "mlPredicted2027Marks": 2.8
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 325,
+          "historicalMarks": 387,
+          "recent2022_2026Marks": 39,
+          "mlPredicted2027Marks": 8.9
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 21,
+          "historicalMarks": 31,
+          "recent2022_2026Marks": 13,
+          "mlPredicted2027Marks": 1.8
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 35,
+          "historicalMarks": 45,
+          "recent2022_2026Marks": 19,
+          "mlPredicted2027Marks": 1.6
+        },
+        {
+          "code": "MT-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "MT",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 7,
+          "historicalMarks": 10,
+          "recent2022_2026Marks": 10,
+          "mlPredicted2027Marks": 6.2
+        },
+        {
+          "code": "MT-2",
+          "title": "Metallurgical Engineering Core Systems & Analysis",
+          "paper": "MT",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 21,
+          "historicalMarks": 30,
+          "recent2022_2026Marks": 28,
+          "mlPredicted2027Marks": 15.0
+        },
+        {
+          "code": "MT-3",
+          "title": "Applied Metallurgical Engineering & Problem Solving",
+          "paper": "MT",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 359,
+          "historicalMarks": 557,
+          "recent2022_2026Marks": 387,
+          "mlPredicted2027Marks": 63.8
+        }
+      ]
+    },
+    "NM": {
+      "field": "NM",
+      "fieldName": "Naval Architecture & Marine Engineering",
+      "totalQuestions": 326,
+      "inSyllabusQuestions": 326,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 30,
+      "topicCvAccuracy": null,
+      "topicMacroF1": null,
+      "pattern": {
+        "mcqPct": 60.1,
+        "msqPct": 7.4,
+        "natPct": 32.5,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 6,
+          "historicalMarks": 6,
+          "recent2022_2026Marks": 6,
+          "mlPredicted2027Marks": 2.7
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 19,
+          "historicalMarks": 29,
+          "recent2022_2026Marks": 29,
+          "mlPredicted2027Marks": 5.4
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 12,
+          "historicalMarks": 20,
+          "recent2022_2026Marks": 20,
+          "mlPredicted2027Marks": 3.5
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 14,
+          "historicalMarks": 22,
+          "recent2022_2026Marks": 22,
+          "mlPredicted2027Marks": 3.4
+        },
+        {
+          "code": "NM-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "NM",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 105,
+          "historicalMarks": 160,
+          "recent2022_2026Marks": 160,
+          "mlPredicted2027Marks": 26.1
+        },
+        {
+          "code": "NM-2",
+          "title": "Naval Architecture & Marine Engineering Core Systems & Analysis",
+          "paper": "NM",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 152,
+          "historicalMarks": 235,
+          "recent2022_2026Marks": 235,
+          "mlPredicted2027Marks": 42.8
+        },
+        {
+          "code": "NM-3",
+          "title": "Applied Naval Architecture & Marine Engineering & Problem Solving",
+          "paper": "NM",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 18,
+          "historicalMarks": 30,
+          "recent2022_2026Marks": 30,
+          "mlPredicted2027Marks": 16.1
+        }
+      ]
+    },
+    "PE": {
+      "field": "PE",
+      "fieldName": "Petroleum Engineering",
+      "totalQuestions": 530,
+      "inSyllabusQuestions": 530,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 65,
+      "topicCvAccuracy": 0.7077,
+      "topicMacroF1": 0.5547,
+      "pattern": {
+        "mcqPct": 55.1,
+        "msqPct": 4.9,
+        "natPct": 40.0,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 9,
+          "historicalMarks": 10,
+          "recent2022_2026Marks": 6,
+          "mlPredicted2027Marks": 2.4
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 161,
+          "historicalMarks": 198,
+          "recent2022_2026Marks": 48,
+          "mlPredicted2027Marks": 9.1
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 19,
+          "historicalMarks": 28,
+          "recent2022_2026Marks": 11,
+          "mlPredicted2027Marks": 2.2
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 10,
+          "historicalMarks": 16,
+          "recent2022_2026Marks": 12,
+          "mlPredicted2027Marks": 1.4
+        },
+        {
+          "code": "PE-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "PE",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 1,
+          "historicalMarks": 2,
+          "recent2022_2026Marks": 2,
+          "mlPredicted2027Marks": 5.5
+        },
+        {
+          "code": "PE-2",
+          "title": "Petroleum Engineering Core Systems & Analysis",
+          "paper": "PE",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 266,
+          "historicalMarks": 413,
+          "recent2022_2026Marks": 401,
+          "mlPredicted2027Marks": 56.8
+        },
+        {
+          "code": "PE-3",
+          "title": "Applied Petroleum Engineering & Problem Solving",
+          "paper": "PE",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 64,
+          "historicalMarks": 97,
+          "recent2022_2026Marks": 24,
+          "mlPredicted2027Marks": 22.7
+        }
+      ]
+    },
+    "PH": {
+      "field": "PH",
+      "fieldName": "Physics",
+      "totalQuestions": 794,
+      "inSyllabusQuestions": 794,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 144,
+      "topicCvAccuracy": 0.7569,
+      "topicMacroF1": 0.4581,
+      "pattern": {
+        "mcqPct": 54.2,
+        "msqPct": 6.2,
+        "natPct": 39.7,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 26,
+          "historicalMarks": 31,
+          "recent2022_2026Marks": 9,
+          "mlPredicted2027Marks": 2.6
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 341,
+          "historicalMarks": 409,
+          "recent2022_2026Marks": 44,
+          "mlPredicted2027Marks": 9.4
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 1,
+          "historicalMarks": 2,
+          "recent2022_2026Marks": 2,
+          "mlPredicted2027Marks": 1.2
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 39,
+          "historicalMarks": 54,
+          "recent2022_2026Marks": 22,
+          "mlPredicted2027Marks": 1.8
+        },
+        {
+          "code": "PH-1",
+          "title": "Mathematical Physics",
+          "paper": "PH",
+          "officialTargetMarks": 13,
+          "historicalQuestions": 19,
+          "historicalMarks": 28,
+          "recent2022_2026Marks": 28,
+          "mlPredicted2027Marks": 7.1
+        },
+        {
+          "code": "PH-2",
+          "title": "Classical Mechanics",
+          "paper": "PH",
+          "officialTargetMarks": 11,
+          "historicalQuestions": 1,
+          "historicalMarks": 2,
+          "recent2022_2026Marks": 2,
+          "mlPredicted2027Marks": 4.0
+        },
+        {
+          "code": "PH-3",
+          "title": "Electromagnetic Theory",
+          "paper": "PH",
+          "officialTargetMarks": 11,
+          "historicalQuestions": 0,
+          "historicalMarks": 0,
+          "recent2022_2026Marks": 0,
+          "mlPredicted2027Marks": 3.8
+        },
+        {
+          "code": "PH-4",
+          "title": "Quantum Mechanics",
+          "paper": "PH",
+          "officialTargetMarks": 14,
+          "historicalQuestions": 38,
+          "historicalMarks": 63,
+          "recent2022_2026Marks": 63,
+          "mlPredicted2027Marks": 10.7
+        },
+        {
+          "code": "PH-5",
+          "title": "Thermodynamics and Statistical Physics",
+          "paper": "PH",
+          "officialTargetMarks": 11,
+          "historicalQuestions": 0,
+          "historicalMarks": 0,
+          "recent2022_2026Marks": 0,
+          "mlPredicted2027Marks": 3.8
+        },
+        {
+          "code": "PH-6",
+          "title": "Atomic, Molecular, Solid State & Nuclear Physics",
+          "paper": "PH",
+          "officialTargetMarks": 25,
+          "historicalQuestions": 329,
+          "historicalMarks": 504,
+          "recent2022_2026Marks": 332,
+          "mlPredicted2027Marks": 55.4
+        }
+      ]
+    },
+    "PI": {
+      "field": "PI",
+      "fieldName": "Production and Industrial Engineering",
+      "totalQuestions": 806,
+      "inSyllabusQuestions": 806,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 121,
+      "topicCvAccuracy": 0.8347,
+      "topicMacroF1": 0.6116,
+      "pattern": {
+        "mcqPct": 54.5,
+        "msqPct": 1.0,
+        "natPct": 44.5,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 19,
+          "historicalMarks": 19,
+          "recent2022_2026Marks": 4,
+          "mlPredicted2027Marks": 2.3
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 376,
+          "historicalMarks": 461,
+          "recent2022_2026Marks": 63,
+          "mlPredicted2027Marks": 10.1
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 4,
+          "historicalMarks": 7,
+          "recent2022_2026Marks": 5,
+          "mlPredicted2027Marks": 1.3
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 20,
+          "historicalMarks": 23,
+          "recent2022_2026Marks": 7,
+          "mlPredicted2027Marks": 1.2
+        },
+        {
+          "code": "PI-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "PI",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 1,
+          "historicalMarks": 1,
+          "recent2022_2026Marks": 1,
+          "mlPredicted2027Marks": 5.3
+        },
+        {
+          "code": "PI-2",
+          "title": "Production and Industrial Engineering Core Systems & Analysis",
+          "paper": "PI",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 26,
+          "historicalMarks": 38,
+          "recent2022_2026Marks": 36,
+          "mlPredicted2027Marks": 15.8
+        },
+        {
+          "code": "PI-3",
+          "title": "Applied Production and Industrial Engineering & Problem Solving",
+          "paper": "PI",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 360,
+          "historicalMarks": 558,
+          "recent2022_2026Marks": 388,
+          "mlPredicted2027Marks": 63.9
+        }
+      ]
+    },
+    "ST": {
+      "field": "ST",
+      "fieldName": "Statistics",
+      "totalQuestions": 326,
+      "inSyllabusQuestions": 326,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 23,
+      "topicCvAccuracy": null,
+      "topicMacroF1": null,
+      "pattern": {
+        "mcqPct": 52.1,
+        "msqPct": 18.1,
+        "natPct": 29.8,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 10,
+          "historicalMarks": 12,
+          "recent2022_2026Marks": 12,
+          "mlPredicted2027Marks": 3.4
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 16,
+          "historicalMarks": 27,
+          "recent2022_2026Marks": 27,
+          "mlPredicted2027Marks": 5.2
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 9,
+          "historicalMarks": 14,
+          "recent2022_2026Marks": 14,
+          "mlPredicted2027Marks": 2.8
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 16,
+          "historicalMarks": 24,
+          "recent2022_2026Marks": 24,
+          "mlPredicted2027Marks": 3.6
+        },
+        {
+          "code": "ST-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "ST",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 0,
+          "historicalMarks": 0,
+          "recent2022_2026Marks": 0,
+          "mlPredicted2027Marks": 5.2
+        },
+        {
+          "code": "ST-2",
+          "title": "Statistics Core Systems & Analysis",
+          "paper": "ST",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 1,
+          "historicalMarks": 2,
+          "recent2022_2026Marks": 2,
+          "mlPredicted2027Marks": 12.5
+        },
+        {
+          "code": "ST-3",
+          "title": "Applied Statistics & Problem Solving",
+          "paper": "ST",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 274,
+          "historicalMarks": 423,
+          "recent2022_2026Marks": 423,
+          "mlPredicted2027Marks": 67.2
+        }
+      ]
+    },
+    "TF": {
+      "field": "TF",
+      "fieldName": "Textile Engineering and Fibre Science",
+      "totalQuestions": 835,
+      "inSyllabusQuestions": 835,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 74,
+      "topicCvAccuracy": 0.8784,
+      "topicMacroF1": 0.6003,
+      "pattern": {
+        "mcqPct": 64.9,
+        "msqPct": 0.4,
+        "natPct": 34.7,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 38,
+          "historicalMarks": 46,
+          "recent2022_2026Marks": 17,
+          "mlPredicted2027Marks": 2.7
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 438,
+          "historicalMarks": 519,
+          "recent2022_2026Marks": 28,
+          "mlPredicted2027Marks": 9.7
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 3,
+          "historicalMarks": 5,
+          "recent2022_2026Marks": 5,
+          "mlPredicted2027Marks": 1.3
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 25,
+          "historicalMarks": 36,
+          "recent2022_2026Marks": 27,
+          "mlPredicted2027Marks": 1.3
+        },
+        {
+          "code": "TF-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "TF",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 1,
+          "historicalMarks": 1,
+          "recent2022_2026Marks": 1,
+          "mlPredicted2027Marks": 5.4
+        },
+        {
+          "code": "TF-2",
+          "title": "Textile Engineering and Fibre Science Core Systems & Analysis",
+          "paper": "TF",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 77,
+          "historicalMarks": 115,
+          "recent2022_2026Marks": 115,
+          "mlPredicted2027Marks": 24.7
+        },
+        {
+          "code": "TF-3",
+          "title": "Applied Textile Engineering and Fibre Science & Problem Solving",
+          "paper": "TF",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 253,
+          "historicalMarks": 396,
+          "recent2022_2026Marks": 309,
+          "mlPredicted2027Marks": 55.0
+        }
+      ]
+    },
+    "XE": {
+      "field": "XE",
+      "fieldName": "Engineering Sciences",
+      "totalQuestions": 1444,
+      "inSyllabusQuestions": 1444,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 111,
+      "topicCvAccuracy": 0.8018,
+      "topicMacroF1": 0.648,
+      "pattern": {
+        "mcqPct": 54.6,
+        "msqPct": 2.2,
+        "natPct": 43.2,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 20,
+          "historicalMarks": 23,
+          "recent2022_2026Marks": 7,
+          "mlPredicted2027Marks": 2.2
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 825,
+          "historicalMarks": 1049,
+          "recent2022_2026Marks": 65,
+          "mlPredicted2027Marks": 10.3
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 9,
+          "historicalMarks": 13,
+          "recent2022_2026Marks": 4,
+          "mlPredicted2027Marks": 1.3
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 38,
+          "historicalMarks": 47,
+          "recent2022_2026Marks": 4,
+          "mlPredicted2027Marks": 1.2
+        },
+        {
+          "code": "XE-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "XE",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 48,
+          "historicalMarks": 63,
+          "recent2022_2026Marks": 48,
+          "mlPredicted2027Marks": 9.6
+        },
+        {
+          "code": "XE-2",
+          "title": "Engineering Sciences Core Systems & Analysis",
+          "paper": "XE",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 35,
+          "historicalMarks": 46,
+          "recent2022_2026Marks": 24,
+          "mlPredicted2027Marks": 15.4
+        },
+        {
+          "code": "XE-3",
+          "title": "Applied Engineering Sciences & Problem Solving",
+          "paper": "XE",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 469,
+          "historicalMarks": 693,
+          "recent2022_2026Marks": 553,
+          "mlPredicted2027Marks": 60.0
+        }
+      ]
+    },
+    "XH-C1": {
+      "field": "XH-C1",
+      "fieldName": "Humanities & Social Sciences \u2014 Economics",
+      "totalQuestions": 327,
+      "inSyllabusQuestions": 327,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 21,
+      "topicCvAccuracy": null,
+      "topicMacroF1": null,
+      "pattern": {
+        "mcqPct": 73.1,
+        "msqPct": 5.5,
+        "natPct": 21.4,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 14,
+          "historicalMarks": 16,
+          "recent2022_2026Marks": 16,
+          "mlPredicted2027Marks": 3.9
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 17,
+          "historicalMarks": 26,
+          "recent2022_2026Marks": 26,
+          "mlPredicted2027Marks": 5.0
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 8,
+          "historicalMarks": 15,
+          "recent2022_2026Marks": 15,
+          "mlPredicted2027Marks": 3.0
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 12,
+          "historicalMarks": 20,
+          "recent2022_2026Marks": 20,
+          "mlPredicted2027Marks": 3.1
+        },
+        {
+          "code": "XH-C1-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "XH-C1",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 124,
+          "historicalMarks": 195,
+          "recent2022_2026Marks": 195,
+          "mlPredicted2027Marks": 30.5
+        },
+        {
+          "code": "XH-C1-2",
+          "title": "Humanities & Social Sciences \u2014 Economics Core Systems & Analysis",
+          "paper": "XH-C1",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 128,
+          "historicalMarks": 195,
+          "recent2022_2026Marks": 195,
+          "mlPredicted2027Marks": 37.5
+        },
+        {
+          "code": "XH-C1-3",
+          "title": "Applied Humanities & Social Sciences \u2014 Economics & Problem Solving",
+          "paper": "XH-C1",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 24,
+          "historicalMarks": 37,
+          "recent2022_2026Marks": 37,
+          "mlPredicted2027Marks": 17.0
+        }
+      ]
+    },
+    "XH-C2": {
+      "field": "XH-C2",
+      "fieldName": "Humanities & Social Sciences \u2014 English",
+      "totalQuestions": 326,
+      "inSyllabusQuestions": 326,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 21,
+      "topicCvAccuracy": null,
+      "topicMacroF1": null,
+      "pattern": {
+        "mcqPct": 86.8,
+        "msqPct": 9.5,
+        "natPct": 3.7,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 13,
+          "historicalMarks": 15,
+          "recent2022_2026Marks": 15,
+          "mlPredicted2027Marks": 3.8
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 18,
+          "historicalMarks": 27,
+          "recent2022_2026Marks": 27,
+          "mlPredicted2027Marks": 5.2
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 10,
+          "historicalMarks": 18,
+          "recent2022_2026Marks": 18,
+          "mlPredicted2027Marks": 3.3
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 10,
+          "historicalMarks": 17,
+          "recent2022_2026Marks": 17,
+          "mlPredicted2027Marks": 2.8
+        },
+        {
+          "code": "XH-C2-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "XH-C2",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 121,
+          "historicalMarks": 182,
+          "recent2022_2026Marks": 182,
+          "mlPredicted2027Marks": 28.9
+        },
+        {
+          "code": "XH-C2-2",
+          "title": "Humanities & Social Sciences \u2014 English Core Systems & Analysis",
+          "paper": "XH-C2",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 141,
+          "historicalMarks": 227,
+          "recent2022_2026Marks": 227,
+          "mlPredicted2027Marks": 41.8
+        },
+        {
+          "code": "XH-C2-3",
+          "title": "Applied Humanities & Social Sciences \u2014 English & Problem Solving",
+          "paper": "XH-C2",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 13,
+          "historicalMarks": 16,
+          "recent2022_2026Marks": 16,
+          "mlPredicted2027Marks": 14.3
+        }
+      ]
+    },
+    "XH-C3": {
+      "field": "XH-C3",
+      "fieldName": "Humanities & Social Sciences \u2014 Linguistics",
+      "totalQuestions": 325,
+      "inSyllabusQuestions": 325,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 25,
+      "topicCvAccuracy": null,
+      "topicMacroF1": null,
+      "pattern": {
+        "mcqPct": 85.5,
+        "msqPct": 8.6,
+        "natPct": 5.8,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 13,
+          "historicalMarks": 15,
+          "recent2022_2026Marks": 15,
+          "mlPredicted2027Marks": 3.8
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 18,
+          "historicalMarks": 27,
+          "recent2022_2026Marks": 27,
+          "mlPredicted2027Marks": 5.2
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 8,
+          "historicalMarks": 15,
+          "recent2022_2026Marks": 15,
+          "mlPredicted2027Marks": 3.0
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 12,
+          "historicalMarks": 20,
+          "recent2022_2026Marks": 20,
+          "mlPredicted2027Marks": 3.1
+        },
+        {
+          "code": "XH-C3-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "XH-C3",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 109,
+          "historicalMarks": 157,
+          "recent2022_2026Marks": 157,
+          "mlPredicted2027Marks": 25.8
+        },
+        {
+          "code": "XH-C3-2",
+          "title": "Humanities & Social Sciences \u2014 Linguistics Core Systems & Analysis",
+          "paper": "XH-C3",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 139,
+          "historicalMarks": 226,
+          "recent2022_2026Marks": 226,
+          "mlPredicted2027Marks": 41.8
+        },
+        {
+          "code": "XH-C3-3",
+          "title": "Applied Humanities & Social Sciences \u2014 Linguistics & Problem Solving",
+          "paper": "XH-C3",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 26,
+          "historicalMarks": 40,
+          "recent2022_2026Marks": 40,
+          "mlPredicted2027Marks": 17.5
+        }
+      ]
+    },
+    "XH-C4": {
+      "field": "XH-C4",
+      "fieldName": "Humanities & Social Sciences \u2014 Philosophy",
+      "totalQuestions": 323,
+      "inSyllabusQuestions": 323,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 30,
+      "topicCvAccuracy": null,
+      "topicMacroF1": null,
+      "pattern": {
+        "mcqPct": 90.7,
+        "msqPct": 5.6,
+        "natPct": 3.7,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 11,
+          "historicalMarks": 13,
+          "recent2022_2026Marks": 13,
+          "mlPredicted2027Marks": 3.5
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 20,
+          "historicalMarks": 31,
+          "recent2022_2026Marks": 31,
+          "mlPredicted2027Marks": 5.6
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 9,
+          "historicalMarks": 16,
+          "recent2022_2026Marks": 16,
+          "mlPredicted2027Marks": 3.1
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 11,
+          "historicalMarks": 17,
+          "recent2022_2026Marks": 17,
+          "mlPredicted2027Marks": 2.8
+        },
+        {
+          "code": "XH-C4-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "XH-C4",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 124,
+          "historicalMarks": 193,
+          "recent2022_2026Marks": 193,
+          "mlPredicted2027Marks": 30.6
+        },
+        {
+          "code": "XH-C4-2",
+          "title": "Humanities & Social Sciences \u2014 Philosophy Core Systems & Analysis",
+          "paper": "XH-C4",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 132,
+          "historicalMarks": 202,
+          "recent2022_2026Marks": 202,
+          "mlPredicted2027Marks": 38.8
+        },
+        {
+          "code": "XH-C4-3",
+          "title": "Applied Humanities & Social Sciences \u2014 Philosophy & Problem Solving",
+          "paper": "XH-C4",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 16,
+          "historicalMarks": 25,
+          "recent2022_2026Marks": 25,
+          "mlPredicted2027Marks": 15.5
+        }
+      ]
+    },
+    "XH-C5": {
+      "field": "XH-C5",
+      "fieldName": "Humanities & Social Sciences \u2014 Psychology",
+      "totalQuestions": 321,
+      "inSyllabusQuestions": 321,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 33,
+      "topicCvAccuracy": null,
+      "topicMacroF1": null,
+      "pattern": {
+        "mcqPct": 82.9,
+        "msqPct": 10.9,
+        "natPct": 6.2,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 14,
+          "historicalMarks": 17,
+          "recent2022_2026Marks": 17,
+          "mlPredicted2027Marks": 4.0
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 16,
+          "historicalMarks": 23,
+          "recent2022_2026Marks": 23,
+          "mlPredicted2027Marks": 4.7
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 9,
+          "historicalMarks": 17,
+          "recent2022_2026Marks": 17,
+          "mlPredicted2027Marks": 3.2
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 12,
+          "historicalMarks": 20,
+          "recent2022_2026Marks": 20,
+          "mlPredicted2027Marks": 3.1
+        },
+        {
+          "code": "XH-C5-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "XH-C5",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 119,
+          "historicalMarks": 179,
+          "recent2022_2026Marks": 179,
+          "mlPredicted2027Marks": 29.1
+        },
+        {
+          "code": "XH-C5-2",
+          "title": "Humanities & Social Sciences \u2014 Psychology Core Systems & Analysis",
+          "paper": "XH-C5",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 132,
+          "historicalMarks": 211,
+          "recent2022_2026Marks": 211,
+          "mlPredicted2027Marks": 40.3
+        },
+        {
+          "code": "XH-C5-3",
+          "title": "Applied Humanities & Social Sciences \u2014 Psychology & Problem Solving",
+          "paper": "XH-C5",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 19,
+          "historicalMarks": 25,
+          "recent2022_2026Marks": 25,
+          "mlPredicted2027Marks": 15.6
+        }
+      ]
+    },
+    "XH-C6": {
+      "field": "XH-C6",
+      "fieldName": "Humanities & Social Sciences \u2014 Sociology",
+      "totalQuestions": 324,
+      "inSyllabusQuestions": 324,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 40,
+      "topicCvAccuracy": null,
+      "topicMacroF1": null,
+      "pattern": {
+        "mcqPct": 87.7,
+        "msqPct": 7.7,
+        "natPct": 4.6,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 13,
+          "historicalMarks": 16,
+          "recent2022_2026Marks": 16,
+          "mlPredicted2027Marks": 3.9
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 16,
+          "historicalMarks": 23,
+          "recent2022_2026Marks": 23,
+          "mlPredicted2027Marks": 4.7
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 10,
+          "historicalMarks": 18,
+          "recent2022_2026Marks": 18,
+          "mlPredicted2027Marks": 3.3
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 12,
+          "historicalMarks": 20,
+          "recent2022_2026Marks": 20,
+          "mlPredicted2027Marks": 3.1
+        },
+        {
+          "code": "XH-C6-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "XH-C6",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 111,
+          "historicalMarks": 165,
+          "recent2022_2026Marks": 165,
+          "mlPredicted2027Marks": 26.9
+        },
+        {
+          "code": "XH-C6-2",
+          "title": "Humanities & Social Sciences \u2014 Sociology Core Systems & Analysis",
+          "paper": "XH-C6",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 152,
+          "historicalMarks": 242,
+          "recent2022_2026Marks": 242,
+          "mlPredicted2027Marks": 44.0
+        },
+        {
+          "code": "XH-C6-3",
+          "title": "Applied Humanities & Social Sciences \u2014 Sociology & Problem Solving",
+          "paper": "XH-C6",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 10,
+          "historicalMarks": 14,
+          "recent2022_2026Marks": 14,
+          "mlPredicted2027Marks": 14.1
+        }
+      ]
+    },
+    "XL": {
+      "field": "XL",
+      "fieldName": "Life Sciences",
+      "totalQuestions": 1260,
+      "inSyllabusQuestions": 1260,
+      "outOfSyllabusFiltered": 0,
+      "labeledTrainingSamples": 48,
+      "topicCvAccuracy": null,
+      "topicMacroF1": null,
+      "pattern": {
+        "mcqPct": 65.2,
+        "msqPct": 2.8,
+        "natPct": 32.0,
+        "gaQuestionsPerPaper": 10,
+        "coreQuestionsPerPaper": 55,
+        "totalMarks": 100,
+        "durationMinutes": 180
+      },
+      "blueprint2027": [
+        {
+          "code": "GA-1",
+          "title": "Verbal Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 157,
+          "historicalMarks": 211,
+          "recent2022_2026Marks": 10,
+          "mlPredicted2027Marks": 3.9
+        },
+        {
+          "code": "GA-2",
+          "title": "Quantitative Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 5,
+          "historicalQuestions": 297,
+          "historicalMarks": 408,
+          "recent2022_2026Marks": 38,
+          "mlPredicted2027Marks": 5.7
+        },
+        {
+          "code": "GA-3",
+          "title": "Analytical Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 3,
+          "historicalQuestions": 75,
+          "historicalMarks": 100,
+          "recent2022_2026Marks": 12,
+          "mlPredicted2027Marks": 2.1
+        },
+        {
+          "code": "GA-4",
+          "title": "Spatial Aptitude",
+          "paper": "GA",
+          "officialTargetMarks": 2,
+          "historicalQuestions": 225,
+          "historicalMarks": 285,
+          "recent2022_2026Marks": 17,
+          "mlPredicted2027Marks": 3.4
+        },
+        {
+          "code": "XL-1",
+          "title": "Engineering Mathematics & Core Foundations",
+          "paper": "XL",
+          "officialTargetMarks": 15,
+          "historicalQuestions": 284,
+          "historicalMarks": 397,
+          "recent2022_2026Marks": 287,
+          "mlPredicted2027Marks": 34.3
+        },
+        {
+          "code": "XL-2",
+          "title": "Life Sciences Core Systems & Analysis",
+          "paper": "XL",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 185,
+          "historicalMarks": 305,
+          "recent2022_2026Marks": 299,
+          "mlPredicted2027Marks": 34.5
+        },
+        {
+          "code": "XL-3",
+          "title": "Applied Life Sciences & Problem Solving",
+          "paper": "XL",
+          "officialTargetMarks": 35,
+          "historicalQuestions": 37,
+          "historicalMarks": 54,
+          "recent2022_2026Marks": 39,
+          "mlPredicted2027Marks": 16.2
+        }
+      ]
+    }
+  }
+}

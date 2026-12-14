@@ -6,7 +6,7 @@
   "totalMarks": 100,
   "totalQuestions": 65,
   "durationMinutes": 180,
-  "strictBoundaryPolicy": "All mock questions, practice drills, and ML syllabus predictions are strictly bounded to the official GATE 2027 CS & GA syllabus PDFs. Topics outside these 14 official sections (GA-1..GA-4 and CS-1..CS-10) are rejected by the syllabus gate.",
+  "strictBoundaryPolicy": "All mock questions, practice drills, and ML syllabus predictions are strictly bounded to the official GATE 2027 syllabus PDFs.",
   "marksDistribution": {
     "GA": {
       "questions": 10,
@@ -16,7 +16,7 @@
     "CS": {
       "questions": 55,
       "marks": 85,
-      "breakdown": "25x1-mark + 30x2-mark (incl. Engg Math ~13 marks)"
+      "breakdown": "25x1-mark + 30x2-mark"
     }
   },
   "sections": [
@@ -1247,14 +1247,12 @@
         "srs document",
         "mutation testing",
         "regression testing",
-        "unit testing",
-        "integration testing",
         "capability maturity model",
         "cmm level"
       ]
     },
     {
-      "topic": "Web Technologies & Markup Languages (Outside GATE 2027)",
+      "topic": "Web Technologies & Markup Languages (Outside GATE CS)",
       "patterns": [
         "html tag",
         "xml schema",
@@ -1270,7 +1268,7 @@
       ]
     },
     {
-      "topic": "Computer Graphics & Image Processing (Outside GATE 2027)",
+      "topic": "Computer Graphics & Image Processing (Outside GATE CS)",
       "patterns": [
         "bresenham",
         "dda line",
@@ -1280,41 +1278,11 @@
         "gouraud shading",
         "z-buffer",
         "ray tracing",
-        "clipping algorithm",
         "scan-line polygon"
       ]
     },
     {
-      "topic": "Artificial Intelligence & Machine Learning Theory (Outside GATE CS; in DA paper)",
-      "patterns": [
-        "minimax alpha-beta",
-        "a* heuristic",
-        "backpropagation",
-        "gradient descent",
-        "support vector machine",
-        "k-means clustering",
-        "random forest",
-        "neural network weights",
-        "convolutional layer"
-      ]
-    },
-    {
-      "topic": "Cryptography & Network Security Protocols (Outside GATE 2027 CS-10)",
-      "patterns": [
-        "rsa algorithm",
-        "diffie-hellman",
-        "aes encryption",
-        "des cipher",
-        "digital signature",
-        "sha-256",
-        "kerberos",
-        "public key infrastructure",
-        "caesar cipher",
-        "elliptic curve cryptography"
-      ]
-    },
-    {
-      "topic": "Theory of Complexity Classes NP/NP-Complete/NP-Hard & Microprocessor 8085",
+      "topic": "8085/8086 Microprocessor Assembly (Outside GATE 2027)",
       "patterns": [
         "8085 microprocessor",
         "8086 assembly",

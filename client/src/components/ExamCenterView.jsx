@@ -26,7 +26,7 @@ export default function ExamCenterView({ initialAttempt, onExitToStudio }) {
   const [attempt, setAttempt] = useState(initialAttempt);
   const questions = attempt.questionsSnapshot || [];
   const [activeSection, setActiveSection] = useState(
-    questions.some((q) => q.section === "GA") ? "GA" : "CS"
+    questions.some((q) => q.section === "GA") ? "GA" : questions[0]?.section || "CORE"
   );
   const [currentIdx, setCurrentIdx] = useState(0);
   const [responses, setResponses] = useState(attempt.responses || {});
@@ -92,7 +92,11 @@ export default function ExamCenterView({ initialAttempt, onExitToStudio }) {
   );
 
   const gaCount = useMemo(() => questions.filter((q) => q.section === "GA").length, [questions]);
-  const csCount = useMemo(() => questions.filter((q) => q.section === "CS").length, [questions]);
+  const coreSectionKey = useMemo(
+    () => questions.find((q) => q.section !== "GA")?.section || "CORE",
+    [questions]
+  );
+  const csCount = useMemo(() => questions.filter((q) => q.section !== "GA").length, [questions]);
 
   const counts = useMemo(() => {
     const list = sectionQuestions.length ? sectionQuestions : questions;
@@ -471,7 +475,7 @@ export default function ExamCenterView({ initialAttempt, onExitToStudio }) {
           {/* Sub-header with Active Paper Pill & Virtual Calculator */}
           <div className="cbt-sub-bar">
             <div className="cbt-paper-pill">
-              CS 1 Computer Science and Information Technology
+              {attempt.field || "CS"} — {attempt.fieldName || "Computer Science and Information Technology"}
               <span className="cbt-icon-circle" style={{ background: "#1e5685", width: 16, height: 16 }}>
                 i
               </span>
@@ -505,10 +509,10 @@ export default function ExamCenterView({ initialAttempt, onExitToStudio }) {
             )}
             {csCount > 0 && (
               <button
-                className={`cbt-sec-tab ${activeSection === "CS" ? "active" : ""}`}
-                onClick={() => switchSection("CS")}
+                className={`cbt-sec-tab ${activeSection !== "GA" ? "active" : ""}`}
+                onClick={() => switchSection(coreSectionKey)}
               >
-                CS 1 Computer Science...
+                {attempt.field || "CS"} {(attempt.fieldName || "Technical Core").slice(0, 22)}...
                 <Info size={13} />
               </button>
             )}
@@ -731,7 +735,7 @@ export default function ExamCenterView({ initialAttempt, onExitToStudio }) {
             <div className="cbt-palette-header">
               {activeSection === "GA"
                 ? "General Aptitude"
-                : "CS 1 Computer Science"}
+                : `${attempt.field || "CS"} ${attempt.fieldName || "Technical Core"}`}
             </div>
 
             <div className="cbt-palette-area">
