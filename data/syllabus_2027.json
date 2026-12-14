@@ -1,0 +1,1329 @@
+{
+  "exam": "GATE 2027",
+  "paperCode": "CS",
+  "paperName": "Computer Science and Information Technology",
+  "organizingInstitute": "Indian Institute of Technology Madras",
+  "totalMarks": 100,
+  "totalQuestions": 65,
+  "durationMinutes": 180,
+  "strictBoundaryPolicy": "All mock questions, practice drills, and ML syllabus predictions are strictly bounded to the official GATE 2027 CS & GA syllabus PDFs. Topics outside these 14 official sections (GA-1..GA-4 and CS-1..CS-10) are rejected by the syllabus gate.",
+  "marksDistribution": {
+    "GA": {
+      "questions": 10,
+      "marks": 15,
+      "breakdown": "5x1-mark + 5x2-mark"
+    },
+    "CS": {
+      "questions": 55,
+      "marks": 85,
+      "breakdown": "25x1-mark + 30x2-mark (incl. Engg Math ~13 marks)"
+    }
+  },
+  "sections": [
+    {
+      "code": "GA-1",
+      "paper": "GA",
+      "sectionNumber": 1,
+      "title": "Verbal Aptitude",
+      "officialDescription": "Basic English grammar: tenses, articles, adjectives, prepositions, conjunctions, verb-noun agreement, and other parts of speech. Basic vocabulary: words, idioms, and phrases in context. Reading and comprehension, Narrative sequencing.",
+      "subtopics": [
+        {
+          "name": "Basic English grammar",
+          "topics": [
+            "tenses",
+            "articles",
+            "adjectives",
+            "prepositions",
+            "conjunctions",
+            "verb-noun agreement",
+            "and other parts of speech"
+          ]
+        },
+        {
+          "name": "Basic vocabulary",
+          "topics": [
+            "words",
+            "idioms",
+            "and phrases in context"
+          ]
+        },
+        {
+          "name": "Reading and comprehension",
+          "topics": [
+            "Reading and comprehension",
+            "Narrative sequencing"
+          ]
+        }
+      ],
+      "avgMarks": 5,
+      "keywords": [
+        "tense",
+        "tenses",
+        "article",
+        "articles",
+        "adjective",
+        "adjectives",
+        "preposition",
+        "prepositions",
+        "conjunction",
+        "conjunctions",
+        "verb-noun agreement",
+        "parts of speech",
+        "grammar",
+        "vocabulary",
+        "synonym",
+        "antonym",
+        "idiom",
+        "idioms",
+        "phrase",
+        "phrases",
+        "reading comprehension",
+        "passage",
+        "narrative sequencing",
+        "sentence",
+        "blank",
+        "fill in the blank",
+        "word",
+        "meaning",
+        "grammatically",
+        "spelling",
+        "speech",
+        "analogy",
+        "protagonist"
+      ]
+    },
+    {
+      "code": "GA-2",
+      "paper": "GA",
+      "sectionNumber": 2,
+      "title": "Quantitative Aptitude",
+      "officialDescription": "Data interpretation: data graphs (bar graphs, pie charts, and other graphs representing data), 2-and 3-dimensional plots, maps, and tables. Numerical computation and estimation: ratios, percentages, powers, exponents and logarithms, permutations and combinations, and series. Mensuration and geometry, Elementary statistics and probability.",
+      "subtopics": [
+        {
+          "name": "Data interpretation",
+          "topics": [
+            "data graphs (bar graphs",
+            "pie charts",
+            "and other graphs representing data)",
+            "2-and 3-dimensional plots",
+            "maps",
+            "and tables"
+          ]
+        },
+        {
+          "name": "Numerical computation and estimation",
+          "topics": [
+            "ratios",
+            "percentages",
+            "powers",
+            "exponents and logarithms",
+            "permutations and combinations",
+            "and series"
+          ]
+        },
+        {
+          "name": "Mensuration and geometry",
+          "topics": [
+            "Mensuration and geometry",
+            "Elementary statistics and probability"
+          ]
+        }
+      ],
+      "avgMarks": 5,
+      "keywords": [
+        "bar graph",
+        "pie chart",
+        "data interpretation",
+        "table",
+        "plot",
+        "ratio",
+        "ratios",
+        "percentage",
+        "percentages",
+        "profit",
+        "loss",
+        "power",
+        "exponent",
+        "logarithm",
+        "permutation",
+        "combination",
+        "series",
+        "progression",
+        "mensuration",
+        "geometry",
+        "triangle",
+        "circle",
+        "rectangle",
+        "square",
+        "cylinder",
+        "cone",
+        "sphere",
+        "area",
+        "volume",
+        "perimeter",
+        "average",
+        "mean",
+        "median",
+        "mode",
+        "speed",
+        "distance",
+        "time",
+        "work",
+        "age",
+        "simple interest",
+        "compound interest",
+        "discount",
+        "clock",
+        "calendar",
+        "elementary probability"
+      ]
+    },
+    {
+      "code": "GA-3",
+      "paper": "GA",
+      "sectionNumber": 3,
+      "title": "Analytical Aptitude",
+      "officialDescription": "Logic: deduction and induction, Analogy, Numerical relations and reasoning.",
+      "subtopics": [
+        {
+          "name": "Logic",
+          "topics": [
+            "deduction and induction",
+            "Analogy",
+            "Numerical relations and reasoning"
+          ]
+        }
+      ],
+      "avgMarks": 3,
+      "keywords": [
+        "deduction",
+        "induction",
+        "analogy",
+        "numerical relation",
+        "reasoning",
+        "syllogism",
+        "statement",
+        "conclusion",
+        "necessarily true",
+        "puzzle",
+        "seating",
+        "blood relation",
+        "direction",
+        "coding",
+        "logical",
+        "inference",
+        "assertion",
+        "tournament",
+        "knock-out",
+        "enrolled",
+        "credits",
+        "if and only if",
+        "student",
+        "teacher"
+      ]
+    },
+    {
+      "code": "GA-4",
+      "paper": "GA",
+      "sectionNumber": 4,
+      "title": "Spatial Aptitude",
+      "officialDescription": "Transformation of shapes: translation, rotation, scaling, mirroring, assembling, and grouping paper folding, cutting, and patterns in 2 and 3 dimensions.",
+      "subtopics": [
+        {
+          "name": "Transformation of shapes",
+          "topics": [
+            "translation",
+            "rotation",
+            "scaling",
+            "mirroring",
+            "assembling",
+            "and grouping paper folding",
+            "cutting",
+            "and patterns in 2 and 3 dimensions"
+          ]
+        }
+      ],
+      "avgMarks": 2,
+      "keywords": [
+        "transformation",
+        "translation",
+        "rotation",
+        "scaling",
+        "mirroring",
+        "mirror image",
+        "assembling",
+        "grouping",
+        "paper folding",
+        "cutting",
+        "pattern",
+        "2d",
+        "3d",
+        "tile",
+        "cube",
+        "unfolded",
+        "folded",
+        "transparent sheet",
+        "shape",
+        "orientation",
+        "overlap",
+        "shaded",
+        "symmetry",
+        "reflection",
+        "figure"
+      ]
+    },
+    {
+      "code": "CS-1",
+      "paper": "CS",
+      "sectionNumber": 1,
+      "title": "Engineering Mathematics",
+      "officialDescription": "Discrete Mathematics: Propositional and first order logic. Sets, relations, functions, partial orders and lattices. Monoids, Groups. Graphs: connectivity, matching, colouring. Combinatorics: counting, recurrence relations, generating functions. Linear Algebra: Matrices, determinants, system of linear equations, eigenvalues and eigenvectors, LU decomposition. Calculus: Limits, continuity and differentiability, Maxima and minima, Mean value theorem, Integration. Probability and Statistics: Random variables, Uniform, normal, exponential, Poisson and binomial distributions. Mean, median, mode and standard deviation. Conditional probability and Bayes theorem.",
+      "subtopics": [
+        {
+          "name": "Discrete Mathematics",
+          "topics": [
+            "Propositional and first order logic"
+          ]
+        },
+        {
+          "name": "Sets",
+          "topics": [
+            "Sets",
+            "relations",
+            "functions",
+            "partial orders and lattices"
+          ]
+        },
+        {
+          "name": "Monoids",
+          "topics": [
+            "Monoids",
+            "Groups"
+          ]
+        },
+        {
+          "name": "Graphs",
+          "topics": [
+            "connectivity",
+            "matching",
+            "colouring"
+          ]
+        },
+        {
+          "name": "Combinatorics",
+          "topics": [
+            "counting",
+            "recurrence relations",
+            "generating functions"
+          ]
+        },
+        {
+          "name": "Linear Algebra",
+          "topics": [
+            "Matrices",
+            "determinants",
+            "system of linear equations",
+            "eigenvalues and eigenvectors",
+            "LU decomposition"
+          ]
+        },
+        {
+          "name": "Calculus",
+          "topics": [
+            "Limits",
+            "continuity and differentiability",
+            "Maxima and minima",
+            "Mean value theorem",
+            "Integration"
+          ]
+        },
+        {
+          "name": "Probability and Statistics",
+          "topics": [
+            "Random variables",
+            "Uniform",
+            "normal",
+            "exponential",
+            "Poisson and binomial distributions"
+          ]
+        },
+        {
+          "name": "Mean",
+          "topics": [
+            "Mean",
+            "median",
+            "mode and standard deviation"
+          ]
+        },
+        {
+          "name": "Conditional probability and Bayes theorem",
+          "topics": [
+            "Conditional probability and Bayes theorem"
+          ]
+        }
+      ],
+      "avgMarks": 13,
+      "keywords": [
+        "propositional logic",
+        "first order logic",
+        "predicate",
+        "quantifier",
+        "tautology",
+        "satisfiable",
+        "valid",
+        "set",
+        "relation",
+        "equivalence",
+        "partial order",
+        "poset",
+        "lattice",
+        "hasse",
+        "function",
+        "bijection",
+        "injection",
+        "surjection",
+        "monoid",
+        "group",
+        "abelian",
+        "subgroup",
+        "graph",
+        "connectivity",
+        "matching",
+        "bipartite",
+        "chromatic",
+        "colouring",
+        "coloring",
+        "planar",
+        "euler",
+        "hamiltonian",
+        "combinatorics",
+        "counting",
+        "pigeonhole",
+        "recurrence relation",
+        "generating function",
+        "matrix",
+        "matrices",
+        "determinant",
+        "rank",
+        "linear equation",
+        "eigenvalue",
+        "eigenvector",
+        "lu decomposition",
+        "limit",
+        "continuity",
+        "differentiability",
+        "maxima",
+        "minima",
+        "mean value theorem",
+        "integration",
+        "integral",
+        "derivative",
+        "random variable",
+        "uniform",
+        "normal",
+        "exponential",
+        "poisson",
+        "binomial",
+        "standard deviation",
+        "variance",
+        "conditional probability",
+        "bayes theorem",
+        "expectation",
+        "p(x)",
+        "covariance"
+      ]
+    },
+    {
+      "code": "CS-2",
+      "paper": "CS",
+      "sectionNumber": 2,
+      "title": "Digital Logic",
+      "officialDescription": "Boolean algebra and minimization – algebraic technique, Karnaugh map, tabular method. Design of combinational and sequential circuits. Number representation and arithmetic (fixed and floating point).",
+      "subtopics": [
+        {
+          "name": "Boolean algebra and minimization – algebraic technique",
+          "topics": [
+            "Boolean algebra and minimization – algebraic technique",
+            "Karnaugh map",
+            "tabular method"
+          ]
+        },
+        {
+          "name": "Design of combinational and sequential circuits",
+          "topics": [
+            "Design of combinational and sequential circuits"
+          ]
+        },
+        {
+          "name": "Number representation and arithmetic (fixed and floating point)",
+          "topics": [
+            "Number representation and arithmetic (fixed and floating point)"
+          ]
+        }
+      ],
+      "avgMarks": 5,
+      "keywords": [
+        "boolean algebra",
+        "minimization",
+        "karnaugh",
+        "k-map",
+        "minterm",
+        "maxterm",
+        "sop",
+        "pos",
+        "implicant",
+        "quine-mccluskey",
+        "tabular method",
+        "combinational",
+        "multiplexer",
+        "mux",
+        "decoder",
+        "encoder",
+        "adder",
+        "half adder",
+        "full adder",
+        "comparator",
+        "sequential",
+        "flip-flop",
+        "flip flop",
+        "d-flip",
+        "jk",
+        "sr",
+        "t-flip",
+        "latch",
+        "counter",
+        "shift register",
+        "ripple",
+        "synchronous",
+        "state machine",
+        "fsm",
+        "number representation",
+        "2's complement",
+        "two's complement",
+        "1's complement",
+        "fixed point",
+        "floating point",
+        "ieee 754",
+        "mantissa",
+        "exponent",
+        "hexadecimal",
+        "octal",
+        "binary",
+        "nand",
+        "nor",
+        "xor",
+        "xnor",
+        "logic gate",
+        "propagation delay",
+        "carry lookahead"
+      ]
+    },
+    {
+      "code": "CS-3",
+      "paper": "CS",
+      "sectionNumber": 3,
+      "title": "Computer Organization and Architecture",
+      "officialDescription": "Instruction set and addressing modes. Design of arithmetic and logic unit (ALU). Design of control unit – hardwired and microprogrammed. Memory interfacing and hierarchy: performance, cache memory mapping. I/O interface (interrupt and DMA). Instruction pipelining, pipeline hazards.",
+      "subtopics": [
+        {
+          "name": "Instruction set and addressing modes",
+          "topics": [
+            "Instruction set and addressing modes"
+          ]
+        },
+        {
+          "name": "Design of arithmetic and logic unit (ALU)",
+          "topics": [
+            "Design of arithmetic and logic unit (ALU)"
+          ]
+        },
+        {
+          "name": "Design of control unit – hardwired and microprogrammed",
+          "topics": [
+            "Design of control unit – hardwired and microprogrammed"
+          ]
+        },
+        {
+          "name": "Memory interfacing and hierarchy",
+          "topics": [
+            "performance",
+            "cache memory mapping"
+          ]
+        },
+        {
+          "name": "I/O interface (interrupt and DMA)",
+          "topics": [
+            "I/O interface (interrupt and DMA)"
+          ]
+        },
+        {
+          "name": "Instruction pipelining",
+          "topics": [
+            "Instruction pipelining",
+            "pipeline hazards"
+          ]
+        }
+      ],
+      "avgMarks": 8,
+      "keywords": [
+        "instruction set",
+        "addressing mode",
+        "immediate",
+        "indirect",
+        "indexed",
+        "pc-relative",
+        "alu",
+        "control unit",
+        "hardwired",
+        "microprogrammed",
+        "horizontal",
+        "vertical",
+        "memory hierarchy",
+        "cache",
+        "direct mapped",
+        "set associative",
+        "fully associative",
+        "hit ratio",
+        "miss penalty",
+        "write back",
+        "write through",
+        "tag bits",
+        "block size",
+        "cache line",
+        "i/o interface",
+        "interrupt",
+        "dma",
+        "cycle stealing",
+        "burst mode",
+        "pipelining",
+        "pipeline",
+        "hazard",
+        "raw",
+        "war",
+        "waw",
+        "data hazard",
+        "control hazard",
+        "structural hazard",
+        "stall",
+        "branch prediction",
+        "speedup",
+        "cpi",
+        "mips",
+        "register",
+        "program counter",
+        "opcode",
+        "endian"
+      ]
+    },
+    {
+      "code": "CS-4",
+      "paper": "CS",
+      "sectionNumber": 4,
+      "title": "Programming and Data Structures",
+      "officialDescription": "Programming in C. Recursion. Arrays, stacks, queues, linked lists, trees, binary search trees, binary heaps, graphs.",
+      "subtopics": [
+        {
+          "name": "Programming in C",
+          "topics": [
+            "Programming in C"
+          ]
+        },
+        {
+          "name": "Recursion",
+          "topics": [
+            "Recursion"
+          ]
+        },
+        {
+          "name": "Arrays",
+          "topics": [
+            "Arrays",
+            "stacks",
+            "queues",
+            "linked lists",
+            "trees",
+            "binary search trees",
+            "binary heaps",
+            "graphs"
+          ]
+        }
+      ],
+      "avgMarks": 10,
+      "keywords": [
+        "c program",
+        "printf",
+        "scanf",
+        "pointer",
+        "pointers",
+        "malloc",
+        "calloc",
+        "struct",
+        "union",
+        "recursion",
+        "recursive",
+        "static",
+        "extern",
+        "array",
+        "stack",
+        "postfix",
+        "prefix",
+        "infix",
+        "queue",
+        "circular queue",
+        "linked list",
+        "doubly linked",
+        "singly linked",
+        "tree",
+        "binary tree",
+        "binary search tree",
+        "bst",
+        "avl",
+        "preorder",
+        "inorder",
+        "postorder",
+        "traversal",
+        "binary heap",
+        "min-heap",
+        "max-heap",
+        "priority queue",
+        "graph representation",
+        "adjacency",
+        "main()",
+        "int ",
+        "char ",
+        "return 0",
+        "sizeof",
+        "fork()",
+        "segmentation"
+      ]
+    },
+    {
+      "code": "CS-5",
+      "paper": "CS",
+      "sectionNumber": 5,
+      "title": "Algorithms",
+      "officialDescription": "Searching, sorting, hashing. Asymptotic worst case time and space complexity. Algorithm design techniques: greedy, dynamic programming and divide‐and‐conquer. Graph traversals, minimum spanning trees, shortest paths.",
+      "subtopics": [
+        {
+          "name": "Searching",
+          "topics": [
+            "Searching",
+            "sorting",
+            "hashing"
+          ]
+        },
+        {
+          "name": "Asymptotic worst case time and space complexity",
+          "topics": [
+            "Asymptotic worst case time and space complexity"
+          ]
+        },
+        {
+          "name": "Algorithm design techniques",
+          "topics": [
+            "greedy",
+            "dynamic programming and divide‐and‐conquer"
+          ]
+        },
+        {
+          "name": "Graph traversals",
+          "topics": [
+            "Graph traversals",
+            "minimum spanning trees",
+            "shortest paths"
+          ]
+        }
+      ],
+      "avgMarks": 8,
+      "keywords": [
+        "searching",
+        "binary search",
+        "sorting",
+        "quicksort",
+        "mergesort",
+        "heapsort",
+        "insertion sort",
+        "counting sort",
+        "radix sort",
+        "hashing",
+        "hash table",
+        "linear probing",
+        "chaining",
+        "collision",
+        "asymptotic",
+        "big-o",
+        "omega",
+        "theta",
+        "time complexity",
+        "space complexity",
+        "worst case",
+        "master theorem",
+        "greedy",
+        "huffman",
+        "knapsack",
+        "activity selection",
+        "dynamic programming",
+        "lcs",
+        "longest common subsequence",
+        "matrix chain",
+        "floyd-warshall",
+        "bellman-ford",
+        "divide-and-conquer",
+        "divide and conquer",
+        "bfs",
+        "dfs",
+        "breadth first",
+        "depth first",
+        "topological sort",
+        "strongly connected",
+        "minimum spanning tree",
+        "mst",
+        "kruskal",
+        "prim",
+        "shortest path",
+        "dijkstra",
+        "articulation point",
+        "bridge"
+      ]
+    },
+    {
+      "code": "CS-6",
+      "paper": "CS",
+      "sectionNumber": 6,
+      "title": "Theory of Computation",
+      "officialDescription": "Regular expressions and finite automata. Context-free grammars and push-down automata. Regular and context-free languages, pumping lemma. Turing machines and undecidability.",
+      "subtopics": [
+        {
+          "name": "Regular expressions and finite automata",
+          "topics": [
+            "Regular expressions and finite automata"
+          ]
+        },
+        {
+          "name": "Context-free grammars and push-down automata",
+          "topics": [
+            "Context-free grammars and push-down automata"
+          ]
+        },
+        {
+          "name": "Regular and context-free languages",
+          "topics": [
+            "Regular and context-free languages",
+            "pumping lemma"
+          ]
+        },
+        {
+          "name": "Turing machines and undecidability",
+          "topics": [
+            "Turing machines and undecidability"
+          ]
+        }
+      ],
+      "avgMarks": 8,
+      "keywords": [
+        "regular expression",
+        "finite automata",
+        "dfa",
+        "nfa",
+        "epsilon-nfa",
+        "mealy",
+        "moore",
+        "myhill-nerode",
+        "context-free grammar",
+        "cfg",
+        "chomsky normal form",
+        "cnf",
+        "greibach",
+        "ambiguous",
+        "push-down automata",
+        "pda",
+        "dpda",
+        "npda",
+        "regular language",
+        "context-free language",
+        "cfl",
+        "csl",
+        "pumping lemma",
+        "closure properties",
+        "turing machine",
+        "decidable",
+        "undecidable",
+        "undecidability",
+        "recursively enumerable",
+        "recursive language",
+        "halting problem",
+        "rice's theorem",
+        "reduction",
+        "countably infinite",
+        "alphabet",
+        "kleene star"
+      ]
+    },
+    {
+      "code": "CS-7",
+      "paper": "CS",
+      "sectionNumber": 7,
+      "title": "Compiler Design",
+      "officialDescription": "Lexical analysis, parsing, syntax-directed translation. Runtime environments. Intermediate code generation. Local optimisation, Data flow analyses: constant propagation, liveness analysis, common sub expression elimination.",
+      "subtopics": [
+        {
+          "name": "Lexical analysis",
+          "topics": [
+            "Lexical analysis",
+            "parsing",
+            "syntax-directed translation"
+          ]
+        },
+        {
+          "name": "Runtime environments",
+          "topics": [
+            "Runtime environments"
+          ]
+        },
+        {
+          "name": "Intermediate code generation",
+          "topics": [
+            "Intermediate code generation"
+          ]
+        },
+        {
+          "name": "Local optimisation, Data flow analyses",
+          "topics": [
+            "constant propagation",
+            "liveness analysis",
+            "common sub expression elimination"
+          ]
+        }
+      ],
+      "avgMarks": 5,
+      "keywords": [
+        "lexical analysis",
+        "token",
+        "lexer",
+        "parsing",
+        "parser",
+        "ll(1)",
+        "lr(0)",
+        "slr(1)",
+        "lalr(1)",
+        "lr(1)",
+        "shift-reduce",
+        "first(",
+        "follow(",
+        "predictive parsing",
+        "left recursion",
+        "left factoring",
+        "syntax-directed translation",
+        "sdt",
+        "synthesized attribute",
+        "inherited attribute",
+        "s-attributed",
+        "l-attributed",
+        "runtime environment",
+        "activation record",
+        "static scoping",
+        "dynamic scoping",
+        "intermediate code",
+        "three-address code",
+        "tac",
+        "quadruple",
+        "triple",
+        "basic block",
+        "control flow graph",
+        "local optimisation",
+        "local optimization",
+        "data flow analysis",
+        "constant propagation",
+        "liveness analysis",
+        "live variable",
+        "common sub expression",
+        "common subexpression",
+        "dead code",
+        "peephole",
+        "reaching definitions"
+      ]
+    },
+    {
+      "code": "CS-8",
+      "paper": "CS",
+      "sectionNumber": 8,
+      "title": "Operating System",
+      "officialDescription": "System calls, processes, threads, inter‐process communication, concurrency and synchronization. Deadlock. CPU and I/O scheduling. Memory management and virtual memory. File systems.",
+      "subtopics": [
+        {
+          "name": "System calls",
+          "topics": [
+            "System calls",
+            "processes",
+            "threads",
+            "inter‐process communication",
+            "concurrency and synchronization"
+          ]
+        },
+        {
+          "name": "Deadlock",
+          "topics": [
+            "Deadlock"
+          ]
+        },
+        {
+          "name": "CPU and I/O scheduling",
+          "topics": [
+            "CPU and I/O scheduling"
+          ]
+        },
+        {
+          "name": "Memory management and virtual memory",
+          "topics": [
+            "Memory management and virtual memory"
+          ]
+        },
+        {
+          "name": "File systems",
+          "topics": [
+            "File systems"
+          ]
+        }
+      ],
+      "avgMarks": 9,
+      "keywords": [
+        "system call",
+        "process",
+        "pcb",
+        "context switch",
+        "thread",
+        "user-level thread",
+        "kernel-level thread",
+        "inter-process communication",
+        "ipc",
+        "concurrency",
+        "synchronization",
+        "semaphore",
+        "mutex",
+        "critical section",
+        "peterson",
+        "test-and-set",
+        "producer-consumer",
+        "reader-writer",
+        "dining philosophers",
+        "deadlock",
+        "banker's algorithm",
+        "resource allocation graph",
+        "hold and wait",
+        "cpu scheduling",
+        "fcfs",
+        "sjf",
+        "srtf",
+        "round robin",
+        "turnaround time",
+        "waiting time",
+        "disk scheduling",
+        "sstf",
+        "scan",
+        "c-scan",
+        "memory management",
+        "paging",
+        "segmentation",
+        "page table",
+        "tlb",
+        "effective access time",
+        "virtual memory",
+        "page fault",
+        "lru",
+        "fifo",
+        "optimal",
+        "belady",
+        "thrashing",
+        "file system",
+        "inode",
+        "indexed allocation",
+        "fat"
+      ]
+    },
+    {
+      "code": "CS-9",
+      "paper": "CS",
+      "sectionNumber": 9,
+      "title": "Databases",
+      "officialDescription": "ER‐model. Relational model: relational algebra, tuple calculus, SQL. Integrity constraints, normal forms. File organization, indexing (e.g., B and B+ trees). Transactions and concurrency control.",
+      "subtopics": [
+        {
+          "name": "ER‐model",
+          "topics": [
+            "ER‐model"
+          ]
+        },
+        {
+          "name": "Relational model",
+          "topics": [
+            "relational algebra",
+            "tuple calculus",
+            "SQL"
+          ]
+        },
+        {
+          "name": "Integrity constraints",
+          "topics": [
+            "Integrity constraints",
+            "normal forms"
+          ]
+        },
+        {
+          "name": "File organization",
+          "topics": [
+            "File organization",
+            "indexing (e.g",
+            "B and B+ trees)"
+          ]
+        },
+        {
+          "name": "Transactions and concurrency control",
+          "topics": [
+            "Transactions and concurrency control"
+          ]
+        }
+      ],
+      "avgMarks": 8,
+      "keywords": [
+        "er-model",
+        "er model",
+        "entity",
+        "relationship",
+        "cardinality",
+        "weak entity",
+        "relational model",
+        "relational algebra",
+        "join",
+        "natural join",
+        "projection",
+        "selection",
+        "division",
+        "tuple calculus",
+        "domain calculus",
+        "sql",
+        "select",
+        "group by",
+        "having",
+        "order by",
+        "nested query",
+        "exists",
+        "integrity constraint",
+        "primary key",
+        "foreign key",
+        "candidate key",
+        "superkey",
+        "functional dependency",
+        "armstrong",
+        "closure",
+        "normal form",
+        "1nf",
+        "2nf",
+        "3nf",
+        "bcnf",
+        "lossless",
+        "dependency preserving",
+        "file organization",
+        "indexing",
+        "b-tree",
+        "b+ tree",
+        "b+tree",
+        "dense index",
+        "sparse index",
+        "transaction",
+        "acid",
+        "concurrency control",
+        "serializability",
+        "conflict serializable",
+        "view serializable",
+        "precedence graph",
+        "2pl",
+        "two-phase locking",
+        "strict 2pl",
+        "timestamp",
+        "recoverability"
+      ]
+    },
+    {
+      "code": "CS-10",
+      "paper": "CS",
+      "sectionNumber": 10,
+      "title": "Computer Networks",
+      "officialDescription": "Principles of Layering; Basics of switching (circuit, packet and virtual circuit) and performance metrics; Data link layer: error detection, Medium Access Control, Ethernet; Distance vector and link state routing; IPv4 - Fragmentation, CIDR Notation, Network Address Translation; TCP- flow control and congestion control, socket API; DNS and HTTP.",
+      "subtopics": [
+        {
+          "name": "Principles of Layering; Basics of switching (circuit, packet and virtual circuit) and performance metrics; Data link layer",
+          "topics": [
+            "error detection",
+            "Medium Access Control",
+            "Ethernet",
+            "Distance vector and link state routing",
+            "IPv4 - Fragmentation",
+            "CIDR Notation",
+            "Network Address Translation",
+            "TCP- flow control and congestion control",
+            "socket API",
+            "DNS and HTTP"
+          ]
+        }
+      ],
+      "avgMarks": 8,
+      "keywords": [
+        "osi",
+        "layering",
+        "tcp/ip",
+        "circuit switching",
+        "packet switching",
+        "virtual circuit",
+        "propagation delay",
+        "transmission delay",
+        "bandwidth-delay",
+        "data link layer",
+        "crc",
+        "cyclic redundancy",
+        "hamming",
+        "checksum",
+        "stop-and-wait",
+        "go-back-n",
+        "selective repeat",
+        "sliding window",
+        "medium access control",
+        "mac",
+        "aloha",
+        "csma/cd",
+        "ethernet",
+        "backoff",
+        "distance vector",
+        "bellman",
+        "count to infinity",
+        "link state",
+        "ospf",
+        "rip",
+        "ipv4",
+        "fragmentation",
+        "mf bit",
+        "fragment offset",
+        "mtu",
+        "subnet",
+        "cidr",
+        "subnet mask",
+        "supernetting",
+        "nat",
+        "network address translation",
+        "arp",
+        "icmp",
+        "tcp",
+        "three-way handshake",
+        "flow control",
+        "rwnd",
+        "cwnd",
+        "congestion control",
+        "slow start",
+        "aimd",
+        "udp",
+        "socket api",
+        "dns",
+        "http",
+        "persistent",
+        "non-persistent"
+      ]
+    }
+  ],
+  "outOfSyllabusRules": [
+    {
+      "topic": "Software Engineering & Testing (Removed from GATE CS)",
+      "patterns": [
+        "cocomo",
+        "cyclomatic complexity",
+        "waterfall model",
+        "spiral model",
+        "software engineering",
+        "sdlc",
+        "black box testing",
+        "white box testing",
+        "equivalence partitioning",
+        "boundary value analysis",
+        "function point",
+        "coupling and cohesion",
+        "srs document",
+        "mutation testing",
+        "regression testing",
+        "unit testing",
+        "integration testing",
+        "capability maturity model",
+        "cmm level"
+      ]
+    },
+    {
+      "topic": "Web Technologies & Markup Languages (Outside GATE 2027)",
+      "patterns": [
+        "html tag",
+        "xml schema",
+        "dtd",
+        "xslt",
+        "javascript",
+        "css selector",
+        "soap envelope",
+        "wsdl",
+        "dom parser",
+        "cgi script",
+        "servlet"
+      ]
+    },
+    {
+      "topic": "Computer Graphics & Image Processing (Outside GATE 2027)",
+      "patterns": [
+        "bresenham",
+        "dda line",
+        "cohen-sutherland",
+        "bezier curve",
+        "phong shading",
+        "gouraud shading",
+        "z-buffer",
+        "ray tracing",
+        "clipping algorithm",
+        "scan-line polygon"
+      ]
+    },
+    {
+      "topic": "Artificial Intelligence & Machine Learning Theory (Outside GATE CS; in DA paper)",
+      "patterns": [
+        "minimax alpha-beta",
+        "a* heuristic",
+        "backpropagation",
+        "gradient descent",
+        "support vector machine",
+        "k-means clustering",
+        "random forest",
+        "neural network weights",
+        "convolutional layer"
+      ]
+    },
+    {
+      "topic": "Cryptography & Network Security Protocols (Outside GATE 2027 CS-10)",
+      "patterns": [
+        "rsa algorithm",
+        "diffie-hellman",
+        "aes encryption",
+        "des cipher",
+        "digital signature",
+        "sha-256",
+        "kerberos",
+        "public key infrastructure",
+        "caesar cipher",
+        "elliptic curve cryptography"
+      ]
+    },
+    {
+      "topic": "Theory of Complexity Classes NP/NP-Complete/NP-Hard & Microprocessor 8085",
+      "patterns": [
+        "8085 microprocessor",
+        "8086 assembly",
+        "mvi a",
+        "lxi h",
+        "daa instruction",
+        "pin diagram of 8085",
+        "programmable interrupt controller 8259"
+      ]
+    }
+  ]
+}

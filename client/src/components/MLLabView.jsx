@@ -1,0 +1,309 @@
+import React, { useState } from "react";
+import {
+  Activity,
+  Brain,
+  CheckCircle2,
+  Cpu,
+  RefreshCw,
+  ShieldAlert,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import { api } from "../api";
+
+export default function MLLabView({ mlMetrics, onRetrained }) {
+  const [testText, setTestText] = useState(
+    "Consider a 4-way set-associative cache of size 64 KB with 64-byte blocks and 32-bit physical addresses. Find the number of tag bits."
+  );
+  const [prediction, setPrediction] = useState(null);
+  const [classifying, setClassifying] = useState(false);
+  const [retraining, setRetraining] = useState(false);
+
+  const handleClassify = async () => {
+    if (!testText.trim()) return;
+    setClassifying(true);
+    try {
+      const res = await api.classifyQuestion(testText);
+      setPrediction(res);
+    } catch (e) {
+      setPrediction({ error: e.message });
+    } finally {
+      setClassifying(false);
+    }
+  };
+
+  const handleRetrain = async () => {
+    setRetraining(true);
+    try {
+      await api.retrainMl();
+      await onRetrained();
+    } finally {
+      setRetraining(false);
+    }
+  };
+
+  const ev = mlMetrics?.evaluation;
+  const stats = mlMetrics?.trainingStats;
+  const classes = mlMetrics?.classes || [];
+  const cm = ev?.confusionMatrix || [];
+  const maxCell = Math.max(1, ...cm.flat());
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+      {/* Model Overview Header */}
+      <div className="glass-card prism-edge" style={{ padding: 26 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 14 }}>
+          <div>
+            <span className="prism-tag purple">
+              <Brain size={14} /> Trained on 25 Years of GATE CS PDFs (Converted to Text)
+            </span>
+            <h1 style={{ margin: "10px 0 6px", fontSize: 26 }}>
+              ML Syllabus Classifier, Accuracy Report &amp; 2027 Predictor
+            </h1>
+            <p style={{ margin: 0, fontSize: 13.5, color: "#475569", maxWidth: 800 }}>
+              <strong>Architecture:</strong> {mlMetrics?.architecture || "TF-IDF + MultinomialNB + L2-LogReg + CosineCentroid Ensemble"}
+            </p>
+          </div>
+          <button className="btn-prism-glass" disabled={retraining} onClick={handleRetrain}>
+            <RefreshCw size={15} className={retraining ? "spin" : ""} />
+            {retraining ? "Retraining on Corpus..." : "Retrain ML Pipeline"}
+          </button>
+        </div>
+
+        <div className="prism-grid-4" style={{ marginTop: 18 }}>
+          <div className="glass-card" style={{ padding: 16 }}>
+            <div style={{ fontSize: 12, color: "#64748b" }}>5-Fold CV Accuracy</div>
+            <div style={{ fontSize: 28, fontWeight: 800, color: "#0071e3" }}>
+              {ev ? `${(ev.accuracy * 100).toFixed(2)}%` : "—"}
+            </div>
+            <div style={{ fontSize: 12, color: "#059669" }}>Stratified Cross-Validation</div>
+          </div>
+          <div className="glass-card" style={{ padding: 16 }}>
+            <div style={{ fontSize: 12, color: "#64748b" }}>Macro F1-Score</div>
+            <div style={{ fontSize: 28, fontWeight: 800, color: "#5856d6" }}>
+              {ev ? `${(ev.macroF1 * 100).toFixed(2)}%` : "—"}
+            </div>
+            <div style={{ fontSize: 12, color: "#475569" }}>Across all 14 GATE 2027 classes</div>
+          </div>
+          <div className="glass-card" style={{ padding: 16 }}>
+            <div style={{ fontSize: 12, color: "#64748b" }}>Training Corpus</div>
+            <div style={{ fontSize: 28, fontWeight: 800 }}>
+              {stats?.totalCorpusQuestions ?? "—"}
+            </div>
+            <div style={{ fontSize: 12, color: "#475569" }}>
+              {stats?.highConfidenceTrainingSamples ?? 0} labeled + {stats?.syllabusAnchorSamples ?? 0} anchors
+            </div>
+          </div>
+          <div className="glass-card" style={{ padding: 16 }}>
+            <div style={{ fontSize: 12, color: "#64748b" }}>TF-IDF Vocabulary</div>
+            <div style={{ fontSize: 28, fontWeight: 800 }}>
+              {stats?.vocabSize?.toLocaleString() ?? "—"}
+            </div>
+            <div style={{ fontSize: 12, color: "#dc2626" }}>
+              {stats?.outOfSyllabusFiltered ?? 0} out-of-syllabus rejected
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Live Syllabus Boundary & Topic Classifier */}
+      <div className="glass-card prism-edge" style={{ padding: 24 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
+          <Sparkles size={18} color="#0071e3" />
+          <h2 style={{ margin: 0, fontSize: 20 }}>
+            Live GATE 2027 Syllabus Boundary &amp; Topic Classifier
+          </h2>
+        </div>
+        <p style={{ margin: "0 0 12px", fontSize: 13.5, color: "#475569" }}>
+          Paste any question below to verify whether it falls strictly inside the official GATE 2027 CS/GA syllabus (and get ML section probabilities), or try an excluded topic (e.g., <em>"Calculate COCOMO effort and cyclomatic complexity"</em> or <em>"Explain RSA encryption"</em>).
+        </p>
+
+        <textarea
+          className="prism-textarea"
+          rows={3}
+          value={testText}
+          onChange={(e) => setTestText(e.target.value)}
+        />
+        <div style={{ display: "flex", gap: 10, marginTop: 10, flexWrap: "wrap" }}>
+          <button className="btn-prism-primary" disabled={classifying} onClick={handleClassify}>
+            <Cpu size={16} />
+            {classifying ? "Classifying..." : "Classify & Check Syllabus Boundary"}
+          </button>
+          <button
+            className="btn-prism-glass btn-prism-sm"
+            onClick={() =>
+              setTestText("Compute the cyclomatic complexity of a control flow graph in software engineering testing using COCOMO.")
+            }
+          >
+            Test Out-of-Syllabus Example
+          </button>
+          <button
+            className="btn-prism-glass btn-prism-sm"
+            onClick={() =>
+              setTestText("Find the conflict serializability precedence graph and B+ tree order for a relational database transaction.")
+            }
+          >
+            Test DBMS Example
+          </button>
+        </div>
+
+        {prediction && !prediction.error && (
+          <div
+            className="glass-card"
+            style={{
+              marginTop: 16,
+              padding: 18,
+              background: prediction.inSyllabus
+                ? "rgba(236, 253, 245, 0.78)"
+                : "rgba(254, 242, 242, 0.85)",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+              {prediction.inSyllabus ? (
+                <span className="prism-tag green">
+                  <ShieldCheck size={14} /> IN GATE 2027 SYLLABUS
+                </span>
+              ) : (
+                <span className="prism-tag red">
+                  <ShieldAlert size={14} /> OUT OF GATE 2027 SYLLABUS — BLOCKED
+                </span>
+              )}
+              <strong style={{ fontSize: 16 }}>
+                {prediction.predictedCode}: {prediction.predictedTitle}
+              </strong>
+              <span className="prism-tag blue">
+                Confidence: {(prediction.confidence * 100).toFixed(1)}%
+              </span>
+            </div>
+            {prediction.outOfSyllabusReason && (
+              <div style={{ marginTop: 8, color: "#991b1b", fontSize: 13.5, fontWeight: 600 }}>
+                Boundary Gate Reason: {prediction.outOfSyllabusReason}
+              </div>
+            )}
+            <div style={{ display: "flex", gap: 10, marginTop: 10, flexWrap: "wrap" }}>
+              {(prediction.top3 || []).map((t) => (
+                <span key={t.code} className="prism-tag">
+                  {t.code} ({t.title}): {(t.probability * 100).toFixed(1)}%
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* 2027 Blueprint & Per-Class Metrics */}
+      <div className="prism-grid-2">
+        <div className="glass-card" style={{ padding: 22 }}>
+          <h3 style={{ margin: "0 0 12px", display: "flex", alignItems: "center", gap: 8 }}>
+            <Activity size={18} color="#0071e3" />
+            GATE 2027 Predicted Blueprint (25-Year Trend)
+          </h3>
+          <div className="prism-table-wrap">
+            <table className="prism-table">
+              <thead>
+                <tr>
+                  <th>Section</th>
+                  <th>Hist Qs</th>
+                  <th>Recent (22–26)</th>
+                  <th>ML 2027 Marks</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(mlMetrics?.blueprint2027 || []).map((b) => (
+                  <tr key={b.code}>
+                    <td><strong>{b.code}</strong> {b.title}</td>
+                    <td>{b.historicalQuestions}</td>
+                    <td>{b.recent2022_2026Marks}m</td>
+                    <td>
+                      <span className="prism-tag purple">{b.mlPredicted2027Marks}m</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="glass-card" style={{ padding: 22 }}>
+          <h3 style={{ margin: "0 0 12px", display: "flex", alignItems: "center", gap: 8 }}>
+            <CheckCircle2 size={18} color="#10b981" />
+            Per-Section Precision / Recall / F1 (5-Fold CV)
+          </h3>
+          <div className="prism-table-wrap">
+            <table className="prism-table">
+              <thead>
+                <tr>
+                  <th>Class</th>
+                  <th>Support</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>F1</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(ev?.perClass || []).map((pc) => (
+                  <tr key={pc.code}>
+                    <td><strong>{pc.code}</strong></td>
+                    <td>{pc.support}</td>
+                    <td>{(pc.precision * 100).toFixed(1)}%</td>
+                    <td>{(pc.recall * 100).toFixed(1)}%</td>
+                    <td><strong>{(pc.f1 * 100).toFixed(1)}%</strong></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      {/* 14x14 Confusion Matrix Heatmap */}
+      {cm.length > 0 && (
+        <div className="glass-card" style={{ padding: 22 }}>
+          <h3 style={{ margin: "0 0 12px" }}>14 × 14 Syllabus Confusion Matrix (Out-of-Fold CV)</h3>
+          <div style={{ overflowX: "auto" }}>
+            <table style={{ borderCollapse: "collapse", fontSize: 11.5, width: "100%" }}>
+              <thead>
+                <tr>
+                  <th style={{ padding: 6, textAlign: "left" }}>True \ Pred</th>
+                  {classes.map((c) => (
+                    <th key={c} style={{ padding: 6, textAlign: "center" }}>{c}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {cm.map((row, rIdx) => (
+                  <tr key={classes[rIdx]}>
+                    <td style={{ padding: 6, fontWeight: 700 }}>{classes[rIdx]}</td>
+                    {row.map((val, cIdx) => {
+                      const intensity = val / maxCell;
+                      const isDiag = rIdx === cIdx;
+                      const bg = isDiag
+                        ? `rgba(16, 185, 129, ${0.12 + intensity * 0.72})`
+                        : val > 0
+                        ? `rgba(239, 68, 68, ${0.12 + intensity * 0.5})`
+                        : "rgba(255,255,255,0.45)";
+                      return (
+                        <td
+                          key={cIdx}
+                          style={{
+                            padding: 6,
+                            textAlign: "center",
+                            background: bg,
+                            border: "1px solid rgba(148,163,184,0.22)",
+                            fontWeight: isDiag ? 700 : 400,
+                          }}
+                        >
+                          {val}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

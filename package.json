@@ -1,0 +1,43 @@
+{
+  "name": "gate-exam-portal-application",
+  "version": "1.0.0",
+  "description": "GATE 2027 CS & GA Official CBT Exam Center Simulator, 25-Year Paper Archive & ML Syllabus Predictor (MERN + Electron + Vite)",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "extract:syllabus": "python3 ml_engine/extract_syllabus.py",
+    "extract:papers": "node scripts/extract_papers.mjs",
+    "parse:papers": "python3 ml_engine/parse_questions.py",
+    "train:ml": "python3 ml_engine/train_model.py",
+    "pipeline": "npm run extract:syllabus && npm run extract:papers -- --skip-existing && npm run parse:papers && npm run train:ml",
+    "dev:server": "node server/index.js",
+    "dev:client": "vite --config client/vite.config.mjs",
+    "dev": "concurrently -n API,UI -c cyan,magenta \"npm run dev:server\" \"npm run dev:client\"",
+    "build": "vite build --config client/vite.config.mjs",
+    "dev:electron": "concurrently -k -n API,UI,APP \"npm run dev:server\" \"npm run dev:client\" \"wait-on http://localhost:5173 http://localhost:4000/api/health && electron .\"",
+    "start:electron": "npm run build && electron ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YashGajjar7017/Gate-Exam-Portal-Application.git"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "katex": "^0.16.11",
+    "lucide-react": "^0.468.0",
+    "mongodb-memory-server": "^10.1.4",
+    "mongoose": "^8.9.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tesseract.js": "^5.1.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "electron": "^31.7.7",
+    "vite": "^5.4.11",
+    "wait-on": "^8.0.1"
+  }
+}

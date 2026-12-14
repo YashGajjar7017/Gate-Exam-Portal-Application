@@ -1,0 +1,170 @@
+[
+  {
+    "paperId": "2007_CS",
+    "file": "2007_CS.pdf",
+    "pages": 21,
+    "method": "tesseract-ocr",
+    "chars": 29692
+  },
+  {
+    "paperId": "2008_CS",
+    "file": "2008_CS.pdf",
+    "pages": 18,
+    "method": "tesseract-ocr",
+    "chars": 30967
+  },
+  {
+    "paperId": "2009_CS",
+    "file": "2009_CS.pdf",
+    "pages": 14,
+    "method": "tesseract-ocr",
+    "chars": 25067
+  },
+  {
+    "paperId": "2010_CS",
+    "file": "2010_CS.pdf",
+    "pages": 23,
+    "method": "tesseract-ocr",
+    "chars": 22832
+  },
+  {
+    "paperId": "2011_CS",
+    "file": "2011_CS.pdf",
+    "pages": 17,
+    "method": "tesseract-ocr",
+    "chars": 29562
+  },
+  {
+    "paperId": "2012_CS",
+    "file": "2012_CS.pdf",
+    "pages": 19,
+    "method": "cached",
+    "chars": 45160
+  },
+  {
+    "paperId": "2013_CS",
+    "file": "2013_CS.pdf",
+    "pages": 60,
+    "method": "cached",
+    "chars": 163796
+  },
+  {
+    "paperId": "2014_CS",
+    "file": "2014_CS.pdf",
+    "pages": 67,
+    "method": "cached",
+    "chars": 163019
+  },
+  {
+    "paperId": "2015_CS",
+    "file": "2015_CS.pdf",
+    "pages": 79,
+    "method": "hybrid-ocr+pdftotext",
+    "chars": 97166
+  },
+  {
+    "paperId": "2016_CS",
+    "file": "2016_CS.pdf",
+    "pages": 45,
+    "method": "cached",
+    "chars": 67163
+  },
+  {
+    "paperId": "2017_CS1",
+    "file": "2017_CS1.pdf",
+    "pages": 27,
+    "method": "hybrid-ocr+pdftotext",
+    "chars": 29836
+  },
+  {
+    "paperId": "2017_CS2",
+    "file": "2017_CS2.pdf",
+    "pages": 27,
+    "method": "hybrid-ocr+pdftotext",
+    "chars": 30876
+  },
+  {
+    "paperId": "2018_CS",
+    "file": "2018_CS.pdf",
+    "pages": 26,
+    "method": "cached",
+    "chars": 48212
+  },
+  {
+    "paperId": "2019_CS",
+    "file": "2019_CS.pdf",
+    "pages": 19,
+    "method": "tesseract-ocr",
+    "chars": 21962
+  },
+  {
+    "paperId": "2020_CS",
+    "file": "2020_CS.pdf",
+    "pages": 18,
+    "method": "hybrid-ocr+pdftotext",
+    "chars": 33344
+  },
+  {
+    "paperId": "2021_CS",
+    "file": "2021_CS.pdf",
+    "pages": 91,
+    "method": "tesseract-ocr",
+    "chars": 70639
+  },
+  {
+    "paperId": "2022_CS",
+    "file": "2022_CS.pdf",
+    "pages": 41,
+    "method": "cached",
+    "chars": 40373
+  },
+  {
+    "paperId": "2023_CS",
+    "file": "2023_CS.pdf",
+    "pages": 69,
+    "method": "cached",
+    "chars": 55131
+  },
+  {
+    "paperId": "2024_CS1",
+    "file": "2024_CS1.pdf",
+    "pages": 36,
+    "method": "cached",
+    "chars": 41679
+  },
+  {
+    "paperId": "2024_CS2",
+    "file": "2024_CS2.pdf",
+    "pages": 40,
+    "method": "cached",
+    "chars": 45547
+  },
+  {
+    "paperId": "2025_CS1",
+    "file": "2025_CS1.pdf",
+    "pages": 64,
+    "method": "cached",
+    "chars": 47647
+  },
+  {
+    "paperId": "2025_CS2",
+    "file": "2025_CS2.pdf",
+    "pages": 48,
+    "method": "cached",
+    "chars": 43407
+  },
+  {
+    "paperId": "2026_CS1",
+    "file": "2026_CS1.pdf",
+    "pages": 46,
+    "method": "cached",
+    "chars": 52671
+  },
+  {
+    "paperId": "2026_CS2",
+    "file": "2026_CS2.pdf",
+    "pages": 42,
+    "method": "cached",
+    "chars": 45283
+  }
+]
