@@ -1,2 +1,3 @@
 node_modules/
 .envdist_exe/
+dist_exe/
