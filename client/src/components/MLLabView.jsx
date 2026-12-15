@@ -129,6 +129,48 @@ export default function MLLabView({ activeField = "CS", fieldName = "Computer Sc
       {/* Interactive SVG Blueprint Chart + Score/AIR Rank Predictor */}
       <AnalyticsCharts blueprint={mlMetrics?.blueprint2027 || []} />
 
+      {/* Multi-Algorithm Benchmark Leaderboard */}
+      {mlMetrics?.algorithmBenchmarks?.length > 0 && (
+        <div className="glass-card prism-edge" style={{ padding: 22 }}>
+          <h3 style={{ margin: "0 0 6px", display: "flex", alignItems: "center", gap: 8 }}>
+            <Brain size={18} color="#6366f1" />
+            Multi-Algorithm 5-Fold Cross-Validation Leaderboard ({activeField})
+          </h3>
+          <p style={{ margin: "0 0 12px", fontSize: 13 }} className="prism-muted">
+            Long-run benchmark comparing 5 distinct ML architectures + Stacked Meta-Ensemble on the same stratified folds.
+          </p>
+          <div className="prism-table-wrap">
+            <table className="prism-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>ML Algorithm</th>
+                  <th>5-Fold CV Accuracy</th>
+                  <th>Macro-F1 Score</th>
+                  <th>Training Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                {mlMetrics.algorithmBenchmarks.map((b, i) => (
+                  <tr key={b.algorithm}>
+                    <td><strong>#{i + 1}</strong></td>
+                    <td>
+                      <strong>{b.algorithm}</strong>
+                      {i === 0 && (
+                        <span className="prism-tag green" style={{ marginLeft: 8 }}>Best</span>
+                      )}
+                    </td>
+                    <td><strong>{(b.accuracy * 100).toFixed(2)}%</strong></td>
+                    <td>{(b.macroF1 * 100).toFixed(2)}%</td>
+                    <td>{b.cvSeconds}s</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
       {/* Live Syllabus Boundary & Topic Classifier */}
       <div className="glass-card prism-edge" style={{ padding: 24 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>

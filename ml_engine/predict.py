@@ -35,6 +35,8 @@ def predict_text(text: str):
     nb_log_prob = np.array(artifacts["nbLogProb"], dtype=np.float64)
     lr_W = np.array(artifacts["lrW"], dtype=np.float64)
     lr_b = np.array(artifacts["lrB"], dtype=np.float64)
+    svm_W = np.array(artifacts.get("svmW", artifacts["lrW"]), dtype=np.float64)
+    svm_b = np.array(artifacts.get("svmB", artifacts["lrB"]), dtype=np.float64)
     centroids = np.array(artifacts["centroids"], dtype=np.float64)
 
     nb_logits = (X @ nb_log_prob.T + nb_log_prior)[0]
@@ -47,13 +49,18 @@ def predict_text(text: str):
     lr_p = np.exp(lr_logits)
     lr_p /= lr_p.sum()
 
+    svm_logits = ((X @ svm_W.T + svm_b) * 2.5)[0]
+    svm_logits -= svm_logits.max()
+    svm_p = np.exp(svm_logits)
+    svm_p /= svm_p.sum()
+
     cos_sim = (X @ centroids.T)[0]
     cos_logits = cos_sim * 10.0
     cos_logits -= cos_logits.max()
     cos_p = np.exp(cos_logits)
     cos_p /= cos_p.sum()
 
-    probs = 0.25 * nb_p + 0.55 * lr_p + 0.20 * cos_p
+    probs = 0.16 * nb_p + 0.38 * lr_p + 0.30 * svm_p + 0.16 * cos_p
     order = np.argsort(-probs)
     top_idx = int(order[0])
     max_cos = float(cos_sim.max())

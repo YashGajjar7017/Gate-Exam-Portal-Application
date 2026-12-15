@@ -7,6 +7,7 @@ import {
   Home,
   MonitorPlay,
   Moon,
+  Settings,
   ShieldCheck,
   Sun,
   Zap,
@@ -19,6 +20,8 @@ import MLLabView from "./components/MLLabView";
 import VaultAndBlitzView from "./components/VaultAndBlitzView";
 import StudyCalendarView from "./components/StudyCalendarView";
 import ExamCenterView from "./components/ExamCenterView";
+import FieldDropdown from "./components/FieldDropdown";
+import ContentSettingsModal from "./components/ContentSettingsModal";
 import "./styles/glassPrism.css";
 
 function formatShortClock(sec) {
@@ -54,6 +57,7 @@ export default function App() {
   const [history, setHistory] = useState([]);
   const [activeAttempt, setActiveAttempt] = useState(null);
   const [loadingExam, setLoadingExam] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
   // Study Session Clock & Calendar state
@@ -191,6 +195,11 @@ export default function App() {
     await api.saveProgress({ candidateName }).catch(() => {});
   };
 
+  const handleSaveContentSettings = async (payload) => {
+    const res = await api.saveProgress(payload);
+    if (res.progress) setProgress(res.progress);
+  };
+
   const handleToggleBookmark = (q) => {
     setBookmarks((prev) =>
       prev.some((b) => b.qid === q.qid)
@@ -260,23 +269,11 @@ export default function App() {
       <header className="prism-static-bar no-print">
         <div className="prism-brand">
           <div className="prism-brand-badge">{activeField}</div>
-          <select
-            className="prism-select"
-            style={{ width: "auto", maxWidth: 210, padding: "6px 10px", fontSize: 12.5, fontWeight: 700 }}
-            value={activeField}
-            onChange={(e) => handleFieldChange(e.target.value)}
-            title="Switch GATE Exam Field / Branch"
-          >
-            {fieldsList.length > 0 ? (
-              fieldsList.map((f) => (
-                <option key={f.field} value={f.field}>
-                  {f.field} — {f.fieldName} ({f.papers})
-                </option>
-              ))
-            ) : (
-              <option value={activeField}>{activeField} — GATE 2027</option>
-            )}
-          </select>
+          <FieldDropdown
+            activeField={activeField}
+            fieldsList={fieldsList}
+            onSelect={handleFieldChange}
+          />
         </div>
 
         <nav className="prism-nav-pills">
@@ -309,6 +306,14 @@ export default function App() {
           >
             <Clock size={13} />
             {formatShortClock(elapsedSeconds)}
+          </button>
+
+          <button
+            className="prism-theme-btn"
+            onClick={() => setShowSettings(true)}
+            title="Content & Study Settings"
+          >
+            <Settings size={15} />
           </button>
 
           <button
@@ -380,6 +385,7 @@ export default function App() {
             field={activeField}
             fieldName={activeFieldName}
             papers={papers}
+            contentSettings={progress?.contentSettings}
             bookmarks={bookmarks}
             onToggleBookmark={handleToggleBookmark}
             onStartExam={handleStartExam}
@@ -416,6 +422,14 @@ export default function App() {
           />
         )}
       </main>
+
+      {showSettings && (
+        <ContentSettingsModal
+          progress={progress}
+          onSave={handleSaveContentSettings}
+          onClose={() => setShowSettings(false)}
+        />
+      )}
     </div>
   );
 }

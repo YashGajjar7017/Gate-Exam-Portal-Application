@@ -207,6 +207,30 @@ app.get("/api/papers/:paperId", async (req, res) => {
   res.json({ paper, questions, rawText });
 });
 
+// Serve original unmodified PDF for any field & paperId
+app.get("/api/papers/:paperId/pdf", async (req, res) => {
+  const field = String(req.query.field || "CS").replace(/[^a-zA-Z0-9_-]/g, "");
+  const paperId = String(req.params.paperId || "").replace(/[^a-zA-Z0-9_-]/g, "");
+  const paperDoc = await Paper.findOne({ field, paperId }).lean();
+  const candidates = [
+    paperDoc?.fileName ? path.join(ROOT_DIR, "Gate_Papers_Download", field, paperDoc.fileName) : null,
+    path.join(ROOT_DIR, "Gate_Papers_Download", field, `${paperId}.pdf`),
+    path.join(ROOT_DIR, "Gate_Papers_Download", "CS", `${paperId}.pdf`),
+  ].filter(Boolean);
+
+  for (const p of candidates) {
+    try {
+      await fs.access(p);
+      res.setHeader("Content-Type", "application/pdf");
+      res.setHeader("Content-Disposition", "inline");
+      return res.sendFile(p);
+    } catch {
+      // try next
+    }
+  }
+  return res.status(404).json({ error: "Original PDF not found" });
+});
+
 // Interactive Split-Pane Solver Assistant: Evaluate user response & reveal solution/guidance
 app.post("/api/questions/solve-assist", async (req, res) => {
   const { qid, userResponse, stem, options, syllabusCode, syllabusTitle, qType, marks, answer, explanation } =
@@ -308,6 +332,10 @@ app.get("/api/ml/metrics", async (req, res) => {
             confusionMatrix: [],
           },
     marksModel: csSingle?.marksModel || null,
+    algorithmBenchmarks:
+      field === "CS"
+        ? csSingle?.algorithmBenchmarks || mlMulti?.csAlgorithmBenchmarks || []
+        : fMeta?.algorithmBenchmarks || mlMulti?.branchClassifier?.algorithmBenchmarks || [],
     branchClassifier: mlMulti?.branchClassifier || null,
     pattern: fMeta?.pattern || null,
     yearlyMarks: csSingle?.yearlyMarks || {},
@@ -456,13 +484,14 @@ app.get("/api/progress", async (_req, res) => {
 });
 
 app.post("/api/progress", async (req, res) => {
-  const { candidateName, selectedField, completedSteps, completedTopics, dailyGoalHours } = req.body || {};
+  const { candidateName, selectedField, completedSteps, completedTopics, dailyGoalHours, contentSettings } = req.body || {};
   const update = {};
   if (candidateName !== undefined) update.candidateName = candidateName;
   if (selectedField !== undefined) update.selectedField = String(selectedField).toUpperCase();
   if (Array.isArray(completedSteps)) update.completedSteps = completedSteps;
   if (Array.isArray(completedTopics)) update.completedTopics = completedTopics;
   if (typeof dailyGoalHours === "number") update.dailyGoalHours = dailyGoalHours;
+  if (contentSettings && typeof contentSettings === "object") update.contentSettings = contentSettings;
 
   const progress = await PrepProgress.findOneAndUpdate(
     { profileId: "default" },

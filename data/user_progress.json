@@ -1,0 +1,44 @@
+{
+  "attempts": [],
+  "progress": {
+    "_id": "6b208c8a97eef4f05e11cde3",
+    "profileId": "default",
+    "__v": 0,
+    "candidateName": "John Smith",
+    "completedSteps": [],
+    "completedTopics": [],
+    "contentSettings": {
+      "strictSyllabusOnly": true,
+      "defaultPaperView": "pdf-omr",
+      "defaultMockSize": 65,
+      "targetScore": 68,
+      "preferredTypes": [
+        "MCQ",
+        "MSQ",
+        "NAT"
+      ],
+      "showConfidenceBadges": true,
+      "paperFontSize": 15
+    },
+    "createdAt": "2026-12-15T00:40:42.366Z",
+    "dailyGoalHours": 4,
+    "selectedField": "CS",
+    "targetYear": 2027,
+    "updatedAt": "2026-12-15T00:40:42.366Z"
+  },
+  "sessions": [
+    {
+      "_id": "6b208c8b2f1ca63369a7f49f",
+      "sessionId": "SESS-3F376DEC",
+      "dateKey": "2026-12-15",
+      "field": "CS",
+      "startedAt": "2026-12-15T00:40:43.925Z",
+      "endedAt": "2026-12-15T00:46:41.431Z",
+      "durationSeconds": 358,
+      "status": "closed",
+      "createdAt": "2026-12-15T00:40:43.928Z",
+      "updatedAt": "2026-12-15T00:46:41.431Z",
+      "__v": 0
+    }
+  ]
+}

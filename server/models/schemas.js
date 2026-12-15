@@ -105,6 +105,18 @@ const PrepProgressSchema = new mongoose.Schema(
     completedSteps: { type: [String], default: [] },
     completedTopics: { type: [String], default: [] },
     dailyGoalHours: { type: Number, default: 4 },
+    contentSettings: {
+      type: mongoose.Schema.Types.Mixed,
+      default: {
+        strictSyllabusOnly: true,
+        defaultPaperView: "pdf-omr",
+        defaultMockSize: 65,
+        targetScore: 68,
+        preferredTypes: ["MCQ", "MSQ", "NAT"],
+        showConfidenceBadges: true,
+        paperFontSize: 15,
+      },
+    },
   },
   { timestamps: true }
 );
