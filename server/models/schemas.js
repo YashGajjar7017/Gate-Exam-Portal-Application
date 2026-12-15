@@ -57,6 +57,7 @@ const QuestionSchema = new mongoose.Schema(
     stem: { type: String, required: true },
     options: { type: Map, of: String, default: {} },
     answer: { type: String, default: null },
+    keySource: { type: String, default: null },
     explanation: { type: String, default: null },
     syllabusCode: { type: String, index: true },
     syllabusTitle: String,
@@ -134,9 +135,25 @@ const StudySessionSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+const LicenseStateSchema = new mongoose.Schema(
+  {
+    profileId: { type: String, required: true, unique: true, default: "default" },
+    serverUrl: String,
+    licenseKeyMasked: String,
+    verified: { type: Boolean, default: false },
+    statusText: { type: String, default: "Not Verified" },
+    credits: { type: Number, default: 0 },
+    plan: { type: String, default: "Standard" },
+    lastVerifiedAt: Date,
+    lastResponse: { type: mongoose.Schema.Types.Mixed, default: null },
+  },
+  { timestamps: true }
+);
+
 export const SyllabusSection = mongoose.model("SyllabusSection", SyllabusSectionSchema);
 export const Paper = mongoose.model("Paper", PaperSchema);
 export const Question = mongoose.model("Question", QuestionSchema);
 export const ExamAttempt = mongoose.model("ExamAttempt", ExamAttemptSchema);
 export const PrepProgress = mongoose.model("PrepProgress", PrepProgressSchema);
 export const StudySession = mongoose.model("StudySession", StudySessionSchema);
+export const LicenseState = mongoose.model("LicenseState", LicenseStateSchema);

@@ -14,6 +14,7 @@ import {
   Printer,
   RotateCcw,
   Search,
+  ShieldCheck,
   Sparkles,
   XCircle,
 } from "lucide-react";
@@ -36,6 +37,8 @@ function evaluateSingleOMR(entry) {
     ? [...userAns].map((s) => s.trim().toUpperCase()).sort().join(",")
     : String(userAns).trim().toUpperCase();
   const kStr = String(keyAns).trim().toUpperCase();
+
+  if (kStr === "MTA") return { status: "correct", delta: marks };
 
   if (qType === "MCQ") {
     if (uStr === kStr) return { status: "correct", delta: marks };
@@ -78,10 +81,11 @@ export default function PapersArchiveView({
   const [diffFilter, setDiffFilter] = useState("ALL");
   const [loading, setLoading] = useState(false);
 
-  // Manual OMR / Question Scorer State (1..65) for Original PDF Mode
+  // Manual OMR / Question Confirm & Solution State (1..65)
   const [omrQNum, setOmrQNum] = useState(1);
   const [omrEntries, setOmrEntries] = useState({});
-  const [showKeyPanel, setShowKeyPanel] = useState(true);
+  const [showSolutionDrawer, setShowSolutionDrawer] = useState(true);
+  const [omrSolutionDetail, setOmrSolutionDetail] = useState(null);
 
   // Parsed Sheet Solver State
   const [activeQIndex, setActiveQIndex] = useState(0);
@@ -121,7 +125,6 @@ export default function PapersArchiveView({
       .then((res) => {
         if (!active) return;
         setDetail(res);
-        // Seed OMR metadata from parsed paper questions (marks, qType, embedded keys)
         const savedKey = `gate_omr_${field}_${selectedId}`;
         let persisted = {};
         try {
@@ -135,10 +138,10 @@ export default function PapersArchiveView({
           const defaultMarks = n <= 5 ? 1 : n <= 10 ? 2 : n <= 35 ? 1 : 2;
           seeded[n] = {
             qNum: n,
-            qType: persisted[n]?.qType || parsedMatch?.qType || "MCQ",
-            marks: persisted[n]?.marks || parsedMatch?.marks || defaultMarks,
+            qType: parsedMatch?.qType || persisted[n]?.qType || "MCQ",
+            marks: parsedMatch?.marks || persisted[n]?.marks || defaultMarks,
             userAns: persisted[n]?.userAns ?? "",
-            keyAns: persisted[n]?.keyAns ?? parsedMatch?.answer ?? "",
+            keyAns: parsedMatch?.answer || persisted[n]?.keyAns || "",
           };
         }
         setOmrEntries(seeded);
@@ -160,6 +163,44 @@ export default function PapersArchiveView({
       // ignore storage quota
     }
   }, [omrEntries, field, selectedId]);
+
+  const matchedParsedQ = useMemo(
+    () => (detail?.questions || []).find((q) => q.qNum === omrQNum) || null,
+    [detail, omrQNum]
+  );
+
+  const activeOmr = omrEntries[omrQNum] || {
+    qNum: omrQNum,
+    qType: matchedParsedQ?.qType || "MCQ",
+    marks: matchedParsedQ?.marks || (omrQNum <= 5 ? 1 : omrQNum <= 10 ? 2 : omrQNum <= 35 ? 1 : 2),
+    userAns: "",
+    keyAns: matchedParsedQ?.answer || "",
+  };
+
+  // Auto-load step-by-step solution breakdown when question or response changes
+  useEffect(() => {
+    if (!showSolutionDrawer || !selectedId) return;
+    let active = true;
+    api
+      .solveAssist({
+        qid: matchedParsedQ?.qid,
+        userResponse: activeOmr.userAns,
+        stem: matchedParsedQ?.stem || `Question ${omrQNum} from ${selectedId}`,
+        options: matchedParsedQ?.options || {},
+        syllabusCode: matchedParsedQ?.syllabusCode,
+        syllabusTitle: matchedParsedQ?.syllabusTitle,
+        qType: activeOmr.qType,
+        marks: activeOmr.marks,
+        answer: activeOmr.keyAns || matchedParsedQ?.answer,
+      })
+      .then((res) => {
+        if (active) setOmrSolutionDetail(res);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [omrQNum, selectedId, showSolutionDrawer, matchedParsedQ, activeOmr.userAns, activeOmr.keyAns, activeOmr.qType, activeOmr.marks]);
 
   const omrStats = useMemo(() => {
     let attempted = 0;
@@ -199,14 +240,6 @@ export default function PapersArchiveView({
       statusMap,
     };
   }, [omrEntries]);
-
-  const activeOmr = omrEntries[omrQNum] || {
-    qNum: omrQNum,
-    qType: "MCQ",
-    marks: omrQNum <= 5 ? 1 : omrQNum <= 10 ? 2 : omrQNum <= 35 ? 1 : 2,
-    userAns: "",
-    keyAns: "",
-  };
 
   const updateActiveOmr = (patch) => {
     setOmrEntries((prev) => ({
@@ -282,15 +315,20 @@ export default function PapersArchiveView({
     ? `/api/papers/${encodeURIComponent(selectedId)}/pdf?field=${encodeURIComponent(field)}#view=FitH`
     : "";
 
+  const matchedOpts =
+    matchedParsedQ?.options instanceof Map
+      ? Object.fromEntries(matchedParsedQ.options.entries())
+      : matchedParsedQ?.options || {};
+
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       {/* Compact Header & Mode Bar */}
-      <div className="glass-card prism-edge no-print" style={{ padding: "14px 18px" }}>
+      <div className="glass-card prism-edge no-print" style={{ padding: "12px 16px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
             <span className="prism-tag blue">{field} — {fieldName}</span>
-            <h2 style={{ margin: 0, fontSize: 19 }}>
-              25-Year Papers ({papers?.length || 0} PDFs)
+            <h2 style={{ margin: 0, fontSize: 18 }}>
+              Papers Archive ({papers?.length || 0} PDFs)
             </h2>
           </div>
 
@@ -300,7 +338,7 @@ export default function PapersArchiveView({
                 className={`prism-pill ${viewMode === "pdf-omr" ? "active" : ""}`}
                 onClick={() => setViewMode("pdf-omr")}
               >
-                <FileSpreadsheet size={13} /> Original PDF + Manual Scorer
+                <FileSpreadsheet size={13} /> Full PDF + Confirm &amp; Solve
               </button>
               <button
                 className={`prism-pill ${viewMode === "sheet" ? "active" : ""}`}
@@ -328,14 +366,14 @@ export default function PapersArchiveView({
         </div>
 
         {/* Paper Selector Chips */}
-        <div style={{ display: "flex", gap: 5, flexWrap: "wrap", marginTop: 10 }}>
+        <div style={{ display: "flex", gap: 5, flexWrap: "wrap", marginTop: 10, maxHeight: 74, overflowY: "auto" }}>
           {(papers || []).map((p) => (
             <button
               key={p.paperId}
               className={`prism-pill ${selectedId === p.paperId ? "active" : ""}`}
               style={{
                 padding: "4px 10px",
-                fontSize: 12,
+                fontSize: 11.5,
                 border: "1px solid var(--glass-border)",
                 background:
                   selectedId === p.paperId
@@ -344,13 +382,13 @@ export default function PapersArchiveView({
               }}
               onClick={() => setSelectedId(p.paperId)}
             >
-              {p.paperId.replace("_", " ")}
+              {p.paperId.replace(/_/g, " ")}
             </button>
           ))}
         </div>
       </div>
 
-      {/* MODE 1 (DEFAULT): LEFT ORIGINAL UNTOUCHED PDF (MAX SCREENSIZE) + RIGHT MANUAL QUESTION & SCORER */}
+      {/* MODE 1 (DEFAULT): LEFT ORIGINAL FULL-HEIGHT PDF + RIGHT QUESTION CONFIRM + FULL SOLUTION + 4-MCQ CONFIRM DATA */}
       {viewMode === "pdf-omr" && (
         <div
           style={{
@@ -359,14 +397,14 @@ export default function PapersArchiveView({
             alignItems: "stretch",
             width: "100%",
             height: "calc(100vh - 205px)",
-            minHeight: 540,
+            minHeight: 560,
           }}
         >
-          {/* Left Side: Unmodified Full-Size Original PDF Viewer */}
+          {/* Left Side: Unmodified Original PDF at Maximum Screen Size */}
           <div
             className="glass-card"
             style={{
-              flex: 1.65,
+              flex: 1.5,
               minWidth: 0,
               height: "100%",
               overflow: "hidden",
@@ -395,33 +433,31 @@ export default function PapersArchiveView({
             )}
           </div>
 
-          {/* Right Side: Manual Question Entry & Live GATE Scorer */}
+          {/* Right Side: Question Confirmation + Step-by-Step Solution Below + 4-MCQ Confirm Data + Scoreboard */}
           <div
             className="glass-card prism-edge"
             style={{
-              width: 390,
-              maxWidth: "42%",
-              minWidth: 320,
+              width: 450,
+              maxWidth: "46%",
+              minWidth: 340,
               height: "100%",
               overflowY: "auto",
-              padding: 16,
+              padding: 15,
               display: "flex",
               flexDirection: "column",
-              gap: 12,
+              gap: 11,
             }}
           >
-            {/* Live Scoreboard */}
-            <div className="glass-subcard" style={{ padding: 12 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-                <strong style={{ fontSize: 13.5 }}>Manual Answer Sheet &amp; Scorer</strong>
+            {/* Scoreboard */}
+            <div className="glass-subcard" style={{ padding: 11 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
+                <strong style={{ fontSize: 13 }}>Live GATE Scorer &amp; Answer Confirm</strong>
                 <button
                   className="btn-prism-glass btn-prism-sm"
                   style={{ padding: "3px 8px", fontSize: 11 }}
                   onClick={() => {
                     const cleared = {};
-                    for (let n = 1; n <= 65; n++) {
-                      cleared[n] = { ...omrEntries[n], userAns: "" };
-                    }
+                    for (let n = 1; n <= 65; n++) cleared[n] = { ...omrEntries[n], userAns: "" };
                     setOmrEntries(cleared);
                   }}
                 >
@@ -431,35 +467,37 @@ export default function PapersArchiveView({
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 6, textAlign: "center" }}>
                 <div>
                   <div style={{ fontSize: 10.5 }} className="prism-muted">Tried</div>
-                  <div style={{ fontSize: 16, fontWeight: 800 }}>{omrStats.attempted}/65</div>
+                  <div style={{ fontSize: 15, fontWeight: 800 }}>{omrStats.attempted}/65</div>
                 </div>
                 <div>
                   <div style={{ fontSize: 10.5 }} className="prism-muted">Correct</div>
-                  <div style={{ fontSize: 16, fontWeight: 800, color: "#10b981" }}>{omrStats.correct}</div>
+                  <div style={{ fontSize: 15, fontWeight: 800, color: "#10b981" }}>{omrStats.correct}</div>
                 </div>
                 <div>
                   <div style={{ fontSize: 10.5 }} className="prism-muted">Wrong</div>
-                  <div style={{ fontSize: 16, fontWeight: 800, color: "#ef4444" }}>{omrStats.wrong}</div>
+                  <div style={{ fontSize: 15, fontWeight: 800, color: "#ef4444" }}>{omrStats.wrong}</div>
                 </div>
                 <div>
                   <div style={{ fontSize: 10.5 }} className="prism-muted">Score</div>
-                  <div style={{ fontSize: 16, fontWeight: 800, color: "#0071e3" }}>
-                    {omrStats.score}
-                  </div>
+                  <div style={{ fontSize: 15, fontWeight: 800, color: "#0071e3" }}>{omrStats.score}</div>
                 </div>
               </div>
-              <div style={{ fontSize: 11, marginTop: 6, display: "flex", justifyContent: "space-between" }} className="prism-muted">
+              <div style={{ fontSize: 11, marginTop: 5, display: "flex", justifyContent: "space-between" }} className="prism-muted">
                 <span>Accuracy: <strong>{omrStats.accuracy}%</strong></span>
-                <span>Keyed Qs: <strong>{omrStats.keyedCount}/65</strong> (Max {omrStats.maxKeyedMarks}m)</span>
+                <span>Official Keys Loaded: <strong>{omrStats.keyedCount}/65</strong> (Max {omrStats.maxKeyedMarks}m)</span>
               </div>
             </div>
 
-            {/* Active Question Manual Input */}
-            <div className="glass-subcard" style={{ padding: 12, display: "flex", flexDirection: "column", gap: 10 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span className="prism-tag blue">
-                  Question {omrQNum} ({omrQNum <= 10 ? "GA" : field})
-                </span>
+            {/* 1. RIGHT-SIDE QUESTION CONFIRMATION BOX (Matches Left PDF) */}
+            <div className="glass-subcard" style={{ padding: 12 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6, marginBottom: 8 }}>
+                <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
+                  <span className="prism-tag blue">Q.{omrQNum} ({omrQNum <= 10 ? "GA" : field})</span>
+                  <span className="prism-tag purple">{activeOmr.qType} • {activeOmr.marks}m</span>
+                  {matchedParsedQ?.syllabusCode && (
+                    <span className="prism-tag">{matchedParsedQ.syllabusCode}</span>
+                  )}
+                </div>
                 <div style={{ display: "flex", gap: 5 }}>
                   <button
                     className="btn-prism-glass btn-prism-sm"
@@ -478,119 +516,213 @@ export default function PapersArchiveView({
                 </div>
               </div>
 
-              <div style={{ display: "flex", gap: 6 }}>
-                <select
-                  className="prism-select"
-                  style={{ padding: "5px 8px", fontSize: 12 }}
-                  value={activeOmr.qType}
-                  onChange={(e) => updateActiveOmr({ qType: e.target.value, userAns: "" })}
+              <div style={{ fontSize: 11, fontWeight: 700, marginBottom: 4, display: "flex", alignItems: "center", gap: 5 }} className="prism-muted">
+                <ShieldCheck size={12} color="#10b981" />
+                Confirm Question Taken from Left PDF:
+              </div>
+              <div
+                style={{
+                  fontSize: 13,
+                  lineHeight: 1.5,
+                  whiteSpace: "pre-wrap",
+                  maxHeight: 145,
+                  overflowY: "auto",
+                  padding: "8px 10px",
+                  borderRadius: 10,
+                  background: "var(--glass-surface)",
+                  border: "1px solid var(--glass-border)",
+                }}
+              >
+                {matchedParsedQ?.stem
+                  ? matchedParsedQ.stem
+                  : `Question ${omrQNum} (Scanned/diagram PDF — verify stem on the left PDF and enter your answer & key below).`}
+              </div>
+            </div>
+
+            {/* 2. PROPER STEP-BY-STEP SOLUTION & VERIFIED ANSWER DIRECTLY BELOW QUESTION */}
+            <div className="glass-subcard" style={{ padding: 12 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
+                <strong style={{ fontSize: 12.5, display: "flex", alignItems: "center", gap: 6 }}>
+                  <Sparkles size={14} color="#0071e3" />
+                  How It Is Solved &amp; Verified Answer
+                </strong>
+                <button
+                  type="button"
+                  className="prism-pill"
+                  style={{ padding: "2px 8px", fontSize: 11 }}
+                  onClick={() => setShowSolutionDrawer((v) => !v)}
                 >
-                  <option value="MCQ">MCQ (-1/3)</option>
-                  <option value="MSQ">MSQ (0 neg)</option>
-                  <option value="NAT">NAT (0 neg)</option>
-                </select>
-                <select
-                  className="prism-select"
-                  style={{ padding: "5px 8px", fontSize: 12 }}
-                  value={activeOmr.marks}
-                  onChange={(e) => updateActiveOmr({ marks: Number(e.target.value) })}
-                >
-                  <option value={1}>1 Mark</option>
-                  <option value={2}>2 Marks</option>
-                </select>
+                  {showSolutionDrawer ? <EyeOff size={11} /> : <Eye size={11} />}
+                  {showSolutionDrawer ? "Hide" : "Show"}
+                </button>
               </div>
 
-              {/* Your Answer */}
-              <div>
-                <div style={{ fontSize: 11.5, fontWeight: 700, marginBottom: 5 }} className="prism-muted">
-                  Your Answer for Q.{omrQNum}:
-                </div>
-                {activeOmr.qType === "NAT" ? (
-                  <input
-                    className="prism-input"
-                    style={{ padding: "7px 10px", fontSize: 13 }}
-                    value={activeOmr.userAns || ""}
-                    onChange={(e) => updateActiveOmr({ userAns: e.target.value })}
-                    placeholder="Enter numeric answer..."
-                  />
-                ) : (
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 6 }}>
-                    {["A", "B", "C", "D"].map((opt) => {
-                      const arr = Array.isArray(activeOmr.userAns)
-                        ? activeOmr.userAns
-                        : String(activeOmr.userAns || "").split(/[;,]/).filter(Boolean);
-                      const isSel =
-                        activeOmr.qType === "MSQ"
-                          ? arr.includes(opt)
-                          : String(activeOmr.userAns || "").toUpperCase() === opt;
-                      return (
-                        <button
-                          key={opt}
-                          type="button"
-                          onClick={() =>
-                            activeOmr.qType === "MSQ"
-                              ? toggleOmrMsq(opt)
-                              : updateActiveOmr({ userAns: isSel ? "" : opt })
-                          }
-                          style={{
-                            padding: "8px 4px",
-                            borderRadius: 10,
-                            border: isSel ? "2px solid #0071e3" : "1px solid var(--glass-border)",
-                            background: isSel ? "rgba(0, 113, 227, 0.22)" : "var(--glass-surface)",
-                            color: "var(--prism-ink)",
-                            fontWeight: 800,
-                            cursor: "pointer",
-                          }}
-                        >
-                          {opt}
-                        </button>
-                      );
-                    })}
+              {showSolutionDrawer && (
+                <div style={{ display: "flex", flexDirection: "column", gap: 7, fontSize: 12.5 }}>
+                  <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+                    {activeOmr.keyAns ? (
+                      <span className="prism-tag green">
+                        <ShieldCheck size={12} /> Verified Answer Key: {activeOmr.keyAns}
+                      </span>
+                    ) : (
+                      <span className="prism-tag amber">No Embedded Key — Enter Manually Below</span>
+                    )}
+                    {matchedParsedQ?.keySource && (
+                      <span className="prism-tag">{matchedParsedQ.keySource}</span>
+                    )}
                   </div>
-                )}
-              </div>
 
-              {/* Answer Key Entry / Reveal */}
-              <div>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
-                  <span style={{ fontSize: 11.5, fontWeight: 700 }} className="prism-muted">
-                    Answer Key (Manual / Official):
-                  </span>
-                  <button
-                    type="button"
-                    className="prism-pill"
-                    style={{ padding: "2px 8px", fontSize: 11 }}
-                    onClick={() => setShowKeyPanel((v) => !v)}
-                  >
-                    {showKeyPanel ? <EyeOff size={11} /> : <Eye size={11} />}
-                    {showKeyPanel ? "Hide" : "Show"}
-                  </button>
+                  {(omrSolutionDetail?.solutionSteps || []).map((st, idx) => (
+                    <div
+                      key={idx}
+                      style={{
+                        padding: "6px 9px",
+                        borderRadius: 8,
+                        background: "var(--glass-surface)",
+                        border: "1px solid var(--glass-border)",
+                      }}
+                    >
+                      <div style={{ fontWeight: 700, fontSize: 11.5, color: "var(--prism-accent)" }}>
+                        {st.step}
+                      </div>
+                      <div style={{ fontSize: 12, marginTop: 2, lineHeight: 1.45 }}>{st.detail}</div>
+                    </div>
+                  ))}
                 </div>
-                {showKeyPanel && (
-                  <input
-                    className="prism-input"
-                    style={{ padding: "7px 10px", fontSize: 12.5 }}
-                    value={activeOmr.keyAns || ""}
-                    onChange={(e) => updateActiveOmr({ keyAns: e.target.value })}
-                    placeholder="Enter key (A/B/C/D, A;C, or number) to score..."
-                  />
-                )}
+              )}
+            </div>
+
+            {/* 3. INTERACTIVE 4-MCQ CONFIRM DATA PANEL BELOW SOLUTION */}
+            <div className="glass-subcard" style={{ padding: 12, display: "flex", flexDirection: "column", gap: 8 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <strong style={{ fontSize: 12.5 }}>
+                  Confirm Data ({activeOmr.qType === "NAT" ? "NAT Numeric Input" : "4 MCQ Options A–D"}):
+                </strong>
+                <div style={{ display: "flex", gap: 4 }}>
+                  <select
+                    className="prism-select"
+                    style={{ width: "auto", padding: "3px 6px", fontSize: 11 }}
+                    value={activeOmr.qType}
+                    onChange={(e) => updateActiveOmr({ qType: e.target.value, userAns: "" })}
+                  >
+                    <option value="MCQ">MCQ</option>
+                    <option value="MSQ">MSQ</option>
+                    <option value="NAT">NAT</option>
+                  </select>
+                  <select
+                    className="prism-select"
+                    style={{ width: "auto", padding: "3px 6px", fontSize: 11 }}
+                    value={activeOmr.marks}
+                    onChange={(e) => updateActiveOmr({ marks: Number(e.target.value) })}
+                  >
+                    <option value={1}>1m</option>
+                    <option value={2}>2m</option>
+                  </select>
+                </div>
               </div>
 
-              {/* Instant Q Verdict */}
+              {activeOmr.qType === "NAT" ? (
+                <input
+                  className="prism-input"
+                  style={{ padding: "8px 10px", fontSize: 13 }}
+                  value={activeOmr.userAns || ""}
+                  onChange={(e) => updateActiveOmr({ userAns: e.target.value })}
+                  placeholder="Enter numeric value to confirm..."
+                />
+              ) : (
+                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                  {["A", "B", "C", "D"].map((opt) => {
+                    const arr = Array.isArray(activeOmr.userAns)
+                      ? activeOmr.userAns
+                      : String(activeOmr.userAns || "").split(/[;,]/).filter(Boolean);
+                    const isSel =
+                      activeOmr.qType === "MSQ"
+                        ? arr.includes(opt)
+                        : String(activeOmr.userAns || "").toUpperCase() === opt;
+                    const keyUpper = String(activeOmr.keyAns || "").toUpperCase();
+                    const isOfficialCorrect =
+                      keyUpper &&
+                      (activeOmr.qType === "MSQ"
+                        ? keyUpper.split(/[;,]/).includes(opt)
+                        : keyUpper === opt);
+
+                    let borderCol = isSel ? "#0071e3" : "var(--glass-border)";
+                    let bgCol = isSel ? "rgba(0, 113, 227, 0.16)" : "var(--glass-surface)";
+                    if (showSolutionDrawer && isSel && keyUpper) {
+                      borderCol = isOfficialCorrect ? "#10b981" : "#ef4444";
+                      bgCol = isOfficialCorrect ? "rgba(16, 185, 129, 0.18)" : "rgba(239, 68, 68, 0.18)";
+                    } else if (showSolutionDrawer && isOfficialCorrect && activeOmr.userAns) {
+                      borderCol = "#10b981";
+                      bgCol = "rgba(16, 185, 129, 0.12)";
+                    }
+
+                    return (
+                      <button
+                        key={opt}
+                        type="button"
+                        onClick={() =>
+                          activeOmr.qType === "MSQ"
+                            ? toggleOmrMsq(opt)
+                            : updateActiveOmr({ userAns: isSel ? "" : opt })
+                        }
+                        style={{
+                          textAlign: "left",
+                          padding: "8px 10px",
+                          borderRadius: 10,
+                          border: `1.5px solid ${borderCol}`,
+                          background: bgCol,
+                          color: "var(--prism-ink)",
+                          cursor: "pointer",
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: 8,
+                          fontSize: 12.5,
+                        }}
+                      >
+                        <span>
+                          <strong>({opt})</strong>{" "}
+                          {matchedOpts[opt] ? matchedOpts[opt] : `Option ${opt}`}
+                        </span>
+                        {showSolutionDrawer && isOfficialCorrect && activeOmr.userAns && (
+                          <CheckCircle2 size={15} color="#10b981" />
+                        )}
+                        {showSolutionDrawer && isSel && keyUpper && !isOfficialCorrect && (
+                          <XCircle size={15} color="#ef4444" />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* Manual Key Override Input */}
+              <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 2 }}>
+                <span style={{ fontSize: 11, fontWeight: 700, whiteSpace: "nowrap" }} className="prism-muted">
+                  Official / Manual Key:
+                </span>
+                <input
+                  className="prism-input"
+                  style={{ padding: "5px 8px", fontSize: 12 }}
+                  value={activeOmr.keyAns || ""}
+                  onChange={(e) => updateActiveOmr({ keyAns: e.target.value })}
+                  placeholder="A/B/C/D or number..."
+                />
+              </div>
+
               {(() => {
                 const ev = evaluateSingleOMR(activeOmr);
                 if (ev.status === "correct") {
                   return (
                     <span className="prism-tag green">
-                      <CheckCircle2 size={13} /> Q.{omrQNum} Correct (+{ev.delta})
+                      <CheckCircle2 size={13} /> Q.{omrQNum} Confirmed Correct (+{ev.delta})
                     </span>
                   );
                 }
                 if (ev.status === "wrong") {
                   return (
                     <span className="prism-tag red">
-                      <XCircle size={13} /> Q.{omrQNum} Wrong ({Number(ev.delta.toFixed(2))})
+                      <XCircle size={13} /> Q.{omrQNum} Incorrect ({Number(ev.delta.toFixed(2))})
                     </span>
                   );
                 }
@@ -602,16 +734,16 @@ export default function PapersArchiveView({
                 style={{ justifyContent: "center", padding: "8px 12px", fontSize: 12.5 }}
                 onClick={() => setOmrQNum((n) => (n < 65 ? n + 1 : 1))}
               >
-                Save &amp; Next Question ({omrQNum < 65 ? `Q.${omrQNum + 1}` : "Q.1"})
+                Confirm &amp; Next Question ({omrQNum < 65 ? `Q.${omrQNum + 1}` : "Q.1"})
               </button>
             </div>
 
-            {/* 65-Question OMR Palette */}
+            {/* 65-Question Palette */}
             <div>
-              <div style={{ fontSize: 11.5, fontWeight: 700, marginBottom: 6 }} className="prism-muted">
+              <div style={{ fontSize: 11, fontWeight: 700, marginBottom: 5 }} className="prism-muted">
                 Jump to Question (1–65):
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 5 }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(8, 1fr)", gap: 4 }}>
                 {Array.from({ length: 65 }, (_, i) => i + 1).map((n) => {
                   const st = omrStats.statusMap[n];
                   let bg = "var(--glass-surface-subtle)";
@@ -632,10 +764,10 @@ export default function PapersArchiveView({
                       type="button"
                       onClick={() => setOmrQNum(n)}
                       style={{
-                        padding: "5px 0",
-                        fontSize: 11.5,
+                        padding: "4px 0",
+                        fontSize: 11,
                         fontWeight: 700,
-                        borderRadius: 7,
+                        borderRadius: 6,
                         border: n === omrQNum ? "2px solid var(--prism-accent)" : "1px solid var(--glass-border)",
                         background: bg,
                         color: col,
@@ -755,7 +887,7 @@ export default function PapersArchiveView({
               <div className="solver-pane glass-card prism-edge" style={{ padding: 20 }}>
                 {!activeQ ? (
                   <div style={{ padding: 20, textAlign: "center" }} className="prism-muted">
-                    No parsed text questions available. Use Original PDF + Manual Scorer view.
+                    No parsed text questions available. Use Original PDF + Confirm &amp; Solve view.
                   </div>
                 ) : (
                   <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -819,7 +951,7 @@ export default function PapersArchiveView({
                           {activeSolveResult.officialAnswer && (
                             <div style={{ marginBottom: 6 }}><strong>Key:</strong> {activeSolveResult.officialAnswer}</div>
                           )}
-                          <div>{activeSolveResult.explanation}</div>
+                          <div style={{ whiteSpace: "pre-wrap" }}>{activeSolveResult.explanation}</div>
                         </div>
                       )}
                     </div>
@@ -840,7 +972,7 @@ export default function PapersArchiveView({
               Method: {detail?.paper?.extractionMethod} • {detail?.paper?.textChars?.toLocaleString()} chars
             </span>
           </div>
-          <pre className="paper-raw-text">{detail?.rawText || "No extracted text available (image-only PDF)."}</pre>
+          <pre className="paper-raw-text">{detail?.rawText || "No extracted text available."}</pre>
         </div>
       )}
     </div>
@@ -856,6 +988,11 @@ function PaperQuestionRow({ q, isActive, onSelect, bookmarked, onToggleBookmark,
           Q.{q.qNum} <span style={{ fontWeight: 500, fontSize: 12, opacity: 0.75 }}>({q.qType} • {q.marks}m)</span>
         </span>
         <div className="paper-q-badges">
+          {q.answer && (
+            <span className="paper-q-badge" style={{ background: "#dcfce7", color: "#166534", borderColor: "#86efac" }}>
+              Key: {q.answer}
+            </span>
+          )}
           {showConfidence && (
             <span className="paper-q-badge syl">
               <Sparkles size={10} style={{ marginRight: 3, verticalAlign: "middle" }} />

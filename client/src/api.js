@@ -50,4 +50,8 @@ export const api = {
   endStudySession: (sessionId) =>
     request("/sessions/end", { method: "POST", body: JSON.stringify({ sessionId }) }),
   getStudyCalendar: () => request("/sessions/calendar"),
+  getLicenseStatus: () => request("/license/status"),
+  verifyLicense: (payload) =>
+    request("/license/verify", { method: "POST", body: JSON.stringify(payload || {}) }),
+  getVerificationReport: () => request("/verification-report"),
 };

@@ -1215,222 +1215,6 @@
     "chars": 41069
   },
   {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2007_CS",
-    "file": "2007_CS.pdf",
-    "pages": 21,
-    "method": "ocr+pdftotext",
-    "chars": 29692
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2008_CS",
-    "file": "2008_CS.pdf",
-    "pages": 18,
-    "method": "ocr+pdftotext",
-    "chars": 30967
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2009_CS",
-    "file": "2009_CS.pdf",
-    "pages": 14,
-    "method": "ocr+pdftotext",
-    "chars": 25067
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2010_CS",
-    "file": "2010_CS.pdf",
-    "pages": 23,
-    "method": "ocr+pdftotext",
-    "chars": 22832
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2011_CS",
-    "file": "2011_CS.pdf",
-    "pages": 17,
-    "method": "ocr+pdftotext",
-    "chars": 29562
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2012_CS",
-    "file": "2012_CS.pdf",
-    "pages": 19,
-    "method": "ocr+pdftotext",
-    "chars": 44695
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2013_CS",
-    "file": "2013_CS.pdf",
-    "pages": 60,
-    "method": "ocr+pdftotext",
-    "chars": 162112
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2014_CS",
-    "file": "2014_CS.pdf",
-    "pages": 67,
-    "method": "ocr+pdftotext",
-    "chars": 162071
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2015_CS",
-    "file": "2015_CS.pdf",
-    "pages": 79,
-    "method": "ocr+pdftotext",
-    "chars": 97166
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2016_CS",
-    "file": "2016_CS.pdf",
-    "pages": 45,
-    "method": "ocr+pdftotext",
-    "chars": 66491
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2017_CS1",
-    "file": "2017_CS1.pdf",
-    "pages": 27,
-    "method": "ocr+pdftotext",
-    "chars": 29836
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2017_CS2",
-    "file": "2017_CS2.pdf",
-    "pages": 27,
-    "method": "ocr+pdftotext",
-    "chars": 30876
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2018_CS",
-    "file": "2018_CS.pdf",
-    "pages": 26,
-    "method": "ocr+pdftotext",
-    "chars": 47088
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2019_CS",
-    "file": "2019_CS.pdf",
-    "pages": 19,
-    "method": "ocr+pdftotext",
-    "chars": 21962
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2020_CS",
-    "file": "2020_CS.pdf",
-    "pages": 18,
-    "method": "ocr+pdftotext",
-    "chars": 33344
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2021_CS",
-    "file": "2021_CS.pdf",
-    "pages": 91,
-    "method": "ocr+pdftotext",
-    "chars": 70639
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2022_CS",
-    "file": "2022_CS.pdf",
-    "pages": 41,
-    "method": "ocr+pdftotext",
-    "chars": 39575
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2023_CS",
-    "file": "2023_CS.pdf",
-    "pages": 69,
-    "method": "ocr+pdftotext",
-    "chars": 54617
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2024_CS1",
-    "file": "2024_CS1.pdf",
-    "pages": 36,
-    "method": "ocr+pdftotext",
-    "chars": 40222
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2024_CS2",
-    "file": "2024_CS2.pdf",
-    "pages": 40,
-    "method": "ocr+pdftotext",
-    "chars": 44175
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2025_CS1",
-    "file": "2025_CS1.pdf",
-    "pages": 64,
-    "method": "ocr+pdftotext",
-    "chars": 45428
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2025_CS2",
-    "file": "2025_CS2.pdf",
-    "pages": 48,
-    "method": "ocr+pdftotext",
-    "chars": 41482
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2026_CS1",
-    "file": "2026_CS1.pdf",
-    "pages": 46,
-    "method": "ocr+pdftotext",
-    "chars": 50145
-  },
-  {
-    "field": "CS",
-    "fieldName": "Computer Science & IT",
-    "paperId": "2026_CS2",
-    "file": "2026_CS2.pdf",
-    "pages": 42,
-    "method": "ocr+pdftotext",
-    "chars": 43561
-  },
-  {
     "field": "CY",
     "fieldName": "Chemistry",
     "paperId": "CY2007",
@@ -4795,5 +4579,464 @@
     "pages": 81,
     "method": "pdftotext",
     "chars": 67337
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2007_CS",
+    "file": "2007_CS.pdf",
+    "pages": 0,
+    "method": "ocr+pdftotext",
+    "chars": 29927
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2008_CS",
+    "file": "2008_CS.pdf",
+    "pages": 0,
+    "method": "ocr+pdftotext",
+    "chars": 31138
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2009_CS",
+    "file": "2009_CS.pdf",
+    "pages": 0,
+    "method": "ocr+pdftotext",
+    "chars": 25188
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2010_CS",
+    "file": "2010_CS.pdf",
+    "pages": 0,
+    "method": "ocr+pdftotext",
+    "chars": 22956
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2011_CS",
+    "file": "2011_CS.pdf",
+    "pages": 0,
+    "method": "ocr+pdftotext",
+    "chars": 29734
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2012_CS",
+    "file": "2012_CS.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 45160
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2013_CS",
+    "file": "2013_CS.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 163796
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2014_CS",
+    "file": "2014_CS.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 163019
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2015_CS",
+    "file": "2015_CS.pdf",
+    "pages": 0,
+    "method": "ocr+pdftotext",
+    "chars": 97637
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2016_CS",
+    "file": "2016_CS.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 67163
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2017_CS1",
+    "file": "2017_CS1.pdf",
+    "pages": 0,
+    "method": "ocr+pdftotext",
+    "chars": 30018
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2017_CS2",
+    "file": "2017_CS2.pdf",
+    "pages": 0,
+    "method": "ocr+pdftotext",
+    "chars": 31180
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2018_CS",
+    "file": "2018_CS.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 48212
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2019_CS",
+    "file": "2019_CS.pdf",
+    "pages": 0,
+    "method": "ocr+pdftotext",
+    "chars": 22191
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2020_CS",
+    "file": "2020_CS.pdf",
+    "pages": 0,
+    "method": "ocr+pdftotext",
+    "chars": 33626
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2021_CS",
+    "file": "2021_CS.pdf",
+    "pages": 0,
+    "method": "ocr+pdftotext",
+    "chars": 71095
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2022_CS",
+    "file": "2022_CS.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 40373
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2023_CS",
+    "file": "2023_CS.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 55131
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2024_CS1",
+    "file": "2024_CS1.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 41679
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2024_CS2",
+    "file": "2024_CS2.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 45547
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2025_CS1",
+    "file": "2025_CS1.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 47647
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2025_CS2",
+    "file": "2025_CS2.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 43407
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2026_CS1",
+    "file": "2026_CS1.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 52671
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "2026_CS2",
+    "file": "2026_CS2.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 45283
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE1991",
+    "file": "GATE1991.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 17368
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE1992",
+    "file": "GATE1992.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 15077
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE1993",
+    "file": "GATE1993.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 17678
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE1994",
+    "file": "GATE1994.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 19284
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE1995",
+    "file": "GATE1995.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 20704
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE1996",
+    "file": "GATE1996.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 24099
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE1997",
+    "file": "GATE1997.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 30542
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE1998",
+    "file": "GATE1998.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 23319
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE1999",
+    "file": "GATE1999.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 23859
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE2000_compressed-1",
+    "file": "GATE2000_compressed-1.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 27294
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE2001",
+    "file": "GATE2001.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 26663
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE2002",
+    "file": "GATE2002.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 27310
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE2003",
+    "file": "GATE2003.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 37243
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE2004",
+    "file": "GATE2004.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 31182
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE2004IT",
+    "file": "GATE2004IT.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 33681
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE2005",
+    "file": "GATE2005.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 30124
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE2006",
+    "file": "GATE2006.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 37967
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE2006IT",
+    "file": "GATE2006IT.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 35444
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE2007IT",
+    "file": "GATE2007IT.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 36951
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE2008IT",
+    "file": "GATE2008IT.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 30925
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE2014-Set-1",
+    "file": "GATE2014-Set-1.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 50948
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE2014-Set-2",
+    "file": "GATE2014-Set-2.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 51723
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE2014-Set-3",
+    "file": "GATE2014-Set-3.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 52508
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE2016-Set-1",
+    "file": "GATE2016-Set-1.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 30548
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE2016-Set-2",
+    "file": "GATE2016-Set-2.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 31839
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE2021_QP_CS-1",
+    "file": "GATE2021_QP_CS-1.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 12672
+  },
+  {
+    "field": "CS",
+    "fieldName": "Computer Science & IT",
+    "paperId": "GATE2021_QP_CS-2",
+    "file": "GATE2021_QP_CS-2.pdf",
+    "pages": 0,
+    "method": "pdftotext",
+    "chars": 13056
   }
 ]

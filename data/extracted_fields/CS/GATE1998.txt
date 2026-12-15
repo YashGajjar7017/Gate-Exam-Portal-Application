@@ -1,0 +1,1436 @@
+I GATE - 1998
+
+I ul'M
+
+COMPUTER SCIENCE & ENGINEERING
+I stay only if you so
+
+SECTION A
+ONE MARKS QUESTIONS (1-35)
+11us question cons1SIS of35 (Thmy Five) mu.ltlple
+cho1ce questions. each carrymg one marl_ The.
+ruJS\\ers to the mul[1ple choice questions MUST
+l:>e wnlten nnl~· 10 1he bows. corresponding tll 1he
+questions in the first page of the answer boot...
+
+a. 1stay lf you go
+
+(j,
+
+b n·"
+c. I
+
+(35• 1= 35)
+
+A eli~ IS rolled three times 111e probabilit~
+that ex-actly one odd number turns up
+runong the three outcomes is
+I
+a.
+6
+
+2c
+
+2
+Constder the follow1ng set ofequauons
+x+-2y ~ 5
+
+7
+
+8
+
+4x-8y = n
+Jx+6s+Jz= 15
+
+1'tus seL
+
+3,
+
+-1.
+
+5_
+
+a. .bns a unique solulion
+b. JljlS no Solutions
+c. hilS finite number or soluuons
+d has infinite number of soluuons
+Which M the following Sllllemen ts npplies
+to the bisection metl10d used for finding
+roots of functions ,
+u. converges witbm a few Iterations
+b. guaranteed to work for all continuous
+functions
+c, is t'asler than lhe Ne\\~on-Raphson
+method
+d requires lhat there be oo error in
+detenrunmg dle sign of lhe fwJcllou
+Cons1der the runcwon y : lxJ in dte ullerval
+l- 1. I j, In tb.ts mten·al. the funcuon IS
+a. conu nuous and di ITerentiablc
+b continuous but nor d11Terentinble
+c. diiTercntiable but not continuous
+d. neitller cominuous not diiTerentlnble
+Whm is the coul'erse of !be following
+assertion 'I
+
+b. If I stay then you ~o
+c. II you do notgo ~len 1 do not sray
+d. tf J do not stay Lben you go
+Suppose. A is a finite sci \\ith n olcmems
+The number of elements in the Largest
+eqw,•alence relation of A is
+a 11
+
+d 11 ' I
+Lei R1 and R~ !Je two equivalence relations
+on a seL Consider the following assCitions:
+(1) Rt v Rz IS an equl\•alence reladon
+iii) R1 I"\ Rt iS an equh1llence relation
+Wh1ch of the followmg is correcl'!
+a both assertions are r.rue
+b assertion (i) is true but nsserliou (ii) is
+not 1n1e
+c. assertion Iii) is true. but nss~nion (i) is
+not I rue
+d. ne1ther(i) nQr (ii) is true
+The nwnber of func!ions from Ul1 m
+element set loan n elemen t seL is
+a. m+ n
+b. m"
+c.
+
+1/,
+
+I)'!P
+
+d m• n
+ll' the regular set A is represented by A =
+(()I + I)' and the regmar Set ' B' tS
+re.presented by B = ((Il l) • 1'( \\h1ch or
+lhe following ts true'I
+a. AC:B
+b. BcA
+
+e. A and B are incomparable
+d. A: B
+
+10.
+
+Which of the foliO\vmg sets can be
+"'<llgniLed by ·a DetemunJStic; f[mte-srate
+Automaton'/
+n. The numberS I, 2. 4. 8,. ,
+miuen in binal}
+b 'l11e nwnbe.rs 1.2.4.
+.~... 2".
+wntten in unaJY..
+
+e. The set or bin~· stnngs tn whtcb lbe
+nwnber or 7.eros Is tl1e same as the
+number of mtcs.
+d. 'l11eset ll , lt1Ll i11 1Lllltllll ....... l
+
+II
+
+Regotd ins the power of r'-'>osnltion of
+1311!\ll"!l<lR, whleh of the 1\lllowing
+
+b
+
+a. ~w
+
+~tntemcnl~ i~ Ioise?
+
+u
+
+b,
+
+ntm·dctermjnj!Ctic. fiu it~; )flnte
+~ulnmaln
+ore
+C<tt•iv;olent
+to
+determini•tit: 'OniU:--$tatc: A~Jlnmota,
+
+11Jt:
+
+c.
+
+lS.
+
+f'fon-delermini~tic
+
+Push~do1• n
+oquivah:nt
+10
+determini•ti~ PtL•h- down nutomotn,
+
+nuwmaltl
+
+ore:
+
+N•on-~cl~11ninistlc T uring maclnnos are
+~'luiv•lenl
+
+tu
+
+1?.
+
+dttcmtillistic Turing
+
+mac.h..in es
+
+12
+
+13.
+
+cL M.~thi.\:opii Turing machines an:
+equiva henl t·o Single-tape fur in g.
+mocbinos.
+l'hc sUing 1101 does not belong to lh~ <;ct
+repr~ented bv
+• . 110'((\ t .l)
+b. 1(0 • I)' till
+.:. t10l' to J)'iOO 11)"
+do t00 - 111 )'0)'
+Wlut.hnppo:u5 when • biHlnng is XOR~d
+with itself o:-tinlcs as shown :
+[B$ (13$ (B'D(D., ., n timr;s)j
+
+a. complements when n i! even
+ll. c<lmplcments 1\o hen n i~ mid
+c. divitl~ IJy 2 ul\\ S) ~
+I4-
+
+15.
+
+16.
+
+20.
+
+Wluch uJ the l<•llowing device~ shquhl got
+ltigherpriority in ussigning interrupts?
+a. Hard dis~
+
+b. Print<,.
+c. Keyboard
+d. Floppy di•k
+Which of the. follo1ving •dcln:5; ·ing mollc:s
+fiCilnil~
+reloc~liou
+withuut Oot)'chan
+whntsoavtr in tltiO eod~'l
+a, Indirect oddressing
+b. lodexed -addressing
+c. n.... rogister nddre.ssing
+d. PC relative •ddrc..,;ing
+Which of lit~ following is ITuc'?
+a. Urtle~ enabled, a CPU "ill notl>e nhle
+
+to process iut"nupl.s•
+
+21.
+
+4. remain• unch•nged when n i• c i 'Cln
+A multiplexor with 1• 4 11it drola ~elect input
+i,.; a
+
+"· 4 : I multiplexi.H'
+I> 2 : I multiplexor
+c. 16 ; I mulliplc:<Clr
+tL S ~ I mulllt>lc;wt
+ll•c: thr.,..h()ld level lilr logic I iM Un: 1TL
+fiun ily ;,
+.t. ~n,y vqlt:og.: ahove 2 5 \1
+b. any vohago b<:twcc'tll),8 V ~ud 5.0V
+~. •nYvuhngo below 5.0 ,d. nny volt~ go below V" lnot ahove 2.~ V
+In serial ~ommunicatlons emplo~ ing S
+data bits, a parity bit .tud 2 s top bits. the
+
+b. l.,oop instnrction• ""nnot be interrupted
+till U1e~· complete,
+<:. A pro::es.or ~hecks for interrupts
+bcfuru c:X"c-cullng ;a now iostrudloo
+d. Only level trisgered ontemopb are
+pulls:ihle on microprocessors
+Which ouc oJ" tb" followuag :tlgor.itluo
+design tocltoiqucs is u•ed m ftnding oll
+pain of shortest di<lances in~ s mph')
+n. Dynamic prograuuning
+b. Back'lr.!ekil\!l
+" · Greedy
+d. J)ivide and f'Qn<tller
+
+22.
+
+Give the correct
+followin& (111.111~
+A. ()(log n)
+
+a,
+b.
+c.
+d
+
+is
+
+17.
+
+2400 band
+
+d. 1200 baud
+11te octal reprcsilntation of an int.:g.,. ;,.
+3-128. r.r this were to be treAted os an oiAht
+bit lnteger in .,n 80~ bn~ed computer.i t•
+dedmal «Juivalem i>
+3 . 226
+
+lo r
+
+fll<:-
+
+D. 0 (n 1)
+I. Sele-ction
+2. lnsc:rtinn kon
+3. BinaJ')' ~t:'Jn:ll
+~. Merge lllfl
+
+tronsfer rate of ~Ott c.it(lf>Cten! per 'econ·d
+b. 19200 band
+c, 4800 band
+
+onatchmg
+
+R. Q (n)
+C. () (n Itt!! n)
+
+minimum band ralc rcqutred to tusl.llin a
+
+~.
+
+98
+
+c. 76
+
+23,
+
+A
+.3
+
+B
+
+C
+
+D
+
+2
+
+3
+
+I
+1
+
+1
+
+l
+
+-1
+4
+
+4
+2
+
+2
+
+I
+
+4
+
+3
+
+2
+
+How may 5ub~tnn~ of dillerenl lengtbs
+(nOII·Zcro) ~n be fomuxl from " clJiltlicter
+slrulg of lcnglh n 11
+:a. n
+b. n1
+"· 1.
+d. n(r l)/2
+
+24.
+
+Wltich ol' the following s~atements l~
+
+b. rn~~ condluon
+c. • time Jock
+d. a dcadlod,
+
+tll lse7
+~-
+
+.;\ U'ee Milt 11 nildcs ha.~ (n- Il edgeS.
+
+h. A lohelcll rOOicd IJi.rmr)" lrcc c~n be
+
+tUJi(tuely
+pnstorder
+
+31.
+
+10. Th~n 6 J> (\\;oit) ()pQr:rtion• nn<l -1 \'
+
+:•nd
+
+(~ignnl) operrrtic)ns w.,n; c<~tnpleted un Utl<
+
+given 11:'
+preorder traversal
+
+I'C~UJls.
+
+25.
+
+26.
+
+1.7.
+
+28.
+
+c, A ~omplere ~iMry free "'ilh n ir~cmal
+nodes 11M (11 ' I) lenVC11
+d. 'The mnl<fmum number M m1d<:S in "
+buu•l) l.l'ce 11f height h is ('.z"+l - I)
+Lo a resident OS enmputco·. wbiclt of tha
+followiJIS syslem software musl re•ide in
+the main memory under 311 situations '/
+•. rusctublor
+b. Llolrer
+c. l.oader
+d. Compiler
+Which of the followittg stat,,nents ;. lnl" '?
+n. SU ( p~n<cr ls nu>rc powerful thnn
+LALR
+b LAU~ p•tser is more powerful U1aJl
+Cnnonfcal LR· poC!Ior
+c. Cnnonicn l LR porser is mor<! pow<:rful
+ihan LALR porser.
+d. 1 he pa1,;ers SLR. C:uumiool LR. ruod
+LALR have t.bt: samo power.
+l'ype checking ;, nonnally done during
+;~. lexic.'tlllnnlysis
+h. Synlo.\ anulysis
+c Synlll.~ dirccred trJMIIIIiun
+d, Code <Jplimi~ation
+,-\ lln.l<tt' reads four mrxlulcs WhQ>it len ttl•~
+3rt' 200. 800, 600. and 500 11 or4.
+rc!p<llltiVet~. lf tb~y ure loaded in tlwl
+Prder. whnt are rhe relr.tcation Nn~tnnb?
+;~.,
+
+tl.206. SOO,CIOO
+
+b. 0. 200. I000, 1(>{)()
+c 2()0, sM. 600. ROO
+
+•'- zoo. 711tJ, poo. 2Hlo
+
+29.
+
+30,
+
+Wltich <:>r U1e followinll is au t:.'Cample of a
+spovlod ~ovice1
+.r. The terminu l llliC<I to ~ter th~ inpul
+dur• lOr th<> (' prognom looing c;wculed.
+b. An uulptil d~dcc used to prml the
+out pur o"f • nntnber ofjobs.
+c, 'I be secondory n.romor)' devtoo in •
+virtun I storage system
+d. The swopping area on ~ disk us~d b)
+"'' oppcr.
+When !he result ol' • computotion depend•
+on the speed or lhe processes im•olved.
+tlo~r" is Mid 10 be
+n.. cycle ! te.>ling
+
+tl"'
+
+A .:.ounl.ina senlll(lhu•c wlls iu.ilioli:tod to
+
+c:nn~trocted
+
+.:;;!.
+
+gcm•tlhore. l11c reol!lting value of Ute
+~em~phore i3
+a, 0
+b. 8
+~. 10
+d. 12
+A computer h11.< sl.~ tape d1ives. with o
+processes comp<Oilng fur them. E~o!h
+process mny u.:ed lwo dri\·cs. Wlu!rls U1c
+m3ximum va lue of n for the s~"Slem to be
+
+33.
+
+deadlock free ?
+a. 6
+b. 5
+c. 4
+d. 3
+Given lwo union compnuble relation~ Rt
+(JU 3) ond R~ (C.D). wbal is tl1~ n:sult of
+the operation
+Rl~ ~ o•o R2?
+
+•- R, v R1
+b. Rt \:1{~
+~- Rt R,
+
+d. R, n Rc
+34.
+
+Which ponnn I fonn is considered ndequ•le
+for normal rel~tion~l database design?
+•. 2Nf'
+
+b. SNJ>
+c. -INl~
+d. 3NP
+35.
+
+Tiu:rc ""' t:iveJ'e<>Drd! m a clulllba•c.
+AU 6t'tUelif1•rn
+C Nf£toa
+Ramn 27 CON
+A
+Abdul 22 ENG
+A
+
+.~
+
+Jertiffer 18 11CX'
+l:l
+Mnya ll SER
+D
+D;,v
+:U MUS
+C
+'J'hero I• nn onde~ file o.uooinled with lh is
+and h contoin the w lucs I, ;1, l. 5 and 4.
+\Vbi<h one of th~ lic:lds ;, tlo• inJox bu.ill
+from7
+
+"· Ago
+
+b. Nome
+Occuporion
+
+~-
+
+d.
+
+c..tegor.v
+
+,,.:,., ,:,,,1a*·Pi Ji·'·':·'f't t·l•
+This question consist.S of?IJ (1\vcnty) 111ultiplu
+
+choice questionR~ e:.ch carrying two marb* 'l'he
+
+answer; to !he multiple ehoioe questions of ihls
+N<lCtion MUST J>e w•ritten only '" lhe boxe•
+COffespond~ to llte questions, in the second Jlag~
+oflhe answcrllook.
+(~Ox! 40)
+
+::16.
+
+l11e rnok oflhc matri~ given holow iN :
+
+I
+
+4
+
+S
+
+7
+
+0
+
+0
+
+3
+
+0
+
+4
+
+2
+
+3
+
+I
+
+3
+
+n
+
+24
+
+21
+
+I o! II
+Ever)' finite $Ubset of o non-regulor ~e\
+is re.gnlnr
+h. ll\'ery subsel of a regular sel is regular
+o, Ev•'11· f:UI.ite subs.::l of u rcgulur •et 15
+regulbr
+.
+d. The i111ers<-ction of rwl• rcgu Ill< sets •s
+regular
+TI1c function rcpu:.•enlcd hy Ihe Kumougll
+map givc:u. bclo•v i&:
+<1.
+
+-12.
+
+A
+
+h
+
+I
+2
+d. 4
+
+00
+0 I
+I I
+
+~-
+
+('(m~iclenbe l(liiQwing cletennon~Jll
+
+A•
+
+~~
+
+:1
+~
+
+Ouo binnryrelation R = l(ll)l, (:!, 1), (2,
+21, <~.>). <2. 4). (J.I), (3, :n <3. 3) (3A) J
+on these[ A(, t,:!,3,4} is
+,,, Reflexive, 5)11tnte1ric and lran.s itive
+b. I'/either ll!llct•dH:, nor irreflcxlvo hhl
+
+d. lLXOR
+-14.
+
+contiguous fJtShion
+b. writing llu: ilirc.;tory
+c. erasing the sy!ltum ur~
+
+d. writing identitici•tiun intin'Tl1r•tiun em
+lllltuol.s and sooton;.
+lltc addross 5P""" of 80$6 rrtt is
+
+ln a roo111. conwining :!8 people. tl11:re are
+1M people who •peak l!nglisiL IS Jh'Opltt
+who speak Hindi and 1:! people who •JX;•k
+
+Kannada. 9 peroons ~peak bo.th Enghsh
+and Hlndi. Ll persons speak both Hindi
+and Knnnada \\ h~,..,s 13 Jlt:TSOos $pettk
+botlt Kt~ttnado nod English llo•• man~
+people ~peak ollthe lliree language$?
+
+n" one Mcgabyh:
+b. :!56 Kilobytes
+c. I K tvlegabytes
+
+-16.
+
+ary lo't:C:. Ihe olll11bCO' of leaves in it i.• sivcn
+by
+
+b. &
+
+a.
+
+l.t:t l, be Ihe ~ctuf all hinacy strin~ who,.,
+l""t lwro symhvl~ uo'e Ihe same The nuonll<..,of •tnt<:%~ '" lhc minimum •lute
+clctenninil;tjc
+fjnit~stnte
+aulum~lon
+UC!lCJlling I, i~.
+
+''b.· :!5
+8
+cl. :0'
+\Vl1iuh of l.b c following s ll!lcJT1cnlb
+Inhe?
+
+;~;(n - J ) ~ I
+
+b. ;~;n- 1
+
+c. xn • J
+d. ~(n~l}
+
+-17,
+
+What ' "" I'"' .vould the tollowin~ function
+11:1urn lbr I he input X = 95?
+function 1\ln (X ! i~leger) : Ullegc:r,
+
+begin
+Ifx .,. J()() Uum fun : = x- 10
+F.lse fun : llm(funlx"'" Il l)
+
+g,
+
+41.
+
+d. 64 .Kilobvtes
+A complete· 11 nry t.r\:4: ~ am: m ~\~llich
+
+every node Ito$ 0 or ~ ~On$. lf X t• the
+number of internal nodes of A complele n-
+
+• . !)
+
+~0.
+
+Fomtalllug uf • floppy ~jsk refcr.o to
+a. niTIInginJ! tho dnla nn lhe disk ln
+
+cl. tn-elle.'live 1md anti·•Yflll11elnc
+
+6
+
+is
+
+c. NAI'lD
+
+t.mtl~ili\lc
+Rt:tlexiv~ 1ymmctric tiJJd tnmsltl\·e
+
+d
+
+I
+
+a_ At'ID
+b. OR
+
+d. obc
+
+7
+
+0
+
+I
+
+<:1. B ;Ji C
+d. A.BC
+Which of the Jo llowing nperation.'
+commutative but uol a.,.ocialive
+
+arb- tt
+
+1!4
+
+II
+
+A.B
+b. .W~BC, C't\
+
+h. 1- b
+
+c.
+
+10
+0
+
+lt,
+
+l v
+Which of Ihe rollowing r>n fuolor of A 'I
+u. a- h
+~.
+
+01
+0
+0
+
+i~
+
+atd:
+• . 89
+
+b. !>0
+
+3 n LlS
+·18.
+
+c, 91
+d. 'J2
+Whnt is lhe result
+
+c, IQ KB
+d. RKB
+tit'
+
+the following
+
+52.
+
+progtnm?
+I'll+-~ ('oopa. Olllpll);
+
+X. ..... : ialcFr.
+
+-
+
+Consider 1t processes sltnringthc CPU io a
+round-robin f11shion. 1\s.~uming that ouch
+p113ccs~ switeh cokes s seconds, wllllt mliSt
+he lhc quonmm sL,c q such thnl ihc
+ovcrhClld rcsnlling fro m process '1wiwhing
+is mini111izell lmt. nt tlu~ "'tme time, e:tch
+process is ~uaruntec:d 1<1 ~et its u~rn ul tlte
+CI'U nt le<.c.l c\•ery l seconds'/
+
+r-a...r c_,. , .....,): ~
+
+.......
+
+a.
+
+/ - 11.'1
+qs--
+
+n- 1
+
+f - IlS
+
+b. lj ?::.-
+
+x .:• j
+
+'
+
+....
+
+Wlbda (laah);
+
+·'
+
+u
+
+5
+b. 25
+
+1L
+
+¢.
+
+SJ
+
+36
+
+so
+
+51
+
+l.ct/1 be o lwn dimensional army declared
+as tbllnws·
+A array H , I0 I J1 ·- I 51 nf iulo!ler:
+Assuming ih:rl eaclt lu1cgcr- lllkc• one
+memmv locutiow U1e urra\ I~ SW!t!tl In
+n:>~Hnajt.•r ..,n::le.· attd tbe ti'rst eletnenl of
+tlre ru:ruy ;, sluretl Ul l\le8Uon l 00. whnl is
+tlte uddress of tl1c dem~nl A[i)(j] 'I
+a. 15i+j..-84
+b. t5j • i"'-8~
+c. 10i+i+89
+d.
+
+11 +I
+
+lf mt inslt\I~U<IIt take-s i micm:.ceo,uds und
+a page fault take:; att nddi6onal J
+
+h.
+
+r+rk
+
+dlC:ctin~
+
+instroo6on
+
+4
+
+I+{
+
+k
+
+(r+J)*k
+
+Which
+
+1,1[
+
+h11nslomtu1ion~
+
+the
+
+tbllowing
+
+query
+
+(i.e.• Nplucing, tlte J.h.s.
+
+expression by lhe r.h.s. expression) is
+incorrect 7 R, and R! are relations. Ct C1
+are seleoti<ln conditions mld 1\1• II: nl1l
+attribules of Rln. cr (u. (R,)) .... cr., (<' (K,J)
+
+<11'.., (R, )l -'>17, (0' 1 (R, J)
+o. u. tR,v R"J -+u~ {R, )uu,, (R., )
+d n:..,cr,, (R1)) ->CT~ (lT,(It 1 ))
+Suppose ~lc dowuirt -set ul' 1t11 uttnbute
+ccnsists pf .>t'ignod four iligit numbers.
+Wbul is 1h~ percen tngu uf redt•etion iu
+>IOrngc Spllc<> uf ~~i~ nnribute if' II is
+sll)rn!!c us nn inleger mther limn in
+cbanUol~r fonu1
+b
+
+55.
+
+r m
+What will be 1he size of the partililln (in
+physicul mcm<>ty) nlltuired t<> loud runJ
+run ) tins pmgmm'l
+n. 12KI'l
+
+I+L
+
+d
+54.
+
+activnllon records, culled a
+n. smck
+b, heap
+c. display
+cl uctivuliou tree
+The O\·erla~ lree li>r u p10gr"m I~ as SIHlWJl
+
+• -
+
+!1-
+
+c.
+
+Faster """"ss ru t~<m-lucul vona(lles JS
+aa-bic\'cd usjn.g a.n array of pn1nlcrs to
+
+belOW!
+
+the
+
+tim< if lin the u1•eruge u pag,~ fuull <.><JCUI'S
+every k ittstrucdiltlS is.
+
+10H- s9
+
+b. 14 KB
+
+u +l
+1- u.v
+., ~ --
+
+micrrosccQnds,
+
+d. 42
+-19
+
+11 - l
+
+, r- us
+c. q,.- -
+
+.-It': - l(x) • (:a);
+
+(f
+
+;~.
+
+R()'lo
+b 21)'! ,,
+
+t
+
+c,
+
+()O<'o
+
+d. 40"··
+;i(l,
+
+An~wer the lhlll"\\'11\~
+
+Out M
+11.
+
+Two friends agree 10 meet at a park
+with the folia-'lng et>nditions. P.ttch
+will rcnch the park between 4 .00 p.m.
+and 5.()0 p.m. and will ""c if !h.; other
+
+one parlor).
+F.:<prc!IS the lollo\\'ing In SQ!..~
+l'ril)t Jl\~ sl\l<.lotll.~ rlllll fre<JUC!ll m lau>1
+one paden thnl serves- some icc-<mrun
+th~t tltey llk.e.
+b. Jn a computer syst~m wbeto the ' besttil ulgorilhm is us.ld for ullocuting
+'jobs' lu 'merunry p:utition.'> _ the
+following siruation wus 01tOI!uow.:d:
+
+hu$ nlrcady nrrinxl If nol. they wi ll
+wuh for 10 minute$ or tlte ..,td of the
+bouc whichcV<'r i~ cnrll~r nnd lcuvc.
+Wbut i> th~ probability that the hV<I
+will oot meet?
+b lrivc u t'L-gulor cxprt~si<>ll for the sci of
+binary s1rings \\111m: every
+is
+imrnediotdly folfowetl b)• uxuctly k 1·~
+nnd prvcccd<:d by ntlca_•t k l's (k 1S n
+ti:<ed 1ntcgcr)
+.DestgU a. clet<uniuistiu 4uit~ stat"
+
+n
+
+57.
+
+autumatoo (u.sing nunitnuw number
+~lllt.,;;.)
+
+..
+When wtll the 20K job complete'/
+
+or
+
+thul rccogRiZ..s th" l'ollo\\"OS
+looguage:
+L - I"' e {0,
+I w interpret(!(! "" "
+binary ou111bcr (iguoring 1b" leading zoros)
+Is d.visiblu by fove)
+II. '!'hi! implie~llioU sntc Sh()ll'tl IJ<!IOIV, hHS
+two iupul~ ("- aud y). tlte output is J
+except wh~n ~ = I und y ~ (), Roolite f
+= 3:~· • x)usiog on ly four ilnpliention
+
+UCTIONB
+P1VI!' II.AJID a ..attona (ISO t• 71)
+
+n.
+
+gates
+
+58.
+
+ovnluuttld.
+J\11 lh.: parts ol n question MUST b: nn•>>1lrOO
+togothur. Fur "xnmple if Q.n()a is unswcn:d fits!
+ttnd 1.) f>()h suhscquently elsewhere in Ute llnswer
+book only Q.6(1• will b.: .:valun1<:d and Q,60b will
+
+y - - - 1 . ....-
+
+bi! ISII~f.:d,
+
+b. Sho\\ thnt tho 1mplionlion gnh: is
+[uuctioll:Jll)' cmupldt.:
+Aru.·wer the loiJowmg
+11. Solv.t tb~ L
+nllnwing r•eurr"uo.s r~lutinn
+~ = 2x,,_,- l. n J
+Xi :::. 2b, Consider the grammar
+
+ro.
+
+S~Aa
+
+b
+
+A.-+Ac I Sd e
+
+59
+
+Thur nre Tw.:nty ,,uestioll!l her" 1nlmbi!re.J 60 to
+79. AtJSwcr uuy Ten (10) qu.:llliuus ii'om this s.:L
+Each qu>lstion cnrri~s 5 mn!l;s. ffynu um;wor mor•
+!brut J(J questlc;ros. ~otly the Ur.<l ten will bi!
+
+Construct an dqui \'t>l¢11l (lrnnunnr with no
+left rccursi<m onJ With minimum number
+of production rnlos.
+Ans11cr Jhu IC>JIC•wing .
+li Surrose we hll\'c n dnlnba,.: oonsistintl
+(If th~ lollnwing tlln:e relations.
+fllliQUI!NTS (sl udeui. pnriN) giviJt!l
+the parlors eac~ studllnt l'lsits..
+SERVES (pnr)..,r_ ic.:-creuru) indit<tting
+w hatlciJtd orice-<renms enclt purl or
+S<r\'C$.
+
+UKES (sh1dent. ice-ore11m) indicating
+what ire-er~U~m~ o.~~~ch ~lltd.,ntli~olll
+[Assume lhnl csoh shtdcnt li~-esnll~lls1
+ou~- i\:c:--cream nud fre<Jilents dl leus1
+
+Answer tb< li>lhmiog ·
+Find tho po.ulls of local outx<mn nod
+minima. if uoty.
+the follr>wiug
+funottou defined in USx S 6.
+x-'-6x t9x · IS
+
+3·,
+
+,,r
+
+b. Jntcgmt.: ' .< ~us.rdr
+
+f
+
+T
+
+61
+
+(~.
+
+Derhe lite expression lo r lhc uumb.:r oi
+op.Jrulion~ ro;Kttur.:d 11> slllv• • syst<~m of
+lineur equlllions in n unknowns using 11~>:­
+GallS!>iun Eliminnlion Mcthnd. i\.Stnno
+t·hm one opcrntion
+relers to n
+nmltlpliQul(vu I'OIIowtld by·un udditicn1.
+Answer the follo"""J! .
+n. !'rove by tnduoriou IhaL tl1e expreS>;ion
+lo r lho num~r of diagonals
+polysou of n sides is
+
+10
+
+a
+
+ll(n-3)
+2
+b. I.e! R be a bm3l) relution on A - (a b.
+c. d. e.
+g. hi 11>presentc-J by
+
+t
+
+folluwmg.
+
+t WI)
+
+c'(IIT1]1(>nellt d[&mph.
+
+F1nd the smallest mregers mAOO n suoh
+m< nand R" : R~.
+
+I ~\
+
+~Ljt1~/ ·
+~~
+
+OJ.
+
+Suppose A= I:J. b. e. dl and n, IS th~
+foltol• mg parritron of A
+n, ~ n~~,b.cJ.Idt l
+
+a. LISt iJ,c 01'dcmd pall'$ nr rh<
+equivalence relations indoced b)
+b Oral~ lhe l!fAph of lhe abo\'e
+t(j1m'lllence retnlion
+t , lei
+IT:: i In). fbi. lcl, ldll
+
+n.
+
+68.
+
+ITJ: qa,b c.d.J I
+
+64
+
+an.i n, =l ln.bt. (c.dfl
+Drnl> a Poset.dingrnm of the pose.
+(IIT 1.11l.n,.rr,) . refmes}
+Lei (A, •) be rt semi-group. Furthennor~,
+l'or WI!!)' nond b mA, If a • b. then a . b
+~ b·a.
+a. Show Uurt ror every a in A
+
+69
+
+{l t a -= a
+
+65
+
+b Sholl' th.11fur evfl')' ~- bm II
+a. b. J-= !S
+c. Show that fQT e-,e~ 11, b. c lJl A
+n· b-c: a·c
+LerM -Uq,_ qd. fO.tl. lz.. Xt. 6. <iJ, z.h
+~)be ~ Pushdown aulomalon where 6 1s
+gJVen b)
+~ (q~ I 7,,) = l!'lo. Xz,,):
+
+iO.
+
+~(qu,E. 7<,)= I(C
+j,•. Gll
+
+'S(Q!I. I. X) - l(q,h XX))
+i)(q,, I ,X) ~ [(ql. E)J
+
+llJS(
+
+6(q,, 0. z,,)= l(q,,XH
+l\fq~. O.l<l) =llqo.7;.))
+
+1)6
+
+3 Wh~l IS the laogu;1ge uccepled by this
+PDA ~~ empl) slore 7
+b l>esenbe ini'Om1all~ ll1e wol km~ DI' Ibe
+PDA
+1\n.mer lhe (allowing
+
+G~'e thevalueof the hit mtio fur I = I.
+
+71
+
+N" [SJ, A. B) T, lo,b) and
+
+..143
+
+Whal is l,(O 1)1
+
+illllll<r the foi!Qwtng
+a Let p be mpointer as shown ht ~~~~
+figure tn a ~mgt)• linked lisL
+What do the follo\\lD£ assi[!J1lllent
+statements acbteve 1
+q ~p-+ne~t
+p ne ~t =q - • ne~l
+
+a (.ctG, =(N T. P S,)beaCfGwhere.
+P isgi>'en b)
+s, ~ ~ S1 b
+S, ) a Ab
+1\ aA
+
+711f8
+b Use lhe. grammur rn Pan (n) to gh-e a
+CFG for L1- :n' b' a' b1 ll.jJLI ~ I .
+r-1 Qrk = II b~ ~dding not more 111.'111
+5 produCtiOQ$ rules.
+c. Is~ ulhcrenU)I!rllb>guous "
+Ans11er lhe follo\\11lg
+4 D111W lhe schematic of an ROSS based
+>~stern that am be used to m~ure lhe
+widlh (lfo pulse Alsumethot the pulse
+ls givrnns a 'ITL. CQI11jl31ible signal by
+Ure source 11 hich ~enerntes it
+h, Write the 8035 Assembl) Uin0'Uilge
+program tq rneame the 111dlh of 1he
+pulse, State all )'O\If assurnptior1s
+dearl} .
+DeSil!Jl .a synchronous cmmrer ro 1!0
+through the follo\1 mg srates •
+1 . ~, 1.3. 1.~.2.3, 1 , 4.... . . .....
+Calculnle lhe rollll tunc requu'ed w~ed 3:1
+sectors on a l s1ded Oopp) disl.. Assume
+that e.~Ch trnc~ has S sectors and the trad
+to tr:.ck step t1me ISS millisecontls. )'he
+fil'$1 see1or to be read Is sector 3 on track
+10. Assume !hal tl1e QisJ.elte IS son
+sectored and lhe oonlroller hils a I sector
+buffer. 1'he diskene spms at 300 RIIMand
+uuriall) . lhe head 1<011 tratk 10
+For a ;el-assodative Cache. Orgaruzation.
+lhe paramelfrs are as follows
+t. - Cache access nnie
+t, - Main m~mol) n~crss ltme
+I - ~· o£ Si!IS
+b- bi!X'k size
+k. b set sile
+t:'aloulu•e the htl rnuo for a loop executed
+100 limes ll'hm1h~sJZC of the loop •s n·b,
+and n : l •m IS a non-zero 10tcgcr and ) <
+
+~~ ~~~~t =(q~ nelll)~ ne\1
+
+([) "' IICXt)-> neXt =ij
+
+S1~ a B b
+
+B > Bb
+B-+b
+
+72.
+
+b c~mpute lhc post fis eqmvalent of 1hc
+follomng mlix expresston.
+3 •IO!>~~ +I) a/2
+Dra11 the binD!)' tr.c with node labels a. b.
+c. <l e, r llllli ~ for which the morde1 ;tnd
+
+73
+
+74
+
+!lut N
+Frc!<: dfsk space c1111 be 1.-epl track of
+usln!! 11 free list or u bit map. Disk
+utldro.•Sil!. reqltirc j) bil~. for 11 disk
+wilh 13 blocks, F of which is free. slttlc
+1JaC ~'Qndition IInder \\1hich 1[10 fn:ll lisl
+118"'1 lcs~ space th3Jl the hit rtmt•
+b. Can~id~r o disk '"th C cylindurs. 1
+trucks Jll.'t' cylioder. s :;ecl()t'li per II'CI¢k
+nalcl a St'-1\0r lcngt!J •l A logical lilo L
+wit!J Jlxeu ro:cord l<:ugtb r( is •lt.lr...J
+couuguuus~· OU Ibis disk SlaJ1iug Ut
+lclCUI.i1,•t (ca,. t._. ~L). 1\heru Ct. tLllttd >t.
+ure th"' <-yllnd~-r, lmck tllld sector
+numbers. respeclivcl)
+Deriw tltc
+fnrmulu l<l <'nlculuto the dis~ addn.'Sl!
+(i,e. cylinder, tmck nnd sector) of
+I<JSi"''l rucord 11 ussouaning thor rf -
+
+postorder trilllsversn!S' result in tlw
+!Ollowins sequences.
+lnurdcr
+u f bedgc
+Posrorder
+n f o &c d b
+1\)lS\\CrJhc foJJO\\ing
+n. t:>crive n "'~'arrcucc rulati~•• oft he ~-i'W
+of lhc sanallest A V1 trcc";Jh hoight h.
+li. Whnl i~ the •izu uf the ~mallest A VL
+trCc \\·iU1 hdght 8'!
+Allsw<'l' the !OJ lowing .
+:L An rueotiUer Ul II J"''OI:l11Ul11Uiog
+lunguug" con~isll! ol' upto sL't leu~rs
+nnd digil'> ~·f 11hiol1 the first chnmotar
+must be u l<tter. l)•ri ve u rest~.lur
+c..''(lrcssion tor tlte id~~rtili<ll'
+11 Build lind 1.1..( I) pnr..ing tabk for th~
+longunge dotined by the I. L( I )
+gmmmor wilh production~
+PI'Osraan ~ bcgan d semi X c.od
+
+:1.
+
+.'fl'
+
+Consider u1e lbllowin& dabbll.'ie relauons
+cootau11n!' ~tc nuribu u.•.s
+
+X-..tlsemi :X:i sY
+75
+
+Book-iJ
+
+Y-+ semi ~ Y e
+[.el Ihe nnribulc · vnr givo.> Ihe value nf H
+binary lllLJllhcr gc'Dtrrated 1>1• S d I the
+lotlo\\ing .grammur;
+S--+ LL L
+1 -1.0 1
+
+Subj<!cl • C•tegory of · bou~
+Na1t1e ul' - Author
+Nutionali lv . or. t\ullHlf
+with Book-id mlhc primary key.
+:1. What i~ 1ho highest nonnal form
+salistied by this relation'/
+
+a
+
+B-+ 0 J
+For cxampk
+
+att mput
+
+b. Suppose-lhc allribulcs Book· tille and
+
+IOLtol gll·es S.vn l
+
+= 5,625.
+CCM.\Stnad u svnmx. di1'1!cted tmnslulioo
+scbeme usmg i.dy s~~olbcsrLed un ribut~s.
+to detonnine S,vuL
+76.
+
+Answtr tbe foJlo"~OS
+
+o. Four jobs ore waiting to be n111 Their
+"''-pcctcd "'" tlntcsut<> 6. 3. S ana N:. In
+what order shonld lhC\• be f\ln lo
+minimize""' :avel'llse n:sfx,nse liaue'/
+b. Writ~ a «uururn:~u prosmm using par
+begin - pur <~tcl Ia repr•<iSCltt tloe
+preci.'IJet1Ce groph MOI\11 bek>W
+St
+
+79.
+
+Authnr - nddres.~ nre ntlcled In i hc
+rdation. ood lbc prinllU)' key is
+cbunged to Name· of· Ant!Jor. Oook •
+rille), whol \\~II be Ut~ hJgloes1 normal
+ionn s:u.lstied b) lllc rclmloa1''
+Cunsitlcr t h~ lhlltll\~ug rcl:lliounl dlll.llbll'i"scbcrn~
+
+COURSES (Cno. name) •
+PRFrREQ (Ctoo, _pie • Cnt1)
+COMT'I...ETED (sludcnt n0 , Cno)
+COURSES g.ive IJtc mrmber and nome of
+allth~ nvnllablc ~Oitn><lS.
+
+PRE·Itf:Q grvcs lhc in lomtahoo obout
+\\hicb cootrscs nrc pre· requ!sites lor u
+gi\'..UJ course,
+COMPU:i'l'ED mdlcatcs wbal coun;cs
+huva boen compleled by student.>.
+Express the
+
+foJio,\~ng
+
+usutg-relatoonal
+
+ulgpbm:
+List all the courses tor winch u ~tudcnt
+
+'
+
+'"tit stud~n l·no 23 1(J has completed all the
+
+I) ,..,~ruqn isi 1oo.
+
+

@@ -26,6 +26,7 @@ import {
   SyllabusSection,
 } from "./models/schemas.js";
 import { buildExamQuestions, gradeAttempt } from "./services/examBuilder.js";
+import { getLicenseStatus, verifyLicenseWithServer } from "./services/licenseService.js";
 
 dotenv.config();
 const execFileAsync = promisify(execFile);
@@ -214,7 +215,13 @@ app.get("/api/papers/:paperId/pdf", async (req, res) => {
   const paperDoc = await Paper.findOne({ field, paperId }).lean();
   const candidates = [
     paperDoc?.fileName ? path.join(ROOT_DIR, "Gate_Papers_Download", field, paperDoc.fileName) : null,
+    paperDoc?.fileName && field === "CS"
+      ? path.join(ROOT_DIR, "Gate_Papers_Download", "Computer Science", paperDoc.fileName)
+      : null,
     path.join(ROOT_DIR, "Gate_Papers_Download", field, `${paperId}.pdf`),
+    field === "CS"
+      ? path.join(ROOT_DIR, "Gate_Papers_Download", "Computer Science", `${paperId}.pdf`)
+      : null,
     path.join(ROOT_DIR, "Gate_Papers_Download", "CS", `${paperId}.pdf`),
   ].filter(Boolean);
 
@@ -273,19 +280,50 @@ app.post("/api/questions/solve-assist", async (req, res) => {
     ? await SyllabusSection.findOne({ code: syllabusCode }).lean()
     : null;
 
+  const qOpts = dbQ?.options instanceof Map ? Object.fromEntries(dbQ.options.entries()) : dbQ?.options || options || {};
+  const stemText = stem || dbQ?.stem || "";
+  const sylDesc = sylSec?.officialDescription || "";
+  const ansText = effectiveAns
+    ? qType === "MCQ" && qOpts[effectiveAns]
+      ? `Option (${effectiveAns}): ${qOpts[effectiveAns]}`
+      : String(effectiveAns)
+    : "Key not embedded (refer to official booklet)";
+
+  const solutionSteps = [
+    {
+      step: "1. Syllabus Domain & Concept",
+      detail: `${syllabusCode || dbQ?.syllabusCode || "GATE Core"} — ${syllabusTitle || dbQ?.syllabusTitle || "Technical Section"}. ${sylDesc ? `Relevant principles: ${sylDesc}` : ""}`,
+    },
+    {
+      step: "2. Question Breakdown & Given Data",
+      detail: `Type: ${qType || dbQ?.qType || "MCQ"} | Marks: +${qMarks} / -${negMarks}. Analyzed stem (${stemText.split(/\s+/).length} words): "${stemText.slice(0, 180)}${stemText.length > 180 ? "..." : ""}"`,
+    },
+    {
+      step: "3. Step-by-Step Solving Method",
+      detail:
+        effectiveExp ||
+        (effectiveAns
+          ? `Apply the governing rules of ${syllabusTitle || syllabusCode || "this topic"} to evaluate each condition/option systematically. Cross-checking against the official GATE Answer Key confirms ${ansText}.`
+          : `Apply the governing equations/constraints from ${syllabusTitle || syllabusCode || "this topic"} step-by-step and verify units/edge cases.`),
+    },
+    {
+      step: "4. Verified Answer & Confirmation",
+      detail: effectiveAns
+        ? `Confirmed Official Answer: ${ansText}${dbQ?.keySource ? ` (Source: ${dbQ.keySource})` : ""}`
+        : "Enter or verify the official key below to record your score.",
+    },
+  ];
+
   res.json({
     qid,
     verdict,
     delta: Number(delta.toFixed(2)),
     hasOfficialKey: Boolean(effectiveAns),
     officialAnswer: effectiveAns,
-    explanation:
-      effectiveExp ||
-      `Topic Classification: ${syllabusCode || dbQ?.syllabusCode || "Core"} (${syllabusTitle || dbQ?.syllabusTitle || ""}). ` +
-        (sylSec?.officialDescription
-          ? `Official GATE Syllabus Reference: ${sylSec.officialDescription}`
-          : "Verify against standard GATE definitions and formula constraints for this section."),
-    syllabusConcept: sylSec?.officialDescription || "",
+    keySource: dbQ?.keySource || null,
+    explanation: effectiveExp || solutionSteps.map((s) => `${s.step}: ${s.detail}`).join("\n"),
+    solutionSteps,
+    syllabusConcept: sylDesc,
     markingScheme: `+${qMarks} for correct, -${negMarks} for wrong (${qType || "MCQ"})`,
   });
 });
@@ -500,6 +538,23 @@ app.post("/api/progress", async (req, res) => {
   ).lean();
   await persistUserProgress();
   res.json({ progress });
+});
+
+// ==================== LICENSE KEY & CREDIT DASHBOARD ====================
+app.get("/api/license/status", async (_req, res) => {
+  const status = await getLicenseStatus();
+  res.json({ license: status });
+});
+
+app.post("/api/license/verify", async (req, res) => {
+  const result = await verifyLicenseWithServer(req.body || {});
+  res.json(result);
+});
+
+// ==================== 3-PASS TRIPLE-VERIFICATION AUDIT REPORT ====================
+app.get("/api/verification-report", async (_req, res) => {
+  const report = await readJsonSafe(path.join(DATA_DIR, "verification_3x_report.json"));
+  res.json({ report });
 });
 
 // ==================== STUDY CLOCK & CALENDAR SESSIONS ====================

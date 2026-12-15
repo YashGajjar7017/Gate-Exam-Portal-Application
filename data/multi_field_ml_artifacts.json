@@ -1,41 +1,41 @@
 {
-  "modelName": "GATE-MultiField-5Algo-MetaEnsemble-v2",
+  "modelName": "GATE-MultiField-35Branch-Suite-v1",
   "totalFields": 35,
-  "totalCorpusQuestions": 27372,
+  "totalCorpusQuestions": 27748,
   "branchClassifier": {
     "modelName": "GATE-35-Field-Classifier-v1",
-    "samples": 6966,
-    "vocabSize": 9000,
-    "accuracy": 0.6437,
-    "macroF1": 0.6604,
+    "samples": 7646,
+    "vocabSize": 11000,
+    "accuracy": 0.6074,
+    "macroF1": 0.6225,
     "perField": [
       {
         "code": "AE",
         "support": 220,
-        "precision": 0.8013,
+        "precision": 0.8067,
         "recall": 0.55,
-        "f1": 0.6523
+        "f1": 0.6541
       },
       {
         "code": "AG",
         "support": 220,
-        "precision": 0.7107,
-        "recall": 0.5136,
-        "f1": 0.5963
+        "precision": 0.7125,
+        "recall": 0.5182,
+        "f1": 0.6
       },
       {
         "code": "AR",
         "support": 220,
-        "precision": 0.9167,
-        "recall": 0.65,
-        "f1": 0.7606
+        "precision": 0.9216,
+        "recall": 0.6409,
+        "f1": 0.756
       },
       {
         "code": "BM",
         "support": 220,
-        "precision": 0.6885,
+        "precision": 0.6965,
         "recall": 0.8136,
-        "f1": 0.7458
+        "f1": 0.7505
       },
       {
         "code": "BT",
@@ -47,23 +47,23 @@
       {
         "code": "CE",
         "support": 220,
-        "precision": 0.7478,
-        "recall": 0.3909,
-        "f1": 0.5134
+        "precision": 0.7328,
+        "recall": 0.3864,
+        "f1": 0.506
       },
       {
         "code": "CH",
         "support": 220,
-        "precision": 0.5782,
-        "recall": 0.3864,
-        "f1": 0.4632
+        "precision": 0.5733,
+        "recall": 0.3909,
+        "f1": 0.4649
       },
       {
         "code": "CS",
         "support": 220,
-        "precision": 0.7453,
-        "recall": 0.5455,
-        "f1": 0.6299
+        "precision": 0.7202,
+        "recall": 0.55,
+        "f1": 0.6237
       },
       {
         "code": "CY",
@@ -75,30 +75,30 @@
       {
         "code": "DA",
         "support": 166,
-        "precision": 0.6722,
-        "recall": 0.7289,
-        "f1": 0.6994
+        "precision": 0.6556,
+        "recall": 0.7108,
+        "f1": 0.6821
       },
       {
         "code": "EC",
         "support": 220,
-        "precision": 0.197,
-        "recall": 0.65,
-        "f1": 0.3023
+        "precision": 0.1961,
+        "recall": 0.6455,
+        "f1": 0.3008
       },
       {
         "code": "EE",
         "support": 220,
-        "precision": 0.2613,
-        "recall": 0.5273,
-        "f1": 0.3494
+        "precision": 0.2641,
+        "recall": 0.5318,
+        "f1": 0.3529
       },
       {
         "code": "ES",
         "support": 220,
-        "precision": 0.722,
+        "precision": 0.719,
         "recall": 0.7909,
-        "f1": 0.7549
+        "f1": 0.7532
       },
       {
         "code": "EY",
@@ -110,9 +110,9 @@
       {
         "code": "GE",
         "support": 220,
-        "precision": 0.7538,
+        "precision": 0.7481,
         "recall": 0.9045,
-        "f1": 0.8223
+        "f1": 0.8189
       },
       {
         "code": "GG",
@@ -124,16 +124,16 @@
       {
         "code": "IN",
         "support": 220,
-        "precision": 0.75,
+        "precision": 0.7552,
         "recall": 0.4909,
-        "f1": 0.5934
+        "f1": 0.595
       },
       {
         "code": "MA",
         "support": 220,
-        "precision": 0.6583,
+        "precision": 0.639,
         "recall": 0.5955,
-        "f1": 0.6253
+        "f1": 0.6165
       },
       {
         "code": "ME",
@@ -145,9 +145,9 @@
       {
         "code": "MN",
         "support": 220,
-        "precision": 0.9029,
-        "recall": 0.4227,
-        "f1": 0.5759
+        "precision": 0.9126,
+        "recall": 0.4273,
+        "f1": 0.582
       },
       {
         "code": "MT",
@@ -159,138 +159,100 @@
       {
         "code": "NM",
         "support": 220,
-        "precision": 0.7306,
+        "precision": 0.7427,
         "recall": 0.8136,
-        "f1": 0.7699
+        "f1": 0.7766
       },
       {
         "code": "PE",
         "support": 220,
-        "precision": 0.8667,
+        "precision": 0.8614,
         "recall": 0.65,
-        "f1": 0.7429
+        "f1": 0.7409
       },
       {
         "code": "PH",
         "support": 220,
-        "precision": 0.7558,
+        "precision": 0.7602,
         "recall": 0.5909,
-        "f1": 0.6633
+        "f1": 0.665
       },
       {
         "code": "PI",
         "support": 220,
-        "precision": 0.8108,
+        "precision": 0.7965,
         "recall": 0.4091,
-        "f1": 0.5438
+        "f1": 0.5405
       },
       {
         "code": "ST",
         "support": 220,
-        "precision": 0.6022,
+        "precision": 0.6056,
         "recall": 0.9773,
-        "f1": 0.7452
+        "f1": 0.7478
       },
       {
         "code": "TF",
         "support": 220,
-        "precision": 0.9241,
-        "recall": 0.6636,
-        "f1": 0.7725
+        "precision": 0.9236,
+        "recall": 0.6591,
+        "f1": 0.7692
       },
       {
         "code": "XE",
         "support": 220,
-        "precision": 0.4698,
+        "precision": 0.4714,
         "recall": 0.6364,
-        "f1": 0.5405
+        "f1": 0.5416
       },
       {
         "code": "XH-C1",
         "support": 220,
-        "precision": 0.6865,
-        "recall": 0.5773,
-        "f1": 0.6272
+        "precision": 0.6919,
+        "recall": 0.5818,
+        "f1": 0.6321
       },
       {
         "code": "XH-C2",
         "support": 220,
-        "precision": 0.5344,
-        "recall": 0.6364,
-        "f1": 0.5809
+        "precision": 0.5346,
+        "recall": 0.6318,
+        "f1": 0.5792
       },
       {
         "code": "XH-C3",
         "support": 220,
-        "precision": 0.564,
+        "precision": 0.5595,
         "recall": 0.6409,
-        "f1": 0.6
+        "f1": 0.5975
       },
       {
         "code": "XH-C4",
         "support": 220,
-        "precision": 0.6132,
-        "recall": 0.6773,
-        "f1": 0.6436
+        "precision": 0.6116,
+        "recall": 0.6727,
+        "f1": 0.6407
       },
       {
         "code": "XH-C5",
         "support": 220,
-        "precision": 0.6364,
-        "recall": 0.5409,
-        "f1": 0.5848
+        "precision": 0.6277,
+        "recall": 0.5364,
+        "f1": 0.5784
       },
       {
         "code": "XH-C6",
         "support": 220,
-        "precision": 0.6585,
+        "precision": 0.6618,
         "recall": 0.6136,
-        "f1": 0.6353
+        "f1": 0.6368
       },
       {
         "code": "XL",
         "support": 220,
-        "precision": 0.6192,
+        "precision": 0.6271,
         "recall": 0.6727,
-        "f1": 0.6449
-      }
-    ],
-    "algorithmBenchmarks": [
-      {
-        "algorithm": "LinearSVM",
-        "accuracy": 0.6581,
-        "macroF1": 0.6706,
-        "cvSeconds": 44.74
-      },
-      {
-        "algorithm": "StackedMetaEnsemble",
-        "accuracy": 0.6437,
-        "macroF1": 0.6604,
-        "cvSeconds": 143.3
-      },
-      {
-        "algorithm": "LogisticRegression",
-        "accuracy": 0.6368,
-        "macroF1": 0.6516,
-        "cvSeconds": 15.94
-      },
-      {
-        "algorithm": "NaiveBayes",
-        "accuracy": 0.6113,
-        "macroF1": 0.6273,
-        "cvSeconds": 0.07
-      },
-      {
-        "algorithm": "CosineCentroid",
-        "accuracy": 0.5647,
-        "macroF1": 0.5879,
-        "cvSeconds": 0.06
-      },
-      {
-        "algorithm": "MLPNeuralNet",
-        "accuracy": 0.5604,
-        "macroF1": 0.5657,
-        "cvSeconds": 82.49
+        "f1": 0.6491
       }
     ]
   },
@@ -302,8 +264,8 @@
       "inSyllabusQuestions": 871,
       "outOfSyllabusFiltered": 0,
       "labeledTrainingSamples": 255,
-      "topicCvAccuracy": 0.7569,
-      "topicMacroF1": 0.6774,
+      "topicCvAccuracy": 0.7059,
+      "topicMacroF1": 0.5977,
       "pattern": {
         "mcqPct": 55.1,
         "msqPct": 4.4,
@@ -404,44 +366,6 @@
           "recent2022_2026Marks": 95,
           "mlPredicted2027Marks": 14.9
         }
-      ],
-      "algorithmBenchmarks": [
-        {
-          "algorithm": "LogisticRegression",
-          "accuracy": 0.7647,
-          "macroF1": 0.6941,
-          "cvSeconds": 1.16
-        },
-        {
-          "algorithm": "CosineCentroid",
-          "accuracy": 0.7608,
-          "macroF1": 0.69,
-          "cvSeconds": 0.01
-        },
-        {
-          "algorithm": "LinearSVM",
-          "accuracy": 0.7569,
-          "macroF1": 0.6792,
-          "cvSeconds": 2.47
-        },
-        {
-          "algorithm": "StackedMetaEnsemble",
-          "accuracy": 0.7569,
-          "macroF1": 0.6774,
-          "cvSeconds": 8.76
-        },
-        {
-          "algorithm": "MLPNeuralNet",
-          "accuracy": 0.7412,
-          "macroF1": 0.6633,
-          "cvSeconds": 5.11
-        },
-        {
-          "algorithm": "NaiveBayes",
-          "accuracy": 0.7137,
-          "macroF1": 0.6037,
-          "cvSeconds": 0.01
-        }
       ]
     },
     "AG": {
@@ -451,8 +375,8 @@
       "inSyllabusQuestions": 802,
       "outOfSyllabusFiltered": 0,
       "labeledTrainingSamples": 236,
-      "topicCvAccuracy": 0.7203,
-      "topicMacroF1": 0.6947,
+      "topicCvAccuracy": 0.6356,
+      "topicMacroF1": 0.4777,
       "pattern": {
         "mcqPct": 55.2,
         "msqPct": 0.0,
@@ -573,44 +497,6 @@
           "recent2022_2026Marks": 51,
           "mlPredicted2027Marks": 8.9
         }
-      ],
-      "algorithmBenchmarks": [
-        {
-          "algorithm": "LinearSVM",
-          "accuracy": 0.7669,
-          "macroF1": 0.7526,
-          "cvSeconds": 2.72
-        },
-        {
-          "algorithm": "StackedMetaEnsemble",
-          "accuracy": 0.7203,
-          "macroF1": 0.6947,
-          "cvSeconds": 9.86
-        },
-        {
-          "algorithm": "MLPNeuralNet",
-          "accuracy": 0.7161,
-          "macroF1": 0.6963,
-          "cvSeconds": 5.91
-        },
-        {
-          "algorithm": "NaiveBayes",
-          "accuracy": 0.6864,
-          "macroF1": 0.5192,
-          "cvSeconds": 0.01
-        },
-        {
-          "algorithm": "CosineCentroid",
-          "accuracy": 0.6822,
-          "macroF1": 0.6063,
-          "cvSeconds": 0.01
-        },
-        {
-          "algorithm": "LogisticRegression",
-          "accuracy": 0.6229,
-          "macroF1": 0.5282,
-          "cvSeconds": 1.21
-        }
       ]
     },
     "AR": {
@@ -620,8 +506,8 @@
       "inSyllabusQuestions": 859,
       "outOfSyllabusFiltered": 0,
       "labeledTrainingSamples": 77,
-      "topicCvAccuracy": 0.8182,
-      "topicMacroF1": 0.5435,
+      "topicCvAccuracy": 0.7922,
+      "topicMacroF1": 0.5259,
       "pattern": {
         "mcqPct": 63.0,
         "msqPct": 4.3,
@@ -701,44 +587,6 @@
           "historicalMarks": 2,
           "recent2022_2026Marks": 2,
           "mlPredicted2027Marks": 12.4
-        }
-      ],
-      "algorithmBenchmarks": [
-        {
-          "algorithm": "NaiveBayes",
-          "accuracy": 0.8182,
-          "macroF1": 0.5797,
-          "cvSeconds": 0.01
-        },
-        {
-          "algorithm": "StackedMetaEnsemble",
-          "accuracy": 0.8182,
-          "macroF1": 0.5435,
-          "cvSeconds": 2.79
-        },
-        {
-          "algorithm": "MLPNeuralNet",
-          "accuracy": 0.7922,
-          "macroF1": 0.5086,
-          "cvSeconds": 1.08
-        },
-        {
-          "algorithm": "CosineCentroid",
-          "accuracy": 0.7922,
-          "macroF1": 0.5259,
-          "cvSeconds": 0.01
-        },
-        {
-          "algorithm": "LinearSVM",
-          "accuracy": 0.7792,
-          "macroF1": 0.4961,
-          "cvSeconds": 1.1
-        },
-        {
-          "algorithm": "LogisticRegression",
-          "accuracy": 0.5844,
-          "macroF1": 0.2253,
-          "cvSeconds": 0.59
         }
       ]
     },
@@ -931,8 +779,8 @@
       "inSyllabusQuestions": 1570,
       "outOfSyllabusFiltered": 0,
       "labeledTrainingSamples": 286,
-      "topicCvAccuracy": 0.8986,
-      "topicMacroF1": 0.8908,
+      "topicCvAccuracy": 0.8042,
+      "topicMacroF1": 0.7265,
       "pattern": {
         "mcqPct": 53.2,
         "msqPct": 2.9,
@@ -1043,44 +891,6 @@
           "recent2022_2026Marks": 41,
           "mlPredicted2027Marks": 6.6
         }
-      ],
-      "algorithmBenchmarks": [
-        {
-          "algorithm": "LinearSVM",
-          "accuracy": 0.9056,
-          "macroF1": 0.8918,
-          "cvSeconds": 2.58
-        },
-        {
-          "algorithm": "LogisticRegression",
-          "accuracy": 0.8986,
-          "macroF1": 0.89,
-          "cvSeconds": 1.2
-        },
-        {
-          "algorithm": "MLPNeuralNet",
-          "accuracy": 0.8986,
-          "macroF1": 0.8835,
-          "cvSeconds": 4.54
-        },
-        {
-          "algorithm": "StackedMetaEnsemble",
-          "accuracy": 0.8986,
-          "macroF1": 0.8908,
-          "cvSeconds": 8.33
-        },
-        {
-          "algorithm": "CosineCentroid",
-          "accuracy": 0.8951,
-          "macroF1": 0.8819,
-          "cvSeconds": 0.01
-        },
-        {
-          "algorithm": "NaiveBayes",
-          "accuracy": 0.8182,
-          "macroF1": 0.7392,
-          "cvSeconds": 0.01
-        }
       ]
     },
     "CH": {
@@ -1090,8 +900,8 @@
       "inSyllabusQuestions": 802,
       "outOfSyllabusFiltered": 0,
       "labeledTrainingSamples": 201,
-      "topicCvAccuracy": 0.806,
-      "topicMacroF1": 0.5341,
+      "topicCvAccuracy": 0.7363,
+      "topicMacroF1": 0.3886,
       "pattern": {
         "mcqPct": 54.5,
         "msqPct": 1.4,
@@ -1202,59 +1012,21 @@
           "recent2022_2026Marks": 11,
           "mlPredicted2027Marks": 6.6
         }
-      ],
-      "algorithmBenchmarks": [
-        {
-          "algorithm": "MLPNeuralNet",
-          "accuracy": 0.8159,
-          "macroF1": 0.6157,
-          "cvSeconds": 3.57
-        },
-        {
-          "algorithm": "CosineCentroid",
-          "accuracy": 0.8159,
-          "macroF1": 0.5369,
-          "cvSeconds": 0.01
-        },
-        {
-          "algorithm": "StackedMetaEnsemble",
-          "accuracy": 0.806,
-          "macroF1": 0.5341,
-          "cvSeconds": 7.12
-        },
-        {
-          "algorithm": "LinearSVM",
-          "accuracy": 0.7761,
-          "macroF1": 0.5185,
-          "cvSeconds": 2.4
-        },
-        {
-          "algorithm": "NaiveBayes",
-          "accuracy": 0.7711,
-          "macroF1": 0.4862,
-          "cvSeconds": 0.01
-        },
-        {
-          "algorithm": "LogisticRegression",
-          "accuracy": 0.5323,
-          "macroF1": 0.1894,
-          "cvSeconds": 1.13
-        }
       ]
     },
     "CS": {
       "field": "CS",
       "fieldName": "Computer Science & IT",
-      "totalQuestions": 2223,
-      "inSyllabusQuestions": 2213,
-      "outOfSyllabusFiltered": 10,
-      "labeledTrainingSamples": 643,
-      "topicCvAccuracy": 0.8958,
-      "topicMacroF1": 0.8773,
+      "totalQuestions": 2599,
+      "inSyllabusQuestions": 2588,
+      "outOfSyllabusFiltered": 11,
+      "labeledTrainingSamples": 677,
+      "topicCvAccuracy": 0.8951,
+      "topicMacroF1": 0.8814,
       "pattern": {
-        "mcqPct": 52.5,
-        "msqPct": 5.0,
-        "natPct": 42.1,
+        "mcqPct": 52.9,
+        "msqPct": 4.6,
+        "natPct": 42.0,
         "gaQuestionsPerPaper": 10,
         "coreQuestionsPerPaper": 55,
         "totalMarks": 100,
@@ -1266,39 +1038,39 @@
           "title": "Verbal Aptitude",
           "paper": "GA",
           "officialTargetMarks": 5,
-          "historicalQuestions": 76,
-          "historicalMarks": 89,
-          "recent2022_2026Marks": 15,
-          "mlPredicted2027Marks": 2.6
+          "historicalQuestions": 113,
+          "historicalMarks": 133,
+          "recent2022_2026Marks": 14,
+          "mlPredicted2027Marks": 2.7
         },
         {
           "code": "GA-2",
           "title": "Quantitative Aptitude",
           "paper": "GA",
           "officialTargetMarks": 5,
-          "historicalQuestions": 798,
-          "historicalMarks": 1013,
-          "recent2022_2026Marks": 68,
-          "mlPredicted2027Marks": 8.5
+          "historicalQuestions": 1012,
+          "historicalMarks": 1268,
+          "recent2022_2026Marks": 65,
+          "mlPredicted2027Marks": 8.2
         },
         {
           "code": "GA-3",
           "title": "Analytical Aptitude",
           "paper": "GA",
           "officialTargetMarks": 3,
-          "historicalQuestions": 209,
-          "historicalMarks": 256,
-          "recent2022_2026Marks": 26,
-          "mlPredicted2027Marks": 2.8
+          "historicalQuestions": 319,
+          "historicalMarks": 384,
+          "recent2022_2026Marks": 29,
+          "mlPredicted2027Marks": 3.1
         },
         {
           "code": "GA-4",
           "title": "Spatial Aptitude",
           "paper": "GA",
           "officialTargetMarks": 2,
-          "historicalQuestions": 33,
-          "historicalMarks": 42,
-          "recent2022_2026Marks": 19,
+          "historicalQuestions": 43,
+          "historicalMarks": 54,
+          "recent2022_2026Marks": 20,
           "mlPredicted2027Marks": 1.1
         },
         {
@@ -1308,16 +1080,16 @@
           "officialTargetMarks": 13,
           "historicalQuestions": 271,
           "historicalMarks": 395,
-          "recent2022_2026Marks": 197,
-          "mlPredicted2027Marks": 17.5
+          "recent2022_2026Marks": 198,
+          "mlPredicted2027Marks": 17.4
         },
         {
           "code": "CS-2",
           "title": "Digital Logic",
           "paper": "CS",
           "officialTargetMarks": 5,
-          "historicalQuestions": 109,
-          "historicalMarks": 163,
+          "historicalQuestions": 110,
+          "historicalMarks": 165,
           "recent2022_2026Marks": 27,
           "mlPredicted2027Marks": 7.1
         },
@@ -1336,30 +1108,30 @@
           "title": "Programming and Data Structures",
           "paper": "CS",
           "officialTargetMarks": 10,
-          "historicalQuestions": 309,
-          "historicalMarks": 490,
-          "recent2022_2026Marks": 121,
-          "mlPredicted2027Marks": 19.5
+          "historicalQuestions": 312,
+          "historicalMarks": 493,
+          "recent2022_2026Marks": 122,
+          "mlPredicted2027Marks": 19.6
         },
         {
           "code": "CS-5",
           "title": "Algorithms",
           "paper": "CS",
           "officialTargetMarks": 8,
-          "historicalQuestions": 34,
-          "historicalMarks": 54,
-          "recent2022_2026Marks": 23,
-          "mlPredicted2027Marks": 4.6
+          "historicalQuestions": 33,
+          "historicalMarks": 53,
+          "recent2022_2026Marks": 22,
+          "mlPredicted2027Marks": 4.5
         },
         {
           "code": "CS-6",
           "title": "Theory of Computation",
           "paper": "CS",
           "officialTargetMarks": 8,
-          "historicalQuestions": 86,
-          "historicalMarks": 133,
-          "recent2022_2026Marks": 57,
-          "mlPredicted2027Marks": 7.1
+          "historicalQuestions": 84,
+          "historicalMarks": 130,
+          "recent2022_2026Marks": 55,
+          "mlPredicted2027Marks": 7.0
         },
         {
           "code": "CS-7",
@@ -1376,8 +1148,8 @@
           "title": "Operating System",
           "paper": "CS",
           "officialTargetMarks": 9,
-          "historicalQuestions": 78,
-          "historicalMarks": 118,
+          "historicalQuestions": 79,
+          "historicalMarks": 119,
           "recent2022_2026Marks": 59,
           "mlPredicted2027Marks": 7.0
         },
@@ -1386,10 +1158,10 @@
           "title": "Databases",
           "paper": "CS",
           "officialTargetMarks": 8,
-          "historicalQuestions": 40,
-          "historicalMarks": 64,
-          "recent2022_2026Marks": 37,
-          "mlPredicted2027Marks": 4.9
+          "historicalQuestions": 42,
+          "historicalMarks": 66,
+          "recent2022_2026Marks": 38,
+          "mlPredicted2027Marks": 5.0
         },
         {
           "code": "CS-10",
@@ -1502,7 +1274,7 @@
       "outOfSyllabusFiltered": 0,
       "labeledTrainingSamples": 71,
       "topicCvAccuracy": 0.8028,
-      "topicMacroF1": 0.5376,
+      "topicMacroF1": 0.5364,
       "pattern": {
         "mcqPct": 58.1,
         "msqPct": 15.7,
@@ -1623,44 +1395,6 @@
           "recent2022_2026Marks": 4,
           "mlPredicted2027Marks": 3.7
         }
-      ],
-      "algorithmBenchmarks": [
-        {
-          "algorithm": "LinearSVM",
-          "accuracy": 0.831,
-          "macroF1": 0.5868,
-          "cvSeconds": 1.68
-        },
-        {
-          "algorithm": "CosineCentroid",
-          "accuracy": 0.831,
-          "macroF1": 0.5742,
-          "cvSeconds": 0.01
-        },
-        {
-          "algorithm": "MLPNeuralNet",
-          "accuracy": 0.8028,
-          "macroF1": 0.5069,
-          "cvSeconds": 1.11
-        },
-        {
-          "algorithm": "StackedMetaEnsemble",
-          "accuracy": 0.8028,
-          "macroF1": 0.5376,
-          "cvSeconds": 3.61
-        },
-        {
-          "algorithm": "NaiveBayes",
-          "accuracy": 0.7887,
-          "macroF1": 0.5311,
-          "cvSeconds": 0.01
-        },
-        {
-          "algorithm": "LogisticRegression",
-          "accuracy": 0.7746,
-          "macroF1": 0.4596,
-          "cvSeconds": 0.81
-        }
       ]
     },
     "EC": {
@@ -1670,8 +1404,8 @@
       "inSyllabusQuestions": 1288,
       "outOfSyllabusFiltered": 0,
       "labeledTrainingSamples": 137,
-      "topicCvAccuracy": 0.8102,
-      "topicMacroF1": 0.5056,
+      "topicCvAccuracy": 0.7591,
+      "topicMacroF1": 0.4239,
       "pattern": {
         "mcqPct": 53.4,
         "msqPct": 1.6,
@@ -1802,44 +1536,6 @@
           "recent2022_2026Marks": 7,
           "mlPredicted2027Marks": 4.3
         }
-      ],
-      "algorithmBenchmarks": [
-        {
-          "algorithm": "LinearSVM",
-          "accuracy": 0.8248,
-          "macroF1": 0.5271,
-          "cvSeconds": 2.43
-        },
-        {
-          "algorithm": "StackedMetaEnsemble",
-          "accuracy": 0.8102,
-          "macroF1": 0.5056,
-          "cvSeconds": 6.24
-        },
-        {
-          "algorithm": "MLPNeuralNet",
-          "accuracy": 0.7664,
-          "macroF1": 0.4804,
-          "cvSeconds": 2.79
-        },
-        {
-          "algorithm": "CosineCentroid",
-          "accuracy": 0.7591,
-          "macroF1": 0.4547,
-          "cvSeconds": 0.01
-        },
-        {
-          "algorithm": "NaiveBayes",
-          "accuracy": 0.7445,
-          "macroF1": 0.4156,
-          "cvSeconds": 0.01
-        },
-        {
-          "algorithm": "LogisticRegression",
-          "accuracy": 0.6058,
-          "macroF1": 0.3814,
-          "cvSeconds": 0.99
-        }
       ]
     },
     "EE": {
@@ -1849,8 +1545,8 @@
       "inSyllabusQuestions": 1113,
       "outOfSyllabusFiltered": 0,
       "labeledTrainingSamples": 180,
-      "topicCvAccuracy": 0.7833,
-      "topicMacroF1": 0.6247,
+      "topicCvAccuracy": 0.7722,
+      "topicMacroF1": 0.6031,
       "pattern": {
         "mcqPct": 56.2,
         "msqPct": 1.0,
@@ -2000,44 +1696,6 @@
           "historicalMarks": 10,
           "recent2022_2026Marks": 10,
           "mlPredicted2027Marks": 3.2
-        }
-      ],
-      "algorithmBenchmarks": [
-        {
-          "algorithm": "LinearSVM",
-          "accuracy": 0.8056,
-          "macroF1": 0.7137,
-          "cvSeconds": 3.07
-        },
-        {
-          "algorithm": "CosineCentroid",
-          "accuracy": 0.7889,
-          "macroF1": 0.6343,
-          "cvSeconds": 0.01
-        },
-        {
-          "algorithm": "StackedMetaEnsemble",
-          "accuracy": 0.7833,
-          "macroF1": 0.6247,
-          "cvSeconds": 7.87
-        },
-        {
-          "algorithm": "NaiveBayes",
-          "accuracy": 0.7778,
-          "macroF1": 0.6071,
-          "cvSeconds": 0.01
-        },
-        {
-          "algorithm": "MLPNeuralNet",
-          "accuracy": 0.7556,
-          "macroF1": 0.6154,
-          "cvSeconds": 3.63
-        },
-        {
-          "algorithm": "LogisticRegression",
-          "accuracy": 0.5389,
-          "macroF1": 0.3826,
-          "cvSeconds": 1.15
         }
       ]
     },
@@ -2412,8 +2070,8 @@
       "inSyllabusQuestions": 817,
       "outOfSyllabusFiltered": 0,
       "labeledTrainingSamples": 126,
-      "topicCvAccuracy": 0.8571,
-      "topicMacroF1": 0.8034,
+      "topicCvAccuracy": 0.746,
+      "topicMacroF1": 0.6435,
       "pattern": {
         "mcqPct": 53.1,
         "msqPct": 0.6,
@@ -2524,44 +2182,6 @@
           "recent2022_2026Marks": 22,
           "mlPredicted2027Marks": 5.5
         }
-      ],
-      "algorithmBenchmarks": [
-        {
-          "algorithm": "LinearSVM",
-          "accuracy": 0.8651,
-          "macroF1": 0.8458,
-          "cvSeconds": 1.83
-        },
-        {
-          "algorithm": "LogisticRegression",
-          "accuracy": 0.8571,
-          "macroF1": 0.8166,
-          "cvSeconds": 0.9
-        },
-        {
-          "algorithm": "StackedMetaEnsemble",
-          "accuracy": 0.8571,
-          "macroF1": 0.8034,
-          "cvSeconds": 4.59
-        },
-        {
-          "algorithm": "MLPNeuralNet",
-          "accuracy": 0.8413,
-          "macroF1": 0.8132,
-          "cvSeconds": 1.84
-        },
-        {
-          "algorithm": "CosineCentroid",
-          "accuracy": 0.7857,
-          "macroF1": 0.7026,
-          "cvSeconds": 0.01
-        },
-        {
-          "algorithm": "NaiveBayes",
-          "accuracy": 0.746,
-          "macroF1": 0.6245,
-          "cvSeconds": 0.01
-        }
       ]
     },
     "MA": {
@@ -2572,7 +2192,7 @@
       "outOfSyllabusFiltered": 0,
       "labeledTrainingSamples": 87,
       "topicCvAccuracy": 0.7701,
-      "topicMacroF1": 0.6558,
+      "topicMacroF1": 0.6951,
       "pattern": {
         "mcqPct": 52.1,
         "msqPct": 7.0,
@@ -2673,44 +2293,6 @@
           "recent2022_2026Marks": 190,
           "mlPredicted2027Marks": 41.3
         }
-      ],
-      "algorithmBenchmarks": [
-        {
-          "algorithm": "LinearSVM",
-          "accuracy": 0.8161,
-          "macroF1": 0.7508,
-          "cvSeconds": 1.41
-        },
-        {
-          "algorithm": "LogisticRegression",
-          "accuracy": 0.8046,
-          "macroF1": 0.748,
-          "cvSeconds": 0.66
-        },
-        {
-          "algorithm": "MLPNeuralNet",
-          "accuracy": 0.7701,
-          "macroF1": 0.6558,
-          "cvSeconds": 1.1
-        },
-        {
-          "algorithm": "CosineCentroid",
-          "accuracy": 0.7701,
-          "macroF1": 0.6914,
-          "cvSeconds": 0.01
-        },
-        {
-          "algorithm": "StackedMetaEnsemble",
-          "accuracy": 0.7701,
-          "macroF1": 0.6558,
-          "cvSeconds": 3.18
-        },
-        {
-          "algorithm": "NaiveBayes",
-          "accuracy": 0.7471,
-          "macroF1": 0.6576,
-          "cvSeconds": 0.01
-        }
       ]
     },
     "ME": {
@@ -2720,8 +2302,8 @@
       "inSyllabusQuestions": 1398,
       "outOfSyllabusFiltered": 0,
       "labeledTrainingSamples": 244,
-      "topicCvAccuracy": 0.873,
-      "topicMacroF1": 0.8498,
+      "topicCvAccuracy": 0.8197,
+      "topicMacroF1": 0.7686,
       "pattern": {
         "mcqPct": 52.2,
         "msqPct": 0.7,
@@ -2811,44 +2393,6 @@
           "historicalMarks": 64,
           "recent2022_2026Marks": 64,
           "mlPredicted2027Marks": 12.3
-        }
-      ],
-      "algorithmBenchmarks": [
-        {
-          "algorithm": "StackedMetaEnsemble",
-          "accuracy": 0.873,
-          "macroF1": 0.8498,
-          "cvSeconds": 6.8
-        },
-        {
-          "algorithm": "LinearSVM",
-          "accuracy": 0.8648,
-          "macroF1": 0.8491,
-          "cvSeconds": 2.06
-        },
-        {
-          "algorithm": "MLPNeuralNet",
-          "accuracy": 0.8648,
-          "macroF1": 0.8418,
-          "cvSeconds": 3.86
-        },
-        {
-          "algorithm": "LogisticRegression",
-          "accuracy": 0.8361,
-          "macroF1": 0.832,
-          "cvSeconds": 0.86
-        },
-        {
-          "algorithm": "CosineCentroid",
-          "accuracy": 0.8361,
-          "macroF1": 0.8266,
-          "cvSeconds": 0.01
-        },
-        {
-          "algorithm": "NaiveBayes",
-          "accuracy": 0.7992,
-          "macroF1": 0.7759,
-          "cvSeconds": 0.01
         }
       ]
     },
@@ -3223,8 +2767,8 @@
       "inSyllabusQuestions": 794,
       "outOfSyllabusFiltered": 0,
       "labeledTrainingSamples": 144,
-      "topicCvAccuracy": 0.8472,
-      "topicMacroF1": 0.5248,
+      "topicCvAccuracy": 0.7569,
+      "topicMacroF1": 0.4581,
       "pattern": {
         "mcqPct": 54.2,
         "msqPct": 6.2,
@@ -3334,44 +2878,6 @@
           "historicalMarks": 504,
           "recent2022_2026Marks": 332,
           "mlPredicted2027Marks": 55.4
-        }
-      ],
-      "algorithmBenchmarks": [
-        {
-          "algorithm": "MLPNeuralNet",
-          "accuracy": 0.8819,
-          "macroF1": 0.5422,
-          "cvSeconds": 1.95
-        },
-        {
-          "algorithm": "StackedMetaEnsemble",
-          "accuracy": 0.8472,
-          "macroF1": 0.5248,
-          "cvSeconds": 5.1
-        },
-        {
-          "algorithm": "NaiveBayes",
-          "accuracy": 0.8264,
-          "macroF1": 0.5021,
-          "cvSeconds": 0.01
-        },
-        {
-          "algorithm": "CosineCentroid",
-          "accuracy": 0.8264,
-          "macroF1": 0.5115,
-          "cvSeconds": 0.01
-        },
-        {
-          "algorithm": "LinearSVM",
-          "accuracy": 0.7917,
-          "macroF1": 0.4974,
-          "cvSeconds": 2.21
-        },
-        {
-          "algorithm": "LogisticRegression",
-          "accuracy": 0.5069,
-          "macroF1": 0.2404,
-          "cvSeconds": 0.94
         }
       ]
     },
@@ -4376,43 +3882,5 @@
         }
       ]
     }
-  },
-  "csAlgorithmBenchmarks": [
-    {
-      "algorithm": "LinearSVM",
-      "accuracy": 0.9535,
-      "macroF1": 0.9524,
-      "cvSeconds": 6.12
-    },
-    {
-      "algorithm": "MLPNeuralNet",
-      "accuracy": 0.9458,
-      "macroF1": 0.9464,
-      "cvSeconds": 34.88
-    },
-    {
-      "algorithm": "LogisticRegression",
-      "accuracy": 0.9406,
-      "macroF1": 0.9369,
-      "cvSeconds": 2.15
-    },
-    {
-      "algorithm": "StackedMetaEnsemble",
-      "accuracy": 0.9406,
-      "macroF1": 0.9362,
-      "cvSeconds": 43.19
-    },
-    {
-      "algorithm": "CosineCentroid",
-      "accuracy": 0.9277,
-      "macroF1": 0.9159,
-      "cvSeconds": 0.01
-    },
-    {
-      "algorithm": "NaiveBayes",
-      "accuracy": 0.8697,
-      "macroF1": 0.7941,
-      "cvSeconds": 0.02
-    }
-  ]
+  }
 }

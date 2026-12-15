@@ -1,7 +1,7 @@
 {
   "attempts": [],
   "progress": {
-    "_id": "6b208c8a97eef4f05e11cde3",
+    "_id": "6b20afde5cb03f093e3e2eda",
     "profileId": "default",
     "__v": 0,
     "candidateName": "John Smith",
@@ -20,25 +20,12 @@
       "showConfidenceBadges": true,
       "paperFontSize": 15
     },
-    "createdAt": "2026-12-15T00:40:42.366Z",
+    "createdAt": "2026-12-15T03:11:26.363Z",
     "dailyGoalHours": 4,
     "selectedField": "CS",
     "targetYear": 2027,
-    "updatedAt": "2026-12-15T00:40:42.366Z"
+    "updatedAt": "2026-12-15T03:11:26.363Z"
   },
-  "sessions": [
-    {
-      "_id": "6b208c8b2f1ca63369a7f49f",
-      "sessionId": "SESS-3F376DEC",
-      "dateKey": "2026-12-15",
-      "field": "CS",
-      "startedAt": "2026-12-15T00:40:43.925Z",
-      "endedAt": "2026-12-15T00:46:41.431Z",
-      "durationSeconds": 358,
-      "status": "closed",
-      "createdAt": "2026-12-15T00:40:43.928Z",
-      "updatedAt": "2026-12-15T00:46:41.431Z",
-      "__v": 0
-    }
-  ]
+  "sessions": [],
+  "license": null
 }

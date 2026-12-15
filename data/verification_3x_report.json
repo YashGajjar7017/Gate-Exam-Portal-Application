@@ -1,0 +1,131 @@
+{
+  "verifiedAt": "3-Pass Audit Complete",
+  "totalKeyedQuestions": 2102,
+  "keyedPapersCount": 27,
+  "keyedPapers": [
+    "CS:2011_CS",
+    "CS:2012_CS",
+    "CS:2013_CS",
+    "CS:2014_CS",
+    "CS:2015_CS",
+    "CS:2016_CS",
+    "CS:2017_CS1",
+    "CS:2017_CS2",
+    "CS:2018_CS",
+    "CS:2019_CS",
+    "CS:2020_CS",
+    "CS:2021_CS",
+    "CS:2022_CS",
+    "CS:2023_CS",
+    "CS:2024_CS1",
+    "CS:2024_CS2",
+    "CS:2025_CS1",
+    "CS:2025_CS2",
+    "CS:GATE2014-Set-1",
+    "CS:GATE2014-Set-2",
+    "CS:GATE2014-Set-3",
+    "CS:GATE2016-Set-1",
+    "CS:GATE2016-Set-2",
+    "CS:GATE2021_QP_CS-1",
+    "CS:GATE2021_QP_CS-2",
+    "DA:DA2024",
+    "DA:DA2025"
+  ],
+  "pass1_keyAndMarkingIntegrity": {
+    "passed": 2036,
+    "total": 2102,
+    "ratePct": 96.86,
+    "sampleIssues": [
+      {
+        "qid": "CS_2015_CS_GA_33",
+        "qType": "MCQ",
+        "ans": "12",
+        "marks": 1
+      },
+      {
+        "qid": "CS_2015_CS_GA_34",
+        "qType": "MCQ",
+        "ans": "308 to 310",
+        "marks": 1
+      },
+      {
+        "qid": "CS_2015_CS_GA_42",
+        "qType": "MCQ",
+        "ans": "24",
+        "marks": 1
+      },
+      {
+        "qid": "CS_2015_CS_GA_44",
+        "qType": "MCQ",
+        "ans": "158",
+        "marks": 1
+      },
+      {
+        "qid": "CS_2015_CS_GA_45",
+        "qType": "MCQ",
+        "ans": "8",
+        "marks": 1
+      }
+    ]
+  },
+  "pass2_optionAndPaperAlignment": {
+    "passed": 932,
+    "total": 940,
+    "ratePct": 99.15,
+    "sampleIssues": [
+      {
+        "qid": "CS_2011_CS_GA_22",
+        "ans": "C",
+        "optsKeys": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "qid": "CS_2011_CS_GA_55",
+        "ans": "C",
+        "optsKeys": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "qid": "CS_2017_CS1_CORE_9",
+        "ans": "C",
+        "optsKeys": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "qid": "CS_2017_CS1_GA_60",
+        "ans": "C",
+        "optsKeys": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "qid": "CS_2017_CS2_CORE_10",
+        "ans": "C",
+        "optsKeys": [
+          "A",
+          "B",
+          "D"
+        ]
+      }
+    ]
+  },
+  "pass3_mlSyllabusAlignment": {
+    "passed": 2584,
+    "total": 2588,
+    "ratePct": 99.85,
+    "bestCsAlgorithm": "LinearSVM",
+    "bestCsAccuracyPct": 95.35,
+    "branchClassifierAccuracyPct": 60.74
+  }
+}

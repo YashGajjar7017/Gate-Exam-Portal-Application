@@ -13,7 +13,7 @@ import {
 import { api } from "../api";
 import AnalyticsCharts from "./AnalyticsCharts";
 
-export default function MLLabView({ activeField = "CS", fieldName = "Computer Science & IT", mlMetrics, onRetrained }) {
+export default function MLLabView({ activeField = "CS", fieldName = "Computer Science & IT", mlMetrics, verificationReport, onRetrained }) {
   const [testText, setTestText] = useState(
     "Consider a 4-way set-associative cache of size 64 KB with 64-byte blocks and 32-bit physical addresses. Find the number of tag bits."
   );
@@ -128,6 +128,45 @@ export default function MLLabView({ activeField = "CS", fieldName = "Computer Sc
 
       {/* Interactive SVG Blueprint Chart + Score/AIR Rank Predictor */}
       <AnalyticsCharts blueprint={mlMetrics?.blueprint2027 || []} />
+
+      {/* 3-Pass Triple-Verification Audit Report */}
+      {verificationReport && (
+        <div className="glass-card prism-edge" style={{ padding: 22 }}>
+          <h3 style={{ margin: "0 0 8px", display: "flex", alignItems: "center", gap: 8 }}>
+            <ShieldCheck size={18} color="#10b981" />
+            3-Pass Answer Key &amp; ML Prediction Audit ({verificationReport.totalKeyedQuestions} Keyed Questions / {verificationReport.keyedPapersCount} Papers)
+          </h3>
+          <div className="prism-grid-3" style={{ marginTop: 12 }}>
+            <div className="glass-subcard" style={{ padding: 14 }}>
+              <div style={{ fontSize: 11.5 }} className="prism-muted">Pass 1: Key &amp; Marking Integrity</div>
+              <div style={{ fontSize: 22, fontWeight: 800, color: "#10b981", marginTop: 4 }}>
+                {verificationReport.pass1_keyAndMarkingIntegrity?.ratePct}%
+              </div>
+              <div style={{ fontSize: 12 }} className="prism-muted">
+                {verificationReport.pass1_keyAndMarkingIntegrity?.passed} / {verificationReport.pass1_keyAndMarkingIntegrity?.total} verified
+              </div>
+            </div>
+            <div className="glass-subcard" style={{ padding: 14 }}>
+              <div style={{ fontSize: 11.5 }} className="prism-muted">Pass 2: MCQ Option Alignment</div>
+              <div style={{ fontSize: 22, fontWeight: 800, color: "#0071e3", marginTop: 4 }}>
+                {verificationReport.pass2_optionAndPaperAlignment?.ratePct}%
+              </div>
+              <div style={{ fontSize: 12 }} className="prism-muted">
+                {verificationReport.pass2_optionAndPaperAlignment?.passed} / {verificationReport.pass2_optionAndPaperAlignment?.total} options matched
+              </div>
+            </div>
+            <div className="glass-subcard" style={{ padding: 14 }}>
+              <div style={{ fontSize: 11.5 }} className="prism-muted">Pass 3: ML Syllabus Consistency</div>
+              <div style={{ fontSize: 22, fontWeight: 800, color: "#6366f1", marginTop: 4 }}>
+                {verificationReport.pass3_mlSyllabusAlignment?.ratePct}%
+              </div>
+              <div style={{ fontSize: 12 }} className="prism-muted">
+                {verificationReport.pass3_mlSyllabusAlignment?.passed} / {verificationReport.pass3_mlSyllabusAlignment?.total} aligned
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Multi-Algorithm Benchmark Leaderboard */}
       {mlMetrics?.algorithmBenchmarks?.length > 0 && (

@@ -3,6 +3,7 @@ import {
   Brain,
   CalendarDays,
   Clock,
+  Coins,
   FileText,
   Home,
   MonitorPlay,
@@ -55,6 +56,8 @@ export default function App() {
     completedTopics: [],
   });
   const [history, setHistory] = useState([]);
+  const [license, setLicense] = useState(null);
+  const [verificationReport, setVerificationReport] = useState(null);
   const [activeAttempt, setActiveAttempt] = useState(null);
   const [loadingExam, setLoadingExam] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
@@ -82,13 +85,15 @@ export default function App() {
 
   const loadFieldData = async (fieldCode) => {
     try {
-      const [h, syl, p, hist, prog, flds] = await Promise.all([
+      const [h, syl, p, hist, prog, flds, lic, ver] = await Promise.all([
         api.getHealth(fieldCode),
         api.getSyllabus(fieldCode),
         api.getPapers(fieldCode),
         api.getExamHistory(fieldCode),
         api.getProgress(),
         api.getFields(),
+        api.getLicenseStatus().catch(() => ({})),
+        api.getVerificationReport().catch(() => ({})),
       ]);
       setHealth(h);
       setSyllabus(syl);
@@ -96,6 +101,8 @@ export default function App() {
       setHistory(hist.attempts || []);
       if (prog.progress) setProgress(prog.progress);
       if (flds.fields) setFieldsList(flds.fields);
+      if (lic.license) setLicense(lic.license);
+      if (ver.report) setVerificationReport(ver.report);
       api.getMlMetrics(fieldCode).then(setMlMetrics).catch(() => {});
     } catch (err) {
       setErrorMsg(err.message);
@@ -200,6 +207,13 @@ export default function App() {
     if (res.progress) setProgress(res.progress);
   };
 
+  const handleVerifyLicense = async (payload) => {
+    const res = await api.verifyLicense(payload);
+    const st = await api.getLicenseStatus();
+    if (st.license) setLicense(st.license);
+    return res;
+  };
+
   const handleToggleBookmark = (q) => {
     setBookmarks((prev) =>
       prev.some((b) => b.qid === q.qid)
@@ -298,6 +312,15 @@ export default function App() {
         </nav>
 
         <div className="prism-bar-actions">
+          <span
+            className={`prism-tag ${license?.verified ? "green" : "amber"}`}
+            style={{ cursor: "pointer", padding: "5px 9px" }}
+            onClick={() => setTab("home")}
+            title="License & Stored Credits"
+          >
+            <Coins size={12} /> {license?.credits ?? 0} Cr
+          </span>
+
           <button
             className="prism-tag blue"
             style={{ cursor: "pointer", fontFamily: "monospace", padding: "6px 10px" }}
@@ -359,6 +382,9 @@ export default function App() {
             health={health}
             syllabus={syllabus}
             mlMetrics={mlMetrics}
+            license={license}
+            onVerifyLicense={handleVerifyLicense}
+            verificationReport={verificationReport}
             progress={progress}
             history={history}
             onToggleStep={handleToggleStep}
@@ -398,6 +424,7 @@ export default function App() {
             activeField={activeField}
             fieldName={activeFieldName}
             mlMetrics={mlMetrics}
+            verificationReport={verificationReport}
             onRetrained={() => loadFieldData(activeField)}
           />
         )}

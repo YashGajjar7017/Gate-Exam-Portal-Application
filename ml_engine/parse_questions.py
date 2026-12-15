@@ -49,7 +49,7 @@ def detect_year_and_session(paper_id: str):
 def extract_answer_keys(raw_text: str):
     keys = {}
     for m in re.finditer(
-        r"Question Number\s*:\s*(\d+)\s+Question Type\s*:\s*(MCQ|MSQ|NAT).*?Correct Answer\s*:\s*([^\n\r]+)",
+        r"Question Number\s*:\s*(\d+)\s+Question Type\s*:\s*(NAT)\s+(?:(?!Question Number).){0,120}?Correct Answer\s*:\s*([-\d\.]+(?:\s+to\s+[-\d\.]+)?)",
         raw_text,
         re.S | re.I,
     ):

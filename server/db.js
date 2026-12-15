@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import mongoose from "mongoose";
 import {
   ExamAttempt,
+  LicenseState,
   Paper,
   PrepProgress,
   Question,
@@ -38,7 +39,9 @@ export async function connectDB() {
   } catch {
     console.log("[DB] Local mongod unavailable -> launching embedded MongoDB (mongodb-memory-server)...");
     const { MongoMemoryServer } = await import("mongodb-memory-server");
-    memServer = await MongoMemoryServer.create();
+    memServer = await MongoMemoryServer.create({
+      instance: { launchTimeout: 35000 },
+    });
     const memUri = memServer.getUri("gate_exam_app");
     await mongoose.connect(memUri);
     dbMode = "mongodb-embedded";
@@ -103,6 +106,7 @@ export async function ensureFieldLoaded(field = "CS") {
         stem: q.stem,
         options: q.options || {},
         answer: q.answer || null,
+        keySource: q.keySource || null,
         syllabusCode: q.syllabusCode,
         syllabusTitle: q.syllabusTitle,
         mlConfidence: q.mlConfidence,
@@ -212,14 +216,15 @@ export async function seedDatabaseFromArtifacts() {
 export async function persistUserProgress() {
   try {
     await fs.mkdir(DATA_DIR, { recursive: true });
-    const [attempts, progress, sessions] = await Promise.all([
+    const [attempts, progress, sessions, license] = await Promise.all([
       ExamAttempt.find().sort({ startedAt: -1 }).limit(100).lean(),
       PrepProgress.findOne({ profileId: "default" }).lean(),
       StudySession.find().sort({ startedAt: -1 }).limit(500).lean(),
+      LicenseState.findOne({ profileId: "default" }).lean(),
     ]);
     await fs.writeFile(
       USER_PROGRESS_FILE,
-      JSON.stringify({ attempts, progress, sessions }, null, 2),
+      JSON.stringify({ attempts, progress, sessions, license }, null, 2),
       "utf-8"
     );
   } catch (err) {
@@ -241,6 +246,10 @@ async function restoreUserProgress() {
   if (saved.progress) {
     const { _id, __v, ...rest } = saved.progress;
     await PrepProgress.findOneAndUpdate({ profileId: "default" }, rest, { upsert: true });
+  }
+  if (saved.license) {
+    const { _id, __v, ...rest } = saved.license;
+    await LicenseState.findOneAndUpdate({ profileId: "default" }, rest, { upsert: true });
   }
   if (Array.isArray(saved.attempts)) {
     for (const att of saved.attempts) {

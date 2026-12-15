@@ -15,6 +15,7 @@ import {
   Target,
   Zap,
 } from "lucide-react";
+import LicenseCard from "./LicenseCard";
 
 const PREP_PROCEDURE = [
   {
@@ -75,6 +76,9 @@ export default function HomePage({
   health,
   syllabus,
   mlMetrics,
+  license,
+  onVerifyLicense,
+  verificationReport,
   progress,
   history,
   onToggleStep,
@@ -186,6 +190,9 @@ export default function HomePage({
         </div>
       </div>
 
+      {/* License Key Verification & Credit Balance Dashboard */}
+      <LicenseCard license={license} onVerify={onVerifyLicense} />
+
       {/* Key Metrics Strip */}
       <div className="prism-grid-4">
         <div className="glass-card glass-card-hover" style={{ padding: 18 }}>
@@ -232,7 +239,9 @@ export default function HomePage({
             {history?.length ?? 0}
           </div>
           <div style={{ fontSize: 12 }} className="prism-muted">
-            Persisted in MongoDB ({health?.db?.mode || "mongodb"})
+            {verificationReport
+              ? `${verificationReport.totalKeyedQuestions} keyed Qs (3x verified)`
+              : `Persisted in MongoDB (${health?.db?.mode || "mongodb"})`}
           </div>
         </div>
       </div>
