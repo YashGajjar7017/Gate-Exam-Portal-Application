@@ -13,8 +13,10 @@ import {
   disconnectDB,
   ensureFieldLoaded,
   getDbStatus,
+  loadStudyCalendarSync,
   persistUserProgress,
   ROOT_DIR,
+  saveStudyCalendarSync,
   seedDatabaseFromArtifacts,
 } from "./db.js";
 import {
@@ -557,26 +559,102 @@ app.get("/api/verification-report", async (_req, res) => {
   res.json({ report });
 });
 
-// ==================== STUDY CLOCK & CALENDAR SESSIONS ====================
-app.post("/api/sessions/start", async (req, res) => {
+// ==================== BACKEND-OWNED STUDY CLOCK & CALENDAR SESSIONS ====================
+let activeBackendSession = null;
+let sessionTicker = null;
+
+function upsertSessionInCalendarSync(sessObj) {
+  const existing = loadStudyCalendarSync().filter((s) => s.sessionId !== sessObj.sessionId);
+  saveStudyCalendarSync([sessObj, ...existing].slice(0, 500));
+}
+
+async function ensureActiveBackendSession(field = "CS") {
   const now = new Date();
-  const field = String(req.body?.field || "CS").toUpperCase();
+  const cleanField = String(field || "CS").toUpperCase();
+  if (activeBackendSession && activeBackendSession.status === "active") {
+    activeBackendSession.field = cleanField;
+    activeBackendSession.endedAt = now.toISOString();
+    activeBackendSession.durationSeconds = Math.max(
+      0,
+      Math.round((now.getTime() - new Date(activeBackendSession.startedAt).getTime()) / 1000)
+    );
+    return activeBackendSession;
+  }
+
   const sessionId = `SESS-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
-  const session = await StudySession.create({
+  const docData = {
     sessionId,
     dateKey: getDateKey(now),
-    field,
-    startedAt: now,
-    endedAt: now,
+    field: cleanField,
+    startedAt: now.toISOString(),
+    endedAt: now.toISOString(),
     durationSeconds: 0,
     status: "active",
-  });
+  };
+  activeBackendSession = docData;
+  await StudySession.create({
+    ...docData,
+    startedAt: now,
+    endedAt: now,
+  }).catch(() => {});
+  upsertSessionInCalendarSync(docData);
   await persistUserProgress();
+  return activeBackendSession;
+}
+
+function finalizeActiveSessionSync() {
+  if (!activeBackendSession) return null;
+  const now = new Date();
+  activeBackendSession.endedAt = now.toISOString();
+  activeBackendSession.durationSeconds = Math.max(
+    1,
+    Math.round((now.getTime() - new Date(activeBackendSession.startedAt).getTime()) / 1000)
+  );
+  activeBackendSession.status = "closed";
+  upsertSessionInCalendarSync(activeBackendSession);
+  const closedSnapshot = { ...activeBackendSession };
+  activeBackendSession = null;
+  return closedSnapshot;
+}
+
+app.post("/api/sessions/start", async (req, res) => {
+  const field = String(req.body?.field || "CS").toUpperCase();
+  const session = await ensureActiveBackendSession(field);
+  res.json({ session });
+});
+
+app.get("/api/sessions/current", async (req, res) => {
+  const field = String(req.query?.field || activeBackendSession?.field || "CS").toUpperCase();
+  const session = await ensureActiveBackendSession(field);
   res.json({ session });
 });
 
 app.post("/api/sessions/heartbeat", async (req, res) => {
   const { sessionId, field } = req.body || {};
+  const targetField = field ? String(field).toUpperCase() : activeBackendSession?.field || "CS";
+
+  if (activeBackendSession && (!sessionId || activeBackendSession.sessionId === sessionId)) {
+    const now = new Date();
+    activeBackendSession.endedAt = now.toISOString();
+    activeBackendSession.durationSeconds = Math.max(
+      0,
+      Math.round((now.getTime() - new Date(activeBackendSession.startedAt).getTime()) / 1000)
+    );
+    activeBackendSession.field = targetField;
+    upsertSessionInCalendarSync(activeBackendSession);
+    await StudySession.findOneAndUpdate(
+      { sessionId: activeBackendSession.sessionId },
+      {
+        $set: {
+          endedAt: now,
+          durationSeconds: activeBackendSession.durationSeconds,
+          field: activeBackendSession.field,
+        },
+      }
+    ).catch(() => {});
+    return res.json({ ok: true, durationSeconds: activeBackendSession.durationSeconds });
+  }
+
   if (!sessionId) return res.status(400).json({ error: "sessionId required" });
   const sess = await StudySession.findOne({ sessionId });
   if (!sess) return res.status(404).json({ error: "Session not found" });
@@ -586,27 +664,90 @@ app.post("/api/sessions/heartbeat", async (req, res) => {
   sess.durationSeconds = Math.max(0, Math.round((now.getTime() - new Date(sess.startedAt).getTime()) / 1000));
   if (field) sess.field = String(field).toUpperCase();
   await sess.save();
+  upsertSessionInCalendarSync(sess.toObject());
   await persistUserProgress();
   res.json({ ok: true, durationSeconds: sess.durationSeconds });
 });
 
 app.post("/api/sessions/end", async (req, res) => {
   const { sessionId } = req.body || {};
-  if (!sessionId) return res.status(400).json({ error: "sessionId required" });
+  if (activeBackendSession && (!sessionId || activeBackendSession.sessionId === sessionId)) {
+    const closed = finalizeActiveSessionSync();
+    await StudySession.findOneAndUpdate(
+      { sessionId: closed.sessionId },
+      {
+        $set: {
+          endedAt: new Date(closed.endedAt),
+          durationSeconds: closed.durationSeconds,
+          status: "closed",
+        },
+      }
+    ).catch(() => {});
+    await persistUserProgress();
+    return res.json({ ok: true, session: closed });
+  }
+
+  if (!sessionId) return res.json({ ok: true });
   const sess = await StudySession.findOne({ sessionId });
   if (!sess) return res.json({ ok: true });
 
   const now = new Date();
   sess.endedAt = now;
-  sess.durationSeconds = Math.max(0, Math.round((now.getTime() - new Date(sess.startedAt).getTime()) / 1000));
+  sess.durationSeconds = Math.max(1, Math.round((now.getTime() - new Date(sess.startedAt).getTime()) / 1000));
   sess.status = "closed";
   await sess.save();
+  upsertSessionInCalendarSync(sess.toObject());
   await persistUserProgress();
   res.json({ ok: true, session: sess });
 });
 
+app.post("/api/sessions/close-all", async (_req, res) => {
+  const closed = finalizeActiveSessionSync();
+  if (closed) {
+    await StudySession.findOneAndUpdate(
+      { sessionId: closed.sessionId },
+      {
+        $set: {
+          endedAt: new Date(closed.endedAt),
+          durationSeconds: closed.durationSeconds,
+          status: "closed",
+        },
+      }
+    ).catch(() => {});
+  }
+  await persistUserProgress();
+  res.json({ ok: true, closed });
+});
+
 app.get("/api/sessions/calendar", async (_req, res) => {
-  const sessions = await StudySession.find().sort({ startedAt: -1 }).limit(300).lean();
+  const dbSessions = await StudySession.find().sort({ startedAt: -1 }).limit(300).lean().catch(() => []);
+  const diskSessions = loadStudyCalendarSync();
+
+  const bySessionId = new Map();
+  for (const s of [...diskSessions, ...dbSessions]) {
+    if (!s?.sessionId) continue;
+    const prev = bySessionId.get(s.sessionId);
+    const dur = Math.max(0, Number(s.durationSeconds) || 0);
+    if (!prev || dur >= (prev.durationSeconds || 0)) {
+      bySessionId.set(s.sessionId, s);
+    }
+  }
+  if (activeBackendSession) {
+    const now = new Date();
+    const liveDur = Math.max(
+      0,
+      Math.round((now.getTime() - new Date(activeBackendSession.startedAt).getTime()) / 1000)
+    );
+    bySessionId.set(activeBackendSession.sessionId, {
+      ...activeBackendSession,
+      endedAt: now.toISOString(),
+      durationSeconds: liveDur,
+    });
+  }
+
+  const sessions = [...bySessionId.values()].sort(
+    (a, b) => new Date(b.startedAt).getTime() - new Date(a.startedAt).getTime()
+  );
   const byDate = {};
   for (const s of sessions) {
     if (!byDate[s.dateKey]) {
@@ -635,22 +776,59 @@ try {
 
 async function start() {
   await connectDB();
+  await ensureActiveBackendSession(process.env.DEFAULT_FIELD || "CS");
+
+  // Backend study-clock ticker: persist active session every 5s synchronously to disk + MongoDB
+  sessionTicker = setInterval(() => {
+    if (!activeBackendSession) return;
+    const now = new Date();
+    activeBackendSession.endedAt = now.toISOString();
+    activeBackendSession.durationSeconds = Math.max(
+      0,
+      Math.round((now.getTime() - new Date(activeBackendSession.startedAt).getTime()) / 1000)
+    );
+    upsertSessionInCalendarSync(activeBackendSession);
+    StudySession.findOneAndUpdate(
+      { sessionId: activeBackendSession.sessionId },
+      {
+        $set: {
+          endedAt: now,
+          durationSeconds: activeBackendSession.durationSeconds,
+          field: activeBackendSession.field,
+        },
+      }
+    ).catch(() => {});
+  }, 5000);
+
   const server = app.listen(PORT, () => {
     console.log(`[API] GATE 2027 Multi-Field MERN Server running on http://localhost:${PORT}`);
   });
 
   const shutdown = async () => {
-    // Close any open study sessions cleanly on app close
-    const now = new Date();
-    const actives = await StudySession.find({ status: "active" });
-    for (const s of actives) {
-      s.endedAt = now;
-      s.durationSeconds = Math.max(0, Math.round((now.getTime() - new Date(s.startedAt).getTime()) / 1000));
-      s.status = "closed";
-      await s.save();
+    if (sessionTicker) {
+      clearInterval(sessionTicker);
+      sessionTicker = null;
     }
-    server.close();
-    await disconnectDB();
+    const closed = finalizeActiveSessionSync();
+    try {
+      if (closed) {
+        await StudySession.findOneAndUpdate(
+          { sessionId: closed.sessionId },
+          {
+            $set: {
+              endedAt: new Date(closed.endedAt),
+              durationSeconds: closed.durationSeconds,
+              status: "closed",
+            },
+          }
+        );
+      }
+      await persistUserProgress();
+      server.close();
+      await disconnectDB();
+    } catch {
+      // MongoDB child may already be terminating on shared SIGTERM
+    }
     process.exit(0);
   };
   process.on("SIGINT", shutdown);

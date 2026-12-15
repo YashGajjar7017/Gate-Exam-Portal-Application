@@ -35,14 +35,14 @@ export default function LicenseCard({ license, onVerify }) {
   const cfg = license?.configuredKeys || {};
 
   return (
-    <div className="glass-card prism-edge" style={{ padding: 20 }}>
+    <div className="glass-card prism-edge" style={{ padding: "14px 20px" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
           <div
             style={{
-              width: 42,
-              height: 42,
-              borderRadius: 14,
+              width: 36,
+              height: 36,
+              borderRadius: 12,
               display: "grid",
               placeItems: "center",
               background: license?.verified
@@ -51,24 +51,17 @@ export default function LicenseCard({ license, onVerify }) {
               color: "#fff",
             }}
           >
-            {license?.verified ? <ShieldCheck size={22} /> : <KeyRound size={22} />}
+            {license?.verified ? <ShieldCheck size={18} /> : <KeyRound size={18} />}
           </div>
-          <div>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-              <strong style={{ fontSize: 16 }}>License &amp; Credits Dashboard</strong>
-              <span className={`prism-tag ${license?.verified ? "green" : "amber"}`}>
-                {license?.statusText || "Not Verified"}
-              </span>
-              <span className="prism-tag blue">
-                <Coins size={13} /> Credits: {license?.credits ?? 0}
-              </span>
-              {license?.plan && <span className="prism-tag purple">{license.plan}</span>}
-            </div>
-            <div style={{ fontSize: 12, marginTop: 3 }} className="prism-muted">
-              Server: <code>{license?.serverUrl || "https://license-server-8k98-git-main-quantum-physics-065s-projects.vercel.app"}</code>
-              {" • "}
-              .env Keys: LIENCE_Key {cfg.hasLicenseKey ? `(${cfg.licenseKeyMasked})` : "(empty)"}, VERCEL_KEY {cfg.hasVercelKey ? "(set)" : "(empty)"}
-            </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+            <strong style={{ fontSize: 14.5 }}>License &amp; Credits</strong>
+            <span className={`prism-tag ${license?.verified ? "green" : "amber"}`}>
+              {license?.statusText || "Not Verified"}
+            </span>
+            <span className="prism-tag blue">
+              <Coins size={13} /> {license?.credits ?? 0} Credits
+            </span>
+            {license?.plan && <span className="prism-tag purple">{license.plan}</span>}
           </div>
         </div>
 
@@ -79,15 +72,15 @@ export default function LicenseCard({ license, onVerify }) {
             onClick={() => handleVerify(false)}
           >
             <RefreshCw size={13} />
-            {busy ? "Verifying..." : "Verify from .env"}
+            {busy ? "Verifying..." : "Verify"}
           </button>
           <button
             className="btn-prism-primary"
-            style={{ padding: "6px 14px", fontSize: 12.5 }}
+            style={{ padding: "6px 14px", fontSize: 12 }}
             onClick={() => setExpanded((e) => !e)}
           >
             <KeyRound size={13} />
-            {expanded ? "Hide Key Form" : "Enter License Keys"}
+            {expanded ? "Close Keys" : "License Keys"}
           </button>
           {license?.loginUrl && (
             <a
@@ -105,10 +98,10 @@ export default function LicenseCard({ license, onVerify }) {
 
       {msg && (
         <div
-          className="glass-subcard"
+          className="glass-subcard prism-page-enter"
           style={{
-            marginTop: 12,
-            padding: "9px 12px",
+            marginTop: 10,
+            padding: "8px 12px",
             fontSize: 12.5,
             color: license?.verified ? "#10b981" : "#f59e0b",
             display: "flex",
@@ -122,9 +115,9 @@ export default function LicenseCard({ license, onVerify }) {
       )}
 
       {expanded && (
-        <div className="glass-subcard" style={{ marginTop: 14, padding: 16 }}>
-          <div style={{ fontSize: 12.5, marginBottom: 10 }} className="prism-muted">
-            Keys entered here are stored in <code>.env</code> and verified directly against your Vercel License Server.
+        <div className="glass-subcard prism-page-enter" style={{ marginTop: 12, padding: 16 }}>
+          <div style={{ fontSize: 12, marginBottom: 10 }} className="prism-muted">
+            Server: <code>{license?.serverUrl || "https://license-server-8k98-git-main-quantum-physics-065s-projects.vercel.app"}</code>
           </div>
           <div className="prism-grid-2">
             <div>

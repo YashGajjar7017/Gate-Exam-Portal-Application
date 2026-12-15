@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import fsSync from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import mongoose from "mongoose";
@@ -16,6 +17,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT_DIR = path.resolve(__dirname, "..");
 export const DATA_DIR = path.join(ROOT_DIR, "data");
 const USER_PROGRESS_FILE = path.join(DATA_DIR, "user_progress.json");
+const STUDY_CALENDAR_FILE = path.join(DATA_DIR, "study_calendar.json");
 
 let memServer = null;
 let dbMode = "disconnected";
@@ -33,14 +35,14 @@ export function getDbStatus() {
 export async function connectDB() {
   const uri = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/gate_exam_app";
   try {
-    await mongoose.connect(uri, { serverSelectionTimeoutMS: 2000 });
+    await mongoose.connect(uri, { serverSelectionTimeoutMS: 1500, connectTimeoutMS: 1500 });
     dbMode = "mongodb-local";
     console.log("[DB] Connected to MongoDB:", uri);
   } catch {
     console.log("[DB] Local mongod unavailable -> launching embedded MongoDB (mongodb-memory-server)...");
     const { MongoMemoryServer } = await import("mongodb-memory-server");
     memServer = await MongoMemoryServer.create({
-      instance: { launchTimeout: 35000 },
+      instance: { launchTimeout: 60000 },
     });
     const memUri = memServer.getUri("gate_exam_app");
     await mongoose.connect(memUri);
@@ -213,54 +215,143 @@ export async function seedDatabaseFromArtifacts() {
   await ensureFieldLoaded("CS");
 }
 
-export async function persistUserProgress() {
+function writeJsonAtomicSync(filePath, data) {
   try {
-    await fs.mkdir(DATA_DIR, { recursive: true });
-    const [attempts, progress, sessions, license] = await Promise.all([
-      ExamAttempt.find().sort({ startedAt: -1 }).limit(100).lean(),
-      PrepProgress.findOne({ profileId: "default" }).lean(),
-      StudySession.find().sort({ startedAt: -1 }).limit(500).lean(),
-      LicenseState.findOne({ profileId: "default" }).lean(),
-    ]);
-    await fs.writeFile(
-      USER_PROGRESS_FILE,
-      JSON.stringify({ attempts, progress, sessions, license }, null, 2),
-      "utf-8"
-    );
+    fsSync.mkdirSync(path.dirname(filePath), { recursive: true });
+    const tmp = `${filePath}.${process.pid}.tmp`;
+    fsSync.writeFileSync(tmp, JSON.stringify(data, null, 2), "utf-8");
+    fsSync.renameSync(tmp, filePath);
   } catch (err) {
-    console.warn("[DB] Failed to persist user progress:", err.message);
+    console.warn("[DB] Atomic sync write failed:", err.message);
   }
+}
+
+export function loadStudyCalendarSync() {
+  try {
+    const raw = fsSync.readFileSync(STUDY_CALENDAR_FILE, "utf-8");
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed?.sessions) ? parsed.sessions : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveStudyCalendarSync(sessions) {
+  if (!Array.isArray(sessions)) return;
+  const clean = sessions.map((s) => ({
+    sessionId: s.sessionId,
+    dateKey: s.dateKey,
+    field: s.field || "CS",
+    startedAt: s.startedAt,
+    endedAt: s.endedAt || s.startedAt,
+    durationSeconds: Math.max(0, Number(s.durationSeconds) || 0),
+    status: s.status || "closed",
+  }));
+  writeJsonAtomicSync(STUDY_CALENDAR_FILE, { updatedAt: new Date().toISOString(), sessions: clean });
+}
+
+function mergeSessionRecords(...lists) {
+  const byId = new Map();
+  for (const list of lists) {
+    if (!Array.isArray(list)) continue;
+    for (const s of list) {
+      if (!s || !s.sessionId) continue;
+      const existing = byId.get(s.sessionId);
+      const dur = Math.max(0, Number(s.durationSeconds) || 0);
+      const prevDur = existing ? Math.max(0, Number(existing.durationSeconds) || 0) : -1;
+      if (!existing || dur > prevDur || (existing.status !== "closed" && s.status === "closed")) {
+        byId.set(s.sessionId, {
+          sessionId: s.sessionId,
+          dateKey: s.dateKey,
+          field: s.field || "CS",
+          startedAt: s.startedAt,
+          endedAt: s.endedAt || s.startedAt,
+          durationSeconds: dur,
+          status: s.status || "closed",
+        });
+      }
+    }
+  }
+  return [...byId.values()]
+    .sort((a, b) => new Date(b.startedAt).getTime() - new Date(a.startedAt).getTime())
+    .slice(0, 500);
+}
+
+let persistChain = Promise.resolve();
+
+export async function persistUserProgress() {
+  persistChain = persistChain
+    .then(async () => {
+      if (mongoose.connection.readyState !== 1) return;
+      await fs.mkdir(DATA_DIR, { recursive: true });
+      const [attempts, progress, sessions, license] = await Promise.all([
+        ExamAttempt.find().sort({ startedAt: -1 }).limit(100).lean(),
+        PrepProgress.findOne({ profileId: "default" }).lean(),
+        StudySession.find().sort({ startedAt: -1 }).limit(500).lean(),
+        LicenseState.findOne({ profileId: "default" }).lean(),
+      ]);
+      const diskCalendar = loadStudyCalendarSync();
+      const mergedSessions = mergeSessionRecords(diskCalendar, sessions);
+      saveStudyCalendarSync(mergedSessions);
+      writeJsonAtomicSync(USER_PROGRESS_FILE, {
+        attempts,
+        progress,
+        sessions: mergedSessions,
+        license,
+      });
+    })
+    .catch((err) => {
+      console.warn("[DB] Failed to persist user progress:", err.message);
+    });
+  return persistChain;
 }
 
 async function restoreUserProgress() {
   const saved = await readJsonIfExists(USER_PROGRESS_FILE);
+  const diskCalendar = loadStudyCalendarSync();
+
   if (!saved) {
     await PrepProgress.findOneAndUpdate(
       { profileId: "default" },
       { profileId: "default" },
       { upsert: true }
     );
-    return;
+  } else {
+    if (saved.progress) {
+      const { _id, __v, ...rest } = saved.progress;
+      await PrepProgress.findOneAndUpdate({ profileId: "default" }, rest, { upsert: true });
+    }
+    if (saved.license) {
+      const { _id, __v, ...rest } = saved.license;
+      await LicenseState.findOneAndUpdate({ profileId: "default" }, rest, { upsert: true });
+    }
+    if (Array.isArray(saved.attempts)) {
+      for (const att of saved.attempts) {
+        const { _id, __v, ...rest } = att;
+        await ExamAttempt.findOneAndUpdate({ attemptId: att.attemptId }, rest, { upsert: true });
+      }
+    }
   }
 
-  if (saved.progress) {
-    const { _id, __v, ...rest } = saved.progress;
-    await PrepProgress.findOneAndUpdate({ profileId: "default" }, rest, { upsert: true });
+  const allSessions = mergeSessionRecords(saved?.sessions || [], diskCalendar).map((s) => {
+    const startMs = new Date(s.startedAt).getTime();
+    const endMs = new Date(s.endedAt || s.startedAt).getTime();
+    const computedDur =
+      Number.isFinite(startMs) && Number.isFinite(endMs)
+        ? Math.max(s.durationSeconds || 0, Math.round((endMs - startMs) / 1000))
+        : s.durationSeconds || 0;
+    return {
+      ...s,
+      durationSeconds: computedDur,
+      // Any session from a previous process run is now closed cleanly
+      status: "closed",
+    };
+  });
+
+  for (const sess of allSessions) {
+    await StudySession.findOneAndUpdate({ sessionId: sess.sessionId }, sess, { upsert: true });
   }
-  if (saved.license) {
-    const { _id, __v, ...rest } = saved.license;
-    await LicenseState.findOneAndUpdate({ profileId: "default" }, rest, { upsert: true });
-  }
-  if (Array.isArray(saved.attempts)) {
-    for (const att of saved.attempts) {
-      const { _id, __v, ...rest } = att;
-      await ExamAttempt.findOneAndUpdate({ attemptId: att.attemptId }, rest, { upsert: true });
-    }
-  }
-  if (Array.isArray(saved.sessions)) {
-    for (const sess of saved.sessions) {
-      const { _id, __v, ...rest } = sess;
-      await StudySession.findOneAndUpdate({ sessionId: sess.sessionId }, rest, { upsert: true });
-    }
+  if (allSessions.length) {
+    saveStudyCalendarSync(allSessions);
   }
 }

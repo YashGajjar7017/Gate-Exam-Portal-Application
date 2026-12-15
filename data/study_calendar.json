@@ -1,0 +1,77 @@
+{
+  "updatedAt": "2026-12-15T06:50:51.509Z",
+  "sessions": [
+    {
+      "sessionId": "SESS-6A7C365E",
+      "dateKey": "2026-12-15",
+      "field": "CS",
+      "startedAt": "2026-12-15T06:34:02.714Z",
+      "endedAt": "2026-12-15T06:50:51.248Z",
+      "durationSeconds": 1009,
+      "status": "closed"
+    },
+    {
+      "sessionId": "SESS-0052A79D",
+      "dateKey": "2026-12-15",
+      "field": "CS",
+      "startedAt": "2026-12-15T06:32:02.239Z",
+      "endedAt": "2026-12-15T06:32:05.798Z",
+      "durationSeconds": 4,
+      "status": "closed"
+    },
+    {
+      "sessionId": "SESS-427DD3E0",
+      "dateKey": "2026-12-15",
+      "field": "CS",
+      "startedAt": "2026-12-15T06:07:10.989Z",
+      "endedAt": "2026-12-15T06:33:25.658Z",
+      "durationSeconds": 1575,
+      "status": "closed"
+    },
+    {
+      "sessionId": "SESS-B979A2ED",
+      "dateKey": "2026-12-15",
+      "field": "CS",
+      "startedAt": "2026-12-15T06:01:08.189Z",
+      "endedAt": "2026-12-15T06:01:16.821Z",
+      "durationSeconds": 9,
+      "status": "closed"
+    },
+    {
+      "sessionId": "SESS-604DA577",
+      "dateKey": "2026-12-15",
+      "field": "CS",
+      "startedAt": "2026-12-15T05:56:59.582Z",
+      "endedAt": "2026-12-15T06:00:33.433Z",
+      "durationSeconds": 214,
+      "status": "closed"
+    },
+    {
+      "sessionId": "SESS-DCBA79F3",
+      "dateKey": "2026-12-15",
+      "field": "CS",
+      "startedAt": "2026-12-15T05:52:19.693Z",
+      "endedAt": "2026-12-15T05:55:00.055Z",
+      "durationSeconds": 160,
+      "status": "closed"
+    },
+    {
+      "sessionId": "SESS-1AA13593",
+      "dateKey": "2026-12-15",
+      "field": "CS",
+      "startedAt": "2026-12-15T05:51:42.392Z",
+      "endedAt": "2026-12-15T05:51:44.832Z",
+      "durationSeconds": 2,
+      "status": "closed"
+    },
+    {
+      "sessionId": "SESS-BC843667",
+      "dateKey": "2026-12-15",
+      "field": "CS",
+      "startedAt": "2026-12-15T05:49:48.222Z",
+      "endedAt": "2026-12-15T05:55:00.063Z",
+      "durationSeconds": 312,
+      "status": "closed"
+    }
+  ]
+}

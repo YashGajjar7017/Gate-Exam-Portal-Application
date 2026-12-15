@@ -3,14 +3,10 @@ import {
   Brain,
   CalendarDays,
   Clock,
-  Coins,
   FileText,
   Home,
   MonitorPlay,
-  Moon,
-  Settings,
   ShieldCheck,
-  Sun,
   Zap,
 } from "lucide-react";
 import { api } from "./api";
@@ -23,6 +19,7 @@ import StudyCalendarView from "./components/StudyCalendarView";
 import ExamCenterView from "./components/ExamCenterView";
 import FieldDropdown from "./components/FieldDropdown";
 import ContentSettingsModal from "./components/ContentSettingsModal";
+import UserProfileMenu from "./components/UserProfileMenu";
 import "./styles/glassPrism.css";
 
 function formatShortClock(sec) {
@@ -113,7 +110,7 @@ export default function App() {
     loadFieldData(activeField);
   }, [activeField]);
 
-  // Start Live App Study Clock Session + Heartbeat + Close Beacon
+  // Sync Live App Study Clock Session from backend (persists durably in backend every 5s + on close)
   useEffect(() => {
     let mounted = true;
     api
@@ -121,9 +118,11 @@ export default function App() {
       .then((res) => {
         if (!mounted) return;
         const sid = res.session?.sessionId;
+        const started = new Date(res.session?.startedAt || Date.now());
         sessionIdRef.current = sid;
         setSessionId(sid);
-        setSessionStartTime(new Date(res.session?.startedAt || Date.now()));
+        setSessionStartTime(started);
+        setElapsedSeconds(Math.max(0, Math.round((Date.now() - started.getTime()) / 1000)));
         api.getStudyCalendar().then(setCalendarData).catch(() => {});
       })
       .catch(() => {});
@@ -147,9 +146,6 @@ export default function App() {
       mounted = false;
       clearInterval(tick);
       window.removeEventListener("beforeunload", handleUnload);
-      if (sessionIdRef.current) {
-        api.endStudySession(sessionIdRef.current).catch(() => {});
-      }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -312,39 +308,15 @@ export default function App() {
         </nav>
 
         <div className="prism-bar-actions">
-          <span
-            className={`prism-tag ${license?.verified ? "green" : "amber"}`}
-            style={{ cursor: "pointer", padding: "5px 9px" }}
-            onClick={() => setTab("home")}
-            title="License & Stored Credits"
-          >
-            <Coins size={12} /> {license?.credits ?? 0} Cr
-          </span>
-
           <button
             className="prism-tag blue"
             style={{ cursor: "pointer", fontFamily: "monospace", padding: "6px 10px" }}
             onClick={() => setTab("calendar")}
             title={`Session started at ${sessionStartTime.toLocaleTimeString()} — Click to open Study Calendar`}
           >
+            <span className="prism-live-dot" />
             <Clock size={13} />
             {formatShortClock(elapsedSeconds)}
-          </button>
-
-          <button
-            className="prism-theme-btn"
-            onClick={() => setShowSettings(true)}
-            title="Content & Study Settings"
-          >
-            <Settings size={15} />
-          </button>
-
-          <button
-            className="prism-theme-btn"
-            onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
-            title={theme === "dark" ? "Switch to Light Prism" : "Switch to Dark Prism"}
-          >
-            {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
           </button>
 
           <button
@@ -356,6 +328,22 @@ export default function App() {
             <MonitorPlay size={14} />
             {loadingExam ? "Launching..." : "Exam Center"}
           </button>
+
+          <UserProfileMenu
+            candidateName={progress?.candidateName || "John Smith"}
+            activeField={activeField}
+            theme={theme}
+            onToggleTheme={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
+            license={license}
+            onOpenSettings={() => setShowSettings(true)}
+            onOpenCalendar={() => setTab("calendar")}
+            onOpenSubscription={() => {
+              setTab("home");
+              setTimeout(() => {
+                document.getElementById("subscription-panel")?.scrollIntoView({ behavior: "smooth", block: "center" });
+              }, 120);
+            }}
+          />
         </div>
       </header>
 
@@ -375,79 +363,81 @@ export default function App() {
           </div>
         )}
 
-        {tab === "home" && (
-          <HomePage
-            activeField={activeField}
-            fieldName={activeFieldName}
-            health={health}
-            syllabus={syllabus}
-            mlMetrics={mlMetrics}
-            license={license}
-            onVerifyLicense={handleVerifyLicense}
-            verificationReport={verificationReport}
-            progress={progress}
-            history={history}
-            onToggleStep={handleToggleStep}
-            onToggleTopic={handleToggleTopic}
-            onUpdateName={handleUpdateName}
-            onStartExam={handleStartExam}
-            onNavigate={handleNavigate}
-            loadingExam={loadingExam}
-          />
-        )}
+        <div key={tab} className="prism-page-enter">
+          {tab === "home" && (
+            <HomePage
+              activeField={activeField}
+              fieldName={activeFieldName}
+              health={health}
+              syllabus={syllabus}
+              mlMetrics={mlMetrics}
+              license={license}
+              onVerifyLicense={handleVerifyLicense}
+              verificationReport={verificationReport}
+              progress={progress}
+              history={history}
+              onToggleStep={handleToggleStep}
+              onToggleTopic={handleToggleTopic}
+              onUpdateName={handleUpdateName}
+              onStartExam={handleStartExam}
+              onNavigate={handleNavigate}
+              loadingExam={loadingExam}
+            />
+          )}
 
-        {tab === "syllabus" && (
-          <SyllabusView
-            activeField={activeField}
-            fieldName={activeFieldName}
-            syllabus={syllabus}
-            onStartExam={handleStartExam}
-            loadingExam={loadingExam}
-          />
-        )}
+          {tab === "syllabus" && (
+            <SyllabusView
+              activeField={activeField}
+              fieldName={activeFieldName}
+              syllabus={syllabus}
+              onStartExam={handleStartExam}
+              loadingExam={loadingExam}
+            />
+          )}
 
-        {tab === "papers" && (
-          <PapersArchiveView
-            field={activeField}
-            fieldName={activeFieldName}
-            papers={papers}
-            contentSettings={progress?.contentSettings}
-            bookmarks={bookmarks}
-            onToggleBookmark={handleToggleBookmark}
-            onStartExam={handleStartExam}
-            loadingExam={loadingExam}
-          />
-        )}
+          {tab === "papers" && (
+            <PapersArchiveView
+              field={activeField}
+              fieldName={activeFieldName}
+              papers={papers}
+              contentSettings={progress?.contentSettings}
+              bookmarks={bookmarks}
+              onToggleBookmark={handleToggleBookmark}
+              onStartExam={handleStartExam}
+              loadingExam={loadingExam}
+            />
+          )}
 
-        {tab === "ml" && (
-          <MLLabView
-            activeField={activeField}
-            fieldName={activeFieldName}
-            mlMetrics={mlMetrics}
-            verificationReport={verificationReport}
-            onRetrained={() => loadFieldData(activeField)}
-          />
-        )}
+          {tab === "ml" && (
+            <MLLabView
+              activeField={activeField}
+              fieldName={activeFieldName}
+              mlMetrics={mlMetrics}
+              verificationReport={verificationReport}
+              onRetrained={() => loadFieldData(activeField)}
+            />
+          )}
 
-        {tab === "vault" && (
-          <VaultAndBlitzView
-            bookmarks={bookmarks}
-            onRemoveBookmark={(qid) =>
-              setBookmarks((prev) => prev.filter((b) => b.qid !== qid))
-            }
-            onClearBookmarks={() => setBookmarks([])}
-          />
-        )}
+          {tab === "vault" && (
+            <VaultAndBlitzView
+              bookmarks={bookmarks}
+              onRemoveBookmark={(qid) =>
+                setBookmarks((prev) => prev.filter((b) => b.qid !== qid))
+              }
+              onClearBookmarks={() => setBookmarks([])}
+            />
+          )}
 
-        {tab === "calendar" && (
-          <StudyCalendarView
-            calendarData={calendarData}
-            sessionStartTime={sessionStartTime}
-            elapsedSeconds={elapsedSeconds}
-            activeField={activeField}
-            onRefresh={refreshCalendar}
-          />
-        )}
+          {tab === "calendar" && (
+            <StudyCalendarView
+              calendarData={calendarData}
+              sessionStartTime={sessionStartTime}
+              elapsedSeconds={elapsedSeconds}
+              activeField={activeField}
+              onRefresh={refreshCalendar}
+            />
+          )}
+        </div>
       </main>
 
       {showSettings && (
