@@ -1,17 +1,38 @@
 {
   "attempts": [
     {
-      "_id": "6b20e25f6007bb301e87da60",
+      "_id": "6b20f198dfac75176cc04110",
       "attemptId": "GATE27-CS-464672",
+      "__v": 0,
+      "candidateName": "John Smith",
+      "createdAt": "2026-12-15T07:51:52.747Z",
+      "durationSeconds": 3600,
       "field": "CS",
       "fieldName": "Computer Science & IT",
-      "title": "GATE 2027 CS Section Drill: GA-1",
       "mode": "section-drill",
+      "paletteStates": {
+        "VER_GA_1": "answered",
+        "VER_GA_5": "answered",
+        "VER_GA_6": "answered",
+        "CS_2016_CS_GA_4_77": "answered",
+        "CS_2022_CS_GA_5": "not_answered",
+        "CS_2024_CS2_GA_1": "answered",
+        "CS_2019_CS_GA_43": "answered",
+        "CS_GATE2016-Set-1_GA_9_25": "not_answered",
+        "CS_2023_CS_GA_8": "answered",
+        "CS_2021_CS_GA_3": "not_answered",
+        "CS_2016_CS_GA_21": "answered",
+        "CS_2016_CS_GA_10_95": "not_answered",
+        "CS_GATE2016-Set-2_GA_10_22": "not_answered",
+        "CS_GATE2016-Set-2_GA_3": "answered",
+        "CS_2016_CS_GA_9_25": "not_answered",
+        "CS_2020_CS_GA_3": "not_answered",
+        "CS_GATE2016-Set-1_GA_3": "answered",
+        "CS_GATE2016-Set-2_GA_4": "answered",
+        "CS_2016_CS_GA_3_76": "answered",
+        "CS_GATE2016-Set-1_GA_7": "answered"
+      },
       "paperId": null,
-      "candidateName": "John Smith",
-      "status": "submitted",
-      "durationSeconds": 3600,
-      "timeLeftSeconds": 3490,
       "questionIds": [
         "VER_GA_1",
         "VER_GA_5",
@@ -488,27 +509,20 @@
           "inSyllabus": true
         }
       ],
-      "paletteStates": {
-        "VER_GA_1": "answered",
-        "VER_GA_5": "answered",
-        "VER_GA_6": "answered",
-        "CS_2016_CS_GA_4_77": "answered",
-        "CS_2022_CS_GA_5": "not_answered",
-        "CS_2024_CS2_GA_1": "answered",
-        "CS_2019_CS_GA_43": "answered",
-        "CS_GATE2016-Set-1_GA_9_25": "not_answered",
-        "CS_2023_CS_GA_8": "answered",
-        "CS_2021_CS_GA_3": "not_answered",
-        "CS_2016_CS_GA_21": "answered",
-        "CS_2016_CS_GA_10_95": "not_answered",
-        "CS_GATE2016-Set-2_GA_10_22": "not_answered",
-        "CS_GATE2016-Set-2_GA_3": "answered",
-        "CS_2016_CS_GA_9_25": "not_answered",
-        "CS_2020_CS_GA_3": "not_answered",
-        "CS_GATE2016-Set-1_GA_3": "answered",
-        "CS_GATE2016-Set-2_GA_4": "answered",
-        "CS_2016_CS_GA_3_76": "answered",
-        "CS_GATE2016-Set-1_GA_7": "answered"
+      "responses": {
+        "VER_GA_1": "B",
+        "VER_GA_5": "C",
+        "VER_GA_6": "B",
+        "CS_2016_CS_GA_4_77": "C",
+        "CS_2024_CS2_GA_1": "B",
+        "CS_2019_CS_GA_43": "D",
+        "CS_2023_CS_GA_8": "B",
+        "CS_2016_CS_GA_21": "D",
+        "CS_GATE2016-Set-2_GA_3": "C",
+        "CS_GATE2016-Set-1_GA_3": "C",
+        "CS_GATE2016-Set-2_GA_4": "D",
+        "CS_2016_CS_GA_3_76": "C",
+        "CS_GATE2016-Set-1_GA_7": "D"
       },
       "scoreSummary": {
         "rawScore": 3,
@@ -656,32 +670,18 @@
         ]
       },
       "startedAt": "2026-12-15T06:46:55.168Z",
-      "createdAt": "2026-12-15T06:46:55.169Z",
-      "updatedAt": "2026-12-15T06:48:45.597Z",
-      "__v": 0,
-      "responses": {
-        "VER_GA_1": "B",
-        "VER_GA_5": "C",
-        "VER_GA_6": "B",
-        "CS_2016_CS_GA_4_77": "C",
-        "CS_2024_CS2_GA_1": "B",
-        "CS_2019_CS_GA_43": "D",
-        "CS_2023_CS_GA_8": "B",
-        "CS_2016_CS_GA_21": "D",
-        "CS_GATE2016-Set-2_GA_3": "C",
-        "CS_GATE2016-Set-1_GA_3": "C",
-        "CS_GATE2016-Set-2_GA_4": "D",
-        "CS_2016_CS_GA_3_76": "C",
-        "CS_GATE2016-Set-1_GA_7": "D"
-      },
-      "submittedAt": "2026-12-15T06:48:45.594Z"
+      "status": "submitted",
+      "submittedAt": "2026-12-15T06:48:45.594Z",
+      "timeLeftSeconds": 3490,
+      "title": "GATE 2027 CS Section Drill: GA-1",
+      "updatedAt": "2026-12-15T07:51:52.747Z"
     },
     {
-      "_id": "6b20df5ab49bd4c5e9b714cc",
+      "_id": "6b20f198dfac75176cc04112",
       "attemptId": "GATE27-CS-29FDF0",
       "__v": 0,
       "candidateName": "John Smith",
-      "createdAt": "2026-12-15T06:34:02.688Z",
+      "createdAt": "2026-12-15T07:51:52.752Z",
       "durationSeconds": 10800,
       "field": "CS",
       "fieldName": "Computer Science & IT",
@@ -2273,11 +2273,11 @@
       "status": "in_progress",
       "timeLeftSeconds": 10800,
       "title": "CS — Computer Science & IT Mock (GATE 2027 Pattern & ML Blueprint)",
-      "updatedAt": "2026-12-15T06:34:02.688Z"
+      "updatedAt": "2026-12-15T07:51:52.752Z"
     }
   ],
   "progress": {
-    "_id": "6b20df5ab49bd4c5e9b714c8",
+    "_id": "6b20f198dfac75176cc0410c",
     "profileId": "default",
     "__v": 0,
     "candidateName": "John Smith",
@@ -2296,13 +2296,31 @@
       "showConfidenceBadges": true,
       "paperFontSize": 15
     },
-    "createdAt": "2026-12-15T06:34:02.679Z",
+    "createdAt": "2026-12-15T07:51:52.737Z",
     "dailyGoalHours": 4,
     "selectedField": "CS",
     "targetYear": 2027,
-    "updatedAt": "2026-12-15T06:34:02.679Z"
+    "updatedAt": "2026-12-15T07:51:52.737Z"
   },
   "sessions": [
+    {
+      "sessionId": "SESS-E3C17049",
+      "dateKey": "2026-12-15",
+      "field": "CS",
+      "startedAt": "2026-12-15T07:51:52.780Z",
+      "endedAt": "2026-12-15T07:53:50.720Z",
+      "durationSeconds": 118,
+      "status": "closed"
+    },
+    {
+      "sessionId": "SESS-6DAA00D3",
+      "dateKey": "2026-12-15",
+      "field": "CS",
+      "startedAt": "2026-12-15T07:15:50.940Z",
+      "endedAt": "2026-12-15T07:16:26.528Z",
+      "durationSeconds": 36,
+      "status": "closed"
+    },
     {
       "sessionId": "SESS-6A7C365E",
       "dateKey": "2026-12-15",
@@ -2377,17 +2395,17 @@
     }
   ],
   "license": {
-    "_id": "6b20df5ab49bd4c5e9b714ca",
+    "_id": "6b20f198dfac75176cc0410e",
     "profileId": "default",
     "__v": 0,
-    "createdAt": "2026-12-15T06:34:02.684Z",
+    "createdAt": "2026-12-15T07:51:52.744Z",
     "credits": 0,
     "lastResponse": null,
     "licenseKeyMasked": "",
     "plan": "Unverified",
     "serverUrl": "https://license-server-8k98-git-main-quantum-physics-065s-projects.vercel.app",
     "statusText": "Keys Not Configured in .env",
-    "updatedAt": "2026-12-15T06:34:02.684Z",
+    "updatedAt": "2026-12-15T07:51:52.744Z",
     "verified": false
   }
 }

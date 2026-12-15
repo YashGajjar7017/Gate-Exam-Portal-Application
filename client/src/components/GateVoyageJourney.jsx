@@ -2,10 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Anchor,
   ArrowDown,
-  BookOpen,
-  Brain,
   CheckCircle2,
   Compass,
+  Eye,
   MonitorPlay,
   PackageCheck,
   Ship,
@@ -14,52 +13,137 @@ import {
 
 const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
 const lerp = (a, b, t) => a + (b - a) * clamp(t);
-const seg = (p, start, end) => clamp((p - start) / Math.max(0.0001, end - start));
+const smoothstep = (t) => {
+  const c = clamp(t);
+  return c * c * (3 - 2 * c);
+};
+const seg = (p, start, end) => smoothstep((p - start) / Math.max(0.0001, end - start));
 
 const VOYAGE_STAGES = [
   {
     id: 0,
-    tag: "01 • Boat Edge",
-    title: "All GATE Contents Ready at Bow Edge",
-    desc: "You stand at the edge of the starter boat where every GATE 2027 subject, 25-year paper, syllabus lock, and ML predictor floats ready to board.",
+    tag: "01 • Boat Edge POV",
+    title: "Standing on the Boat Edge — All GATE Contents On Deck",
+    desc: "From your first-person 3D perspective on the starter boat bow, explore the official GATE 2027 syllabus lock, 25-year papers, and live ML predictor across 3D liquid waves.",
     icon: Compass,
   },
   {
     id: 1,
-    tag: "02 • Boarding Ship",
-    title: "Boat Transfers You to the Knowledge Ship",
-    desc: "As you scroll, your boat pulls alongside the flagship 35-branch vessel and transfers your study profile cleanly aboard the main deck.",
+    tag: "02 • Boat to Ship",
+    title: "Gliding Across 3D Waves to Board the Flagship Vessel",
+    desc: "The camera sweeps forward alongside your boat as it docks beside the multi-deck GATE 2027 Cargo Ship — stepping your study profile aboard.",
     icon: Ship,
   },
   {
     id: 2,
     tag: "03 • Docking Station",
-    title: "Ship Enters the IITM Docking Station",
-    desc: "The liner glides across liquid waves into the illuminated GATE Docking Terminal where gantry cranes prepare your syllabus payload.",
+    title: "Approaching the 3D IITM Harbor Docking Station",
+    desc: "Looking down the 3D bow deck as the liner enters the illuminated port terminal, aligning cleanly beneath the towering gantry crane.",
     icon: Anchor,
   },
   {
     id: 3,
-    tag: "04 • Cargo Reveal",
-    title: "Verified Cargo Crates Unloaded at Pier",
-    desc: "All structured cargo — GA 15m, Core 85m, 3x Answer-Key Verified Sets & ML Blueprints — unpacks cleanly onto the dock platform.",
+    tag: "04 • Cargo Showcase",
+    title: "3D Cargo Unloaded — Syllabus, Papers & Verified Keys",
+    desc: "The 3D crane hoists glowing cargo containers out of the ship hold onto the illuminated pier — packed with verified answers and step solutions.",
     icon: PackageCheck,
   },
   {
     id: 4,
-    tag: "05 • Loading Truck",
-    title: "Cargo Moves Directly Into Express Truck",
-    desc: "The overhead crane slides your curated exam crates straight into the express transport truck bed for rapid mock dispatch.",
+    tag: "05 • Cargo to Truck",
+    title: "Loading 3D Containers Directly Into the Express Truck",
+    desc: "Camera orbits onto the dockside highway lane as the crane lowers every calibrated cargo crate straight into the waiting 3D Express Truck.",
     icon: Truck,
   },
   {
     id: 5,
     tag: "06 • Delivered to You",
-    title: "Truck Delivers Complete Studio Back to You",
-    desc: "The express truck rolls along the glass highway right back to you with a calibrated 65-Question Official CBT Mock ready to launch.",
+    title: "Express Truck Drives Back to You — Ready for CBT Launch",
+    desc: "The 3D truck surges along the glowing glass highway right back to your finish gate, delivering a calibrated 65-Question GATE 2027 Exam Center.",
     icon: MonitorPlay,
   },
 ];
+
+// True 3D perspective camera projection with yaw & pitch rotation
+function project3D(wx, wy, wz, cam, w, h) {
+  const dx = wx - cam.x;
+  const dy = wy - cam.y;
+  const dz = wz - cam.z;
+
+  const cy = Math.cos(cam.yaw);
+  const sy = Math.sin(cam.yaw);
+  const rx = dx * cy - dz * sy;
+  const rz1 = dx * sy + dz * cy;
+
+  const cp = Math.cos(cam.pitch);
+  const sp = Math.sin(cam.pitch);
+  const ry = dy * cp - rz1 * sp;
+  const rz = dy * sp + rz1 * cp;
+
+  if (rz < 12) return null;
+  const fov = Math.min(w, h) * 0.92;
+  const scale = fov / rz;
+  return {
+    x: w * 0.5 + rx * scale,
+    y: h * 0.52 - ry * scale,
+    z: rz,
+    scale,
+  };
+}
+
+function drawPoly3D(ctx, pts3D, cam, w, h, fill, stroke = null, lineWidth = 1) {
+  const proj = pts3D.map((p) => project3D(p[0], p[1], p[2], cam, w, h));
+  if (proj.some((p) => !p)) return null;
+  ctx.beginPath();
+  ctx.moveTo(proj[0].x, proj[0].y);
+  for (let i = 1; i < proj.length; i++) ctx.lineTo(proj[i].x, proj[i].y);
+  ctx.closePath();
+  if (fill) {
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = lineWidth;
+    ctx.stroke();
+  }
+  return proj;
+}
+
+function drawBox3D(ctx, cx, cy, cz, sx, sy, sz, cam, w, h, colors) {
+  const hx = sx / 2;
+  const hy = sy / 2;
+  const hz = sz / 2;
+  const v = [
+    [cx - hx, cy - hy, cz - hz], // 0
+    [cx + hx, cy - hy, cz - hz], // 1
+    [cx + hx, cy + hy, cz - hz], // 2
+    [cx - hx, cy + hy, cz - hz], // 3
+    [cx - hx, cy - hy, cz + hz], // 4
+    [cx + hx, cy - hy, cz + hz], // 5
+    [cx + hx, cy + hy, cz + hz], // 6
+    [cx - hx, cy + hy, cz + hz], // 7
+  ];
+
+  const faces = [
+    { pts: [v[3], v[2], v[6], v[7]], color: colors.top },
+    { pts: [v[0], v[1], v[2], v[3]], color: colors.front },
+    { pts: [v[1], v[5], v[6], v[2]], color: colors.side },
+    { pts: [v[0], v[4], v[7], v[3]], color: colors.side },
+    { pts: [v[4], v[5], v[6], v[7]], color: colors.back || colors.front },
+  ];
+
+  // Painter's depth sort per face
+  faces.sort((a, b) => {
+    const za = a.pts.reduce((s, p) => s + p[2] - cam.z, 0) / 4;
+    const zb = b.pts.reduce((s, p) => s + p[2] - cam.z, 0) / 4;
+    return zb - za;
+  });
+
+  for (const f of faces) {
+    drawPoly3D(ctx, f.pts, cam, w, h, f.color, colors.stroke || "rgba(255,255,255,0.28)", 1);
+  }
+}
 
 export default function GateVoyageJourney({
   activeField = "CS",
@@ -68,44 +152,69 @@ export default function GateVoyageJourney({
   onStartExam,
   onScrollToHub,
 }) {
-  const sectionRef = useRef(null);
-  const stageRefs = useRef([]);
+  const runwayRef = useRef(null);
+  const canvasRef = useRef(null);
   const [smoothP, setSmoothP] = useState(0);
+  const [mouseTilt, setMouseTilt] = useState({ x: 0, y: 0 });
   const targetPRef = useRef(0);
   const currentPRef = useRef(0);
+  const mouseRef = useRef({ x: 0, y: 0 });
+  const timeRef = useRef(0);
 
   useEffect(() => {
-    let rafId = null;
-
-    const computeScrollTarget = () => {
-      const el = sectionRef.current;
+    const onScroll = () => {
+      const el = runwayRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
-      const totalScrollable = Math.max(260, el.offsetHeight - window.innerHeight * 0.65);
-      const passed = clamp((-rect.top + window.innerHeight * 0.18) / totalScrollable);
-      targetPRef.current = passed;
+      const totalScrollable = Math.max(300, el.offsetHeight - window.innerHeight * 0.92);
+      targetPRef.current = clamp((-rect.top + 60) / totalScrollable);
     };
-
-    const tick = () => {
-      const diff = targetPRef.current - currentPRef.current;
-      if (Math.abs(diff) > 0.0008) {
-        currentPRef.current += diff * 0.11;
-        setSmoothP(currentPRef.current);
-      } else if (currentPRef.current !== targetPRef.current) {
-        currentPRef.current = targetPRef.current;
-        setSmoothP(currentPRef.current);
-      }
-      rafId = requestAnimationFrame(tick);
-    };
-
-    computeScrollTarget();
-    window.addEventListener("scroll", computeScrollTarget, { passive: true });
-    window.addEventListener("resize", computeScrollTarget, { passive: true });
-    rafId = requestAnimationFrame(tick);
-
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     return () => {
-      window.removeEventListener("scroll", computeScrollTarget);
-      window.removeEventListener("resize", computeScrollTarget);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  // Continuous 60fps 3D perspective render + liquid scroll interpolation
+  useEffect(() => {
+    let rafId = null;
+    let lastTs = performance.now();
+
+    const frame = (now) => {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      timeRef.current += dt;
+
+      const diff = targetPRef.current - currentPRef.current;
+      currentPRef.current += diff * 0.11;
+      const p = currentPRef.current;
+      if (Math.abs(diff) > 0.0005) {
+        setSmoothP(p);
+      }
+
+      const canvas = canvasRef.current;
+      if (canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        if (w > 0 && h > 0) {
+          if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+            canvas.width = Math.floor(w * dpr);
+            canvas.height = Math.floor(h * dpr);
+          }
+          const ctx = canvas.getContext("2d");
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          render3DScene(ctx, w, h, p, timeRef.current, mouseRef.current);
+        }
+      }
+      rafId = requestAnimationFrame(frame);
+    };
+
+    rafId = requestAnimationFrame(frame);
+    return () => {
       if (rafId) cancelAnimationFrame(rafId);
     };
   }, []);
@@ -120,349 +229,381 @@ export default function GateVoyageJourney({
   }, [smoothP]);
 
   const scrollToStage = (idx) => {
-    const card = stageRefs.current[idx];
-    if (card) {
-      const top = card.getBoundingClientRect().top + window.scrollY - 140;
-      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-    }
+    const el = runwayRef.current;
+    if (!el) return;
+    const totalScrollable = Math.max(300, el.offsetHeight - window.innerHeight * 0.92);
+    const targetFrac = [0.05, 0.24, 0.43, 0.6, 0.76, 0.96][idx] ?? 0;
+    const absTop = el.getBoundingClientRect().top + window.scrollY - 60 + targetFrac * totalScrollable;
+    window.scrollTo({ top: Math.max(0, absTop), behavior: "smooth" });
   };
 
-  // Liquid scroll-interpolated scene coordinates inside 820 x 290 SVG viewBox
-  const p = smoothP;
-  const boatX = lerp(65, 165, seg(p, 0.04, 0.24));
-  const boatBobY = Math.sin(p * Math.PI * 10) * 3;
-  const boatFade = 1 - seg(p, 0.36, 0.5);
-
-  const shipX = lerp(245, 435, seg(p, 0.25, 0.52));
-  const shipBobY = Math.sin(p * Math.PI * 8 + 1.2) * 2.5 * (1 - seg(p, 0.45, 0.56));
-
-  // User position:
-  // Stage 0: edge of boat -> Stage 1: transfers onto ship -> Stage 2: rides ship to dock
-  // Stage 3-5: waits cleanly at final right-side finish platform to receive truck delivery!
-  const userOnBoatX = boatX + 74;
-  const userOnShipX = shipX + 66;
-  const userX =
-    p < 0.16
-      ? userOnBoatX
-      : p < 0.34
-      ? lerp(userOnBoatX, userOnShipX, seg(p, 0.16, 0.32))
-      : p < 0.54
-      ? userOnShipX
-      : p < 0.7
-      ? lerp(userOnShipX, 742, seg(p, 0.54, 0.68))
-      : 742;
-
-  const userJumpArcY =
-    p >= 0.16 && p <= 0.32
-      ? -Math.sin(seg(p, 0.16, 0.32) * Math.PI) * 28
-      : p >= 0.54 && p <= 0.68
-      ? -Math.sin(seg(p, 0.54, 0.68) * Math.PI) * 18
-      : 0;
-  const userY = (p < 0.32 ? 194 + boatBobY : p < 0.54 ? 174 + shipBobY : 186) + userJumpArcY;
-
-  // Cargo crate coordinates (appears inside ship -> lifts onto dock -> loads onto truck -> rides with truck to user)
-  const cargoScale = lerp(0.5, 1, seg(p, 0.48, 0.6));
-  const cargoOpacity = seg(p, 0.46, 0.56);
-  const truckX =
-    p < 0.82
-      ? 572
-      : lerp(572, 672, seg(p, 0.82, 0.98));
-
-  const cargoX =
-    p < 0.56
-      ? shipX + 95
-      : p < 0.68
-      ? lerp(shipX + 95, 512, seg(p, 0.56, 0.66))
-      : p < 0.82
-      ? lerp(512, truckX + 18, seg(p, 0.68, 0.8))
-      : truckX + 18;
-
-  const cargoY =
-    p < 0.56
-      ? 162
-      : p < 0.68
-      ? 162 - Math.sin(seg(p, 0.56, 0.66) * Math.PI) * 34
-      : p < 0.82
-      ? lerp(162, 178, seg(p, 0.68, 0.8)) - Math.sin(seg(p, 0.68, 0.8) * Math.PI) * 28
-      : 178;
-
-  const craneHookX = cargoX + 20;
-  const craneHookY = p < 0.82 ? cargoY - 8 : 138;
-  const deliveryGlow = seg(p, 0.88, 1.0);
   const currentStage = VOYAGE_STAGES[activeStageIdx];
+  const StageIcon = currentStage.icon;
 
   return (
-    <section ref={sectionRef} className="liquid-voyage-section">
-      {/* Left Sticky Liquid Animation Canvas */}
-      <div className="liquid-sticky-wrap">
-        <div className="glass-card prism-edge liquid-stage-card">
-          {/* Header Row */}
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 12 }}>
-            <div>
-              <span className="prism-tag blue" style={{ fontSize: 11 }}>
-                {currentStage.tag} • {activeField} Liquid Journey
+    <section ref={runwayRef} className="cinema-voyage-runway">
+      <div
+        className="cinema-sticky-viewport"
+        onMouseMove={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+          mouseRef.current = { x: nx, y: ny };
+          setMouseTilt({ x: nx, y: ny });
+        }}
+        onMouseLeave={() => {
+          mouseRef.current = { x: 0, y: 0 };
+          setMouseTilt({ x: 0, y: 0 });
+        }}
+      >
+        {/* Full-Screen 3D Perspective Canvas */}
+        <canvas ref={canvasRef} className="cinema-canvas-3d" />
+
+        {/* On-Image Top HUD (Content directly over 3D scene — zero side textarea!) */}
+        <div className="cinema-hud-top">
+          <div
+            className="cinema-glass-overlay"
+            style={{
+              transform: `perspective(1100px) rotateX(${(-mouseTilt.y * 2.2).toFixed(2)}deg) rotateY(${(mouseTilt.x * 2.5).toFixed(2)}deg)`,
+            }}
+          >
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginBottom: 8 }}>
+              <span className="prism-tag blue" style={{ color: "#bae6fd", borderColor: "rgba(56,189,248,0.45)" }}>
+                <StageIcon size={12} /> {currentStage.tag}
               </span>
-              <h2 style={{ margin: "6px 0 2px", fontSize: "clamp(18px, 2vw, 22px)", fontWeight: 800, letterSpacing: "-0.02em" }}>
-                {currentStage.title}
-              </h2>
+              <span className="prism-tag purple" style={{ color: "#ddd6fe", borderColor: "rgba(167,139,250,0.4)" }}>
+                <Eye size={12} /> 3D User Perspective • {activeField}
+              </span>
             </div>
-
-            <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-              <button
-                type="button"
-                className="btn-prism-glass btn-prism-sm"
-                onClick={onScrollToHub}
-              >
-                Studio Hub <ArrowDown size={13} />
-              </button>
-              <button
-                type="button"
-                className="btn-prism-primary"
-                style={{ padding: "7px 14px", fontSize: 12 }}
-                onClick={() => onStartExam({ field: activeField, mode: "ml-mock-2027" })}
-              >
-                <MonitorPlay size={13} /> Launch CBT
-              </button>
-            </div>
+            <h1 style={{ margin: "0 0 6px", fontSize: "clamp(19px, 2.3vw, 27px)", fontWeight: 800, letterSpacing: "-0.02em", lineHeight: 1.18 }}>
+              {currentStage.title}
+            </h1>
+            <p style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: "rgba(226, 232, 240, 0.90)" }}>
+              {currentStage.desc}
+            </p>
           </div>
 
-          {/* Interactive SVG Liquid Ocean + Dock + Highway Canvas */}
-          <div className="liquid-canvas-box">
-            <svg viewBox="0 0 820 290" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="liqSky" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0.22" />
-                  <stop offset="50%" stopColor="#6366f1" stopOpacity="0.16" />
-                  <stop offset="100%" stopColor="#10b981" stopOpacity="0.16" />
-                </linearGradient>
-                <linearGradient id="liqWater" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.58" />
-                  <stop offset="100%" stopColor="#1e3a8a" stopOpacity="0.88" />
-                </linearGradient>
-                <linearGradient id="liqHull" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#2563eb" />
-                  <stop offset="100%" stopColor="#4f46e5" />
-                </linearGradient>
-                <linearGradient id="liqCargo" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#34d399" />
-                  <stop offset="100%" stopColor="#0ea5e9" />
-                </linearGradient>
-              </defs>
-
-              <rect x="0" y="0" width="820" height="290" fill="url(#liqSky)" />
-
-              {/* Soft Prism Glow Orbs */}
-              <circle cx={lerp(130, 680, p)} cy="74" r="56" fill="#38bdf8" opacity="0.16" />
-              <circle cx={lerp(660, 220, p)} cy="62" r="44" fill="#a78bfa" opacity="0.16" />
-
-              {/* Floating Content Pills around Boat Edge (Stage 1) */}
-              <g opacity={1 - seg(p, 0.12, 0.28)} transform={`translate(0, ${Math.sin(p * 12) * 3})`}>
-                <g transform="translate(26, 48)">
-                  <rect width="118" height="26" rx="13" fill="rgba(255,255,255,0.88)" />
-                  <text x="59" y="17" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#0f172a">
-                    Syllabus Lock 100m
-                  </text>
-                </g>
-                <g transform="translate(154, 42)">
-                  <rect width="104" height="26" rx="13" fill="rgba(255,255,255,0.88)" />
-                  <text x="52" y="17" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#4338ca">
-                    {health?.counts?.totalPapersAllFields ?? 560} Papers
-                  </text>
-                </g>
-                <g transform="translate(46, 84)">
-                  <rect width="122" height="26" rx="13" fill="rgba(255,255,255,0.88)" />
-                  <text x="61" y="17" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#0369a1">
-                    ML Acc {(health?.mlAccuracy ? health.mlAccuracy * 100 : 92.7).toFixed(1)}%
-                  </text>
-                </g>
-              </g>
-
-              {/* Docking Station & Highway Deck (Right half: x=455..820) */}
-              <g>
-                {/* Pier / Dock Platform */}
-                <rect x="458" y="206" width="362" height="20" rx="4" fill="#334155" />
-                <rect x="458" y="206" width="362" height="4" fill="#38bdf8" opacity="0.65" />
-                {/* Highway Lane markings */}
-                <line x1="560" y1="216" x2="800" y2="216" stroke="#94a3b8" strokeDasharray="10 8" strokeWidth="1.5" opacity="0.7" />
-                {/* Gantry Crane at Dock */}
-                <rect x="488" y="96" width="10" height="110" rx="3" fill="#64748b" />
-                <rect x="482" y="92" width="138" height="10" rx="4" fill="#94a3b8" />
-                <line
-                  x1={clamp(craneHookX, 495, 615)}
-                  y1="102"
-                  x2={clamp(craneHookX, 495, 615)}
-                  y2={clamp(craneHookY, 108, 185)}
-                  stroke="#e2e8f0"
-                  strokeWidth="2"
-                  opacity={seg(p, 0.44, 0.56) * (1 - seg(p, 0.8, 0.86))}
-                />
-                <text x="498" y="84" fontSize="10" fontWeight="800" fill="#e2e8f0" letterSpacing="0.06em">
-                  IITM DOCKING STATION
-                </text>
-              </g>
-
-              {/* Liquid Animated Ocean Waves (Left water zone x=0..480) */}
-              <g>
-                <g className="liquid-wave-path-slow" opacity="0.55">
-                  <path
-                    d="M0 222 Q 45 212 90 222 T 180 222 T 270 222 T 360 222 T 450 222 T 540 222 T 630 222 T 720 222 T 810 222 T 900 222 T 990 222 L 990 295 L 0 295 Z"
-                    fill="#38bdf8"
-                  />
-                </g>
-                <g className="liquid-wave-path">
-                  <path
-                    d="M0 228 Q 50 218 100 228 T 200 228 T 300 228 T 400 228 T 500 228 T 600 228 T 700 228 T 800 228 T 900 228 T 1000 228 L 1000 295 L 0 295 Z"
-                    fill="url(#liqWater)"
-                  />
-                </g>
-                <rect x="458" y="226" width="362" height="64" fill="#1e293b" opacity="0.92" />
-              </g>
-
-              {/* Starter Boat (Stage 1 -> transfers user to ship) */}
-              <g transform={`translate(${boatX}, ${212 + boatBobY})`} opacity={boatFade}>
-                <path d="M0 0 L96 0 L82 18 L12 18 Z" fill="#0ea5e9" stroke="#bae6fd" strokeWidth="1.5" />
-                <rect x="18" y="-12" width="34" height="12" rx="4" fill="#ffffff" opacity="0.9" />
-                <text x="35" y="-3" textAnchor="middle" fontSize="8" fontWeight="800" fill="#0369a1">
-                  BOAT
-                </text>
-              </g>
-
-              {/* Cargo Liner Ship (Stage 2 -> sails to Dock Stage 3) */}
-              <g transform={`translate(${shipX}, ${194 + shipBobY})`}>
-                <path d="M0 10 L146 10 L132 34 L14 34 Z" fill="url(#liqHull)" stroke="#93c5fd" strokeWidth="1.5" />
-                <rect x="20" y="-14" width="44" height="24" rx="5" fill="#f8fafc" />
-                <rect x="26" y="-8" width="12" height="8" rx="2" fill="#0284c7" />
-                <rect x="42" y="-8" width="12" height="8" rx="2" fill="#0284c7" />
-                <rect x="74" y="-6" width="54" height="16" rx="3" fill="rgba(56,189,248,0.28)" stroke="#7dd3fc" />
-                <text x="101" y="5" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#ffffff">
-                  GATE SHIP
-                </text>
-              </g>
-
-              {/* Express Delivery Truck (Stage 5 receives cargo -> Stage 6 drives to user) */}
-              <g transform={`translate(${truckX}, 178)`}>
-                {/* Flatbed + Trailer Frame */}
-                <rect x="0" y="14" width="64" height="10" rx="3" fill="#475569" />
-                {/* Truck Cab */}
-                <path d="M64 4 L88 4 L96 14 L96 26 L64 26 Z" fill="#0071e3" stroke="#93c5fd" strokeWidth="1.2" />
-                <rect x="70" y="7" width="15" height="8" rx="2" fill="#e0f2fe" />
-                {/* Wheels */}
-                <circle cx="16" cy="27" r="6" fill="#0f172a" stroke="#cbd5e1" strokeWidth="2" />
-                <circle cx="48" cy="27" r="6" fill="#0f172a" stroke="#cbd5e1" strokeWidth="2" />
-                <circle cx="82" cy="27" r="6" fill="#0f172a" stroke="#cbd5e1" strokeWidth="2" />
-                <text x="30" y="39" textAnchor="middle" fontSize="8" fontWeight="700" fill="#cbd5e1">
-                  EXPRESS TRUCK
-                </text>
-              </g>
-
-              {/* GATE Cargo Crates (Moves Ship -> Dock -> Truck -> User) */}
-              <g
-                transform={`translate(${cargoX}, ${cargoY}) scale(${cargoScale})`}
-                opacity={cargoOpacity}
-              >
-                <rect x="0" y="-12" width="44" height="24" rx="5" fill="url(#liqCargo)" stroke="#ffffff" strokeWidth="1.5" />
-                <text x="22" y="3" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#082f49">
-                  CARGO
-                </text>
-              </g>
-
-              {/* User Figure (Boat Edge -> Ship -> Finish Gate receiving Truck) */}
-              <g transform={`translate(${userX}, ${userY})`}>
-                {/* Arrival halo when Truck returns to User */}
-                {deliveryGlow > 0.05 && (
-                  <circle cx="0" cy="-6" r={22 + deliveryGlow * 8} fill="#10b981" opacity={deliveryGlow * 0.25} />
-                )}
-                {/* Head */}
-                <circle cx="0" cy="-16" r="6" fill="#fde68a" stroke="#ffffff" strokeWidth="1.5" />
-                {/* Body */}
-                <rect x="-5" y="-9" width="10" height="14" rx="4" fill="#38bdf8" stroke="#ffffff" strokeWidth="1.2" />
-                {/* Legs */}
-                <line x1="-2.5" y1="5" x2="-3.5" y2="14" stroke="#f8fafc" strokeWidth="2.5" strokeLinecap="round" />
-                <line x1="2.5" y1="5" x2="3.5" y2="14" stroke="#f8fafc" strokeWidth="2.5" strokeLinecap="round" />
-                <rect x="-18" y="-34" width="36" height="13" rx="6" fill="#0f172a" opacity="0.82" />
-                <text x="0" y="-25" textAnchor="middle" fontSize="7.5" fontWeight="800" fill="#7dd3fc">
-                  YOU
-                </text>
-              </g>
-
-              {/* Delivery Finish Flag at Stage 6 */}
-              <g transform="translate(768, 152)" opacity={0.45 + deliveryGlow * 0.55}>
-                <line x1="0" y1="0" x2="0" y2="54" stroke="#94a3b8" strokeWidth="2.5" />
-                <rect x="0" y="0" width="38" height="18" rx="4" fill={deliveryGlow > 0.6 ? "#10b981" : "#6366f1"} />
-                <text x="19" y="12" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#fff">
-                  READY
-                </text>
-              </g>
-            </svg>
+          {/* Right Top Floating Telemetry Pills over the Image */}
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", pointerEvents: "auto" }}>
+            <button
+              type="button"
+              className="btn-prism-glass btn-prism-sm"
+              style={{ background: "rgba(15, 23, 42, 0.66)", color: "#e2e8f0", borderColor: "rgba(148,163,184,0.35)" }}
+              onClick={onScrollToHub}
+            >
+              Skip to Studio Hub <ArrowDown size={13} />
+            </button>
+            <button
+              type="button"
+              className="btn-prism-primary"
+              style={{ padding: "7px 15px", fontSize: 12.5 }}
+              onClick={() => onStartExam({ field: activeField, mode: "ml-mock-2027" })}
+            >
+              <MonitorPlay size={14} /> Launch {activeField} CBT
+            </button>
           </div>
+        </div>
 
-          {/* Interactive Stage Progress Dots & Scrub Bar */}
-          <div style={{ marginTop: 14 }}>
-            <div className="prism-progress-track" style={{ height: 6, marginBottom: 10 }}>
-              <div className="prism-progress-fill" style={{ width: `${Math.max(8, Math.round(p * 100))}%` }} />
+        {/* Floating On-Image 3D Context Callout Chips */}
+        <div className="cinema-callout-layer">
+          {activeStageIdx === 0 && (
+            <>
+              <div className="cinema-3d-chip" style={{ left: "14%", bottom: "26%", transform: `translateY(${Math.sin(smoothP * 18) * 5}px)` }}>
+                <div style={{ fontSize: 11, fontWeight: 700, color: "#7dd3fc" }}>ON BOAT DECK</div>
+                <div style={{ fontSize: 12.5, fontWeight: 700 }}>{fieldName} • 100 Marks Syllabus</div>
+              </div>
+              <div className="cinema-3d-chip" style={{ right: "14%", bottom: "32%", transform: `translateY(${Math.cos(smoothP * 16) * 5}px)` }}>
+                <div style={{ fontSize: 11, fontWeight: 700, color: "#c4b5fd" }}>CORPUS LOADED</div>
+                <div style={{ fontSize: 12.5, fontWeight: 700 }}>
+                  {health?.counts?.totalPapersAllFields ?? 560} Papers • ML {(health?.mlAccuracy ? health.mlAccuracy * 100 : 92.7).toFixed(1)}%
+                </div>
+              </div>
+            </>
+          )}
+          {activeStageIdx === 1 && (
+            <div className="cinema-3d-chip" style={{ left: "50%", top: "40%", transform: "translate(-50%, -50%)" }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#38bdf8" }}>BOARDING VESSEL</div>
+              <div style={{ fontSize: 13, fontWeight: 700 }}>Transferring {activeField} Study Kit to Flagship Ship</div>
             </div>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+          )}
+          {activeStageIdx === 2 && (
+            <div className="cinema-3d-chip" style={{ right: "12%", top: "38%" }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#34d399" }}>HARBOR ALIGNMENT</div>
+              <div style={{ fontSize: 13, fontWeight: 700 }}>Docking at IITM GATE 2027 Terminal</div>
+            </div>
+          )}
+          {activeStageIdx === 3 && (
+            <div className="cinema-3d-chip" style={{ right: "14%", top: "42%" }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#6ee7b7" }}>CARGO REVEALED</div>
+              <div style={{ fontSize: 13, fontWeight: 700 }}>GA 15m + Core 85m + 3x Verified Keys</div>
+            </div>
+          )}
+          {activeStageIdx === 4 && (
+            <div className="cinema-3d-chip" style={{ left: "52%", top: "38%", transform: "translateX(-50%)" }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#fcd34d" }}>TRUCK LOADING</div>
+              <div style={{ fontSize: 13, fontWeight: 700 }}>Cargo Locked onto Express Delivery Truck</div>
+            </div>
+          )}
+          {activeStageIdx === 5 && (
+            <div className="cinema-3d-chip" style={{ left: "50%", top: "42%", transform: "translate(-50%, -50%)", borderColor: "rgba(16,185,129,0.75)" }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#34d399" }}>DELIVERY COMPLETE</div>
+              <div style={{ fontSize: 13.5, fontWeight: 800 }}>Full {activeField} CBT Center Delivered Back to You!</div>
+            </div>
+          )}
+        </div>
+
+        {/* Bottom On-Image Glass Progress & Stage Selector */}
+        <div className="cinema-hud-bottom">
+          <div className="prism-progress-track" style={{ height: 5, marginBottom: 10, background: "rgba(255,255,255,0.14)" }}>
+            <div className="prism-progress-fill" style={{ width: `${Math.max(6, Math.round(smoothP * 100))}%` }} />
+          </div>
+          <div className="cinema-sandwich-dots">
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
               {VOYAGE_STAGES.map((st, idx) => (
                 <button
                   key={st.id}
                   type="button"
                   onClick={() => scrollToStage(idx)}
                   className={`prism-pill ${activeStageIdx === idx ? "active" : ""}`}
-                  style={{ fontSize: 11, padding: "4px 10px" }}
+                  style={{
+                    fontSize: 11.5,
+                    padding: "5px 11px",
+                    color: activeStageIdx === idx ? "#fff" : "rgba(226,232,240,0.82)",
+                  }}
                 >
                   {idx < activeStageIdx && <CheckCircle2 size={11} />}
                   {st.tag}
                 </button>
               ))}
             </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Right Column: Sandwich Layers Revealed One-by-One on Scroll */}
-      <div className="sandwich-stack">
-        {VOYAGE_STAGES.map((st, idx) => {
-          const Icon = st.icon;
-          const stateClass =
-            idx === activeStageIdx ? "active" : idx < activeStageIdx ? "passed" : "upcoming";
-          return (
-            <div
-              key={st.id}
-              ref={(el) => {
-                stageRefs.current[idx] = el;
-              }}
-              onClick={() => scrollToStage(idx)}
-              className={`sandwich-card ${stateClass}`}
-            >
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 8 }}>
-                <span className={`prism-tag ${idx === activeStageIdx ? "blue" : idx < activeStageIdx ? "green" : ""}`}>
-                  <Icon size={12} /> {st.tag}
-                </span>
-                {idx === activeStageIdx && (
-                  <span style={{ fontSize: 11, fontWeight: 700, color: "#38bdf8" }}>Active Layer</span>
-                )}
-              </div>
-              <h3 style={{ margin: "0 0 6px", fontSize: 15.5, fontWeight: 700 }}>{st.title}</h3>
-              <p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.55 }} className="prism-muted">
-                {st.desc}
-              </p>
-            </div>
-          );
-        })}
-
-        {/* Compact Action Card at End of Sandwich Stack */}
-        <div className="sandwich-card active" style={{ textAlign: "center", padding: "16px 18px" }}>
-          <div style={{ fontSize: 12.5, fontWeight: 700, marginBottom: 8 }}>
-            <Brain size={14} style={{ verticalAlign: "middle", marginRight: 6 }} />
-            Complete GATE 2027 Workspace Awaits Below
-          </div>
-          <div style={{ display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap" }}>
-            <button type="button" className="btn-prism-primary" style={{ padding: "7px 14px", fontSize: 12 }} onClick={onScrollToHub}>
-              <BookOpen size={13} /> Open Studio Container
-            </button>
+            <span style={{ fontSize: 11.5, color: "rgba(186,230,253,0.85)", fontWeight: 600 }}>
+              Scroll to pilot 3D journey • {Math.round(smoothP * 100)}%
+            </span>
           </div>
         </div>
       </div>
     </section>
   );
+}
+
+// ==================== 3D PERSPECTIVE SCENE RENDERER ====================
+function render3DScene(ctx, w, h, p, t, mouse) {
+  ctx.clearRect(0, 0, w, h);
+
+  // World positions along X (-260 boat -> 0 ship -> 220 dock -> 360 truck -> 540 user finish)
+  const boatX = lerp(-240, -90, seg(p, 0.04, 0.24));
+  const boatZ = lerp(60, 20, seg(p, 0.04, 0.24));
+  const shipX = lerp(-10, 150, seg(p, 0.24, 0.52));
+  const shipZ = 0;
+
+  // User world coords: boat edge -> transfers onto ship -> steps onto dock finish gate
+  const userStart = [boatX + 36, 16, boatZ];
+  const userShip = [shipX - 18, 22, shipZ];
+  const userFinish = [520, 18, 28];
+
+  let ux, uy, uz;
+  if (p < 0.16) {
+    [ux, uy, uz] = userStart;
+  } else if (p < 0.34) {
+    const k = seg(p, 0.16, 0.34);
+    ux = lerp(userStart[0], userShip[0], k);
+    uy = lerp(userStart[1], userShip[1], k) + Math.sin(k * Math.PI) * 18;
+    uz = lerp(userStart[2], userShip[2], k);
+  } else if (p < 0.54) {
+    [ux, uy, uz] = userShip;
+  } else if (p < 0.72) {
+    const k = seg(p, 0.54, 0.72);
+    ux = lerp(userShip[0], userFinish[0], k);
+    uy = lerp(userShip[1], userFinish[1], k) + Math.sin(k * Math.PI) * 12;
+    uz = lerp(userShip[2], userFinish[2], k);
+  } else {
+    [ux, uy, uz] = userFinish;
+  }
+
+  // Truck world coords
+  const truckX = p < 0.8 ? 355 : lerp(355, 452, seg(p, 0.8, 0.97));
+  const truckZ = 22;
+
+  // Cargo world coords (inside ship -> lifted by crane onto dock -> placed onto truck -> rides with truck)
+  let cargoX = shipX + 26;
+  let cargoY = 18;
+  let cargoZ = 0;
+  if (p >= 0.52 && p < 0.68) {
+    const k = seg(p, 0.52, 0.68);
+    cargoX = lerp(shipX + 26, 265, k);
+    cargoY = 18 + Math.sin(k * Math.PI) * 46;
+    cargoZ = lerp(0, 12, k);
+  } else if (p >= 0.68 && p < 0.82) {
+    const k = seg(p, 0.68, 0.82);
+    cargoX = lerp(265, truckX - 10, k);
+    cargoY = lerp(18, 22, k) + Math.sin(k * Math.PI) * 38;
+    cargoZ = lerp(12, truckZ, k);
+  } else if (p >= 0.82) {
+    cargoX = truckX - 10;
+    cargoY = 22;
+    cargoZ = truckZ;
+  }
+
+  // USER PERSPECTIVE 3D CAMERA: follows user/action cleanly with gentle parallax
+  const focusX = p < 0.34 ? ux + 55 : p < 0.54 ? shipX + 40 : p < 0.82 ? lerp(250, truckX, seg(p, 0.68, 0.82)) : lerp(truckX, userFinish[0] - 25, seg(p, 0.82, 0.98));
+  const cam = {
+    x: focusX - lerp(125, 165, seg(p, 0.1, 0.85)) + mouse.x * 16,
+    y: lerp(62, 86, seg(p, 0.15, 0.6)) - mouse.y * 10,
+    z: lerp(-190, -250, seg(p, 0.1, 0.7)),
+    yaw: lerp(0.32, 0.18, seg(p, 0.2, 0.9)) + mouse.x * 0.04,
+    pitch: -0.22 - mouse.y * 0.03,
+  };
+
+  // Atmospheric gradient sky
+  const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+  skyGrad.addColorStop(0, "#050a18");
+  skyGrad.addColorStop(0.45, "#0d2347");
+  skyGrad.addColorStop(1, "#061529");
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect(0, 0, w, h);
+
+  // Ambient glowing sun/prism sphere in sky
+  const sun = project3D(260, 130, 520, cam, w, h);
+  if (sun) {
+    const rg = ctx.createRadialGradient(sun.x, sun.y, 6, sun.x, sun.y, 170);
+    rg.addColorStop(0, "rgba(125, 211, 252, 0.42)");
+    rg.addColorStop(0.5, "rgba(129, 140, 248, 0.16)");
+    rg.addColorStop(1, "rgba(15, 23, 42, 0)");
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  // 3D Liquid Ocean Mesh Grid (-360..235 in X, -140..220 in Z)
+  const stepX = 34;
+  const stepZ = 34;
+  for (let gz = 190; gz >= -110; gz -= stepZ) {
+    for (let gx = -360; gx < 210; gx += stepX) {
+      const wave = (x, z) => Math.sin(x * 0.03 + t * 2.2 + p * 8) * 3.4 + Math.cos(z * 0.04 + t * 1.7) * 2.5;
+      const p0 = [gx, wave(gx, gz), gz];
+      const p1 = [gx + stepX, wave(gx + stepX, gz), gz];
+      const p2 = [gx + stepX, wave(gx + stepX, gz + stepZ), gz + stepZ];
+      const p3 = [gx, wave(gx, gz + stepZ), gz + stepZ];
+      const crest = clamp((p0[1] + 6) / 12);
+      const fill = `rgba(${Math.round(14 + crest * 45)}, ${Math.round(105 + crest * 75)}, ${Math.round(190 + crest * 60)}, ${lerp(0.58, 0.25, gz / 220)})`;
+      drawPoly3D(ctx, [p0, p1, p2, p3], cam, w, h, fill, "rgba(125, 211, 252, 0.18)", 0.7);
+    }
+  }
+
+  // 3D Port Docking Station & Highway Pier (x = 205..620)
+  drawBox3D(ctx, 415, 3, 22, 420, 14, 150, cam, w, h, {
+    top: "#1e293b",
+    front: "#0f172a",
+    side: "#334155",
+    stroke: "rgba(56, 189, 248, 0.35)",
+  });
+  // Glowing Highway Strip & Dock Edge Strip
+  drawPoly3D(
+    ctx,
+    [[208, 10.5, 90], [620, 10.5, 90], [620, 10.5, -45], [208, 10.5, -45]],
+    cam,
+    w,
+    h,
+    "rgba(30, 41, 59, 0.8)",
+    "rgba(56, 189, 248, 0.5)",
+    1.2
+  );
+  for (let hx = 240; hx < 590; hx += 46) {
+    drawPoly3D(
+      ctx,
+      [[hx, 11, 20], [hx + 22, 11, 20], [hx + 22, 11, 24], [hx, 11, 24]],
+      cam,
+      w,
+      h,
+      "rgba(148, 163, 184, 0.75)"
+    );
+  }
+
+  // 3D Gantry Crane at Dock (x = 265)
+  drawBox3D(ctx, 250, 44, -18, 10, 72, 10, cam, w, h, { top: "#94a3b8", front: "#475569", side: "#64748b" });
+  drawBox3D(ctx, 290, 78, 4, 110, 8, 14, cam, w, h, { top: "#bae6fd", front: "#0284c7", side: "#0369a1" });
+  if (p >= 0.48 && p <= 0.84) {
+    const hookTop = project3D(cargoX, 74, cargoZ, cam, w, h);
+    const hookBot = project3D(cargoX, cargoY + 12, cargoZ, cam, w, h);
+    if (hookTop && hookBot) {
+      ctx.strokeStyle = "rgba(186, 230, 253, 0.85)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(hookTop.x, hookTop.y);
+      ctx.lineTo(hookBot.x, hookBot.y);
+      ctx.stroke();
+    }
+  }
+
+  // 3D Boat (with bow edge)
+  const boatOpacity = 1 - seg(p, 0.4, 0.55);
+  if (boatOpacity > 0.02) {
+    ctx.save();
+    ctx.globalAlpha = boatOpacity;
+    drawBox3D(ctx, boatX, 6, boatZ, 78, 12, 34, cam, w, h, {
+      top: "#38bdf8",
+      front: "#0284c7",
+      side: "#0369a1",
+    });
+    drawBox3D(ctx, boatX - 14, 15, boatZ, 24, 10, 22, cam, w, h, {
+      top: "#f8fafc",
+      front: "#cbd5e1",
+      side: "#94a3b8",
+    });
+    ctx.restore();
+  }
+
+  // 3D Flagship Cargo Liner Ship
+  drawBox3D(ctx, shipX, 10, shipZ, 138, 18, 52, cam, w, h, {
+    top: "#1d4ed8",
+    front: "#1e3a8a",
+    side: "#3b82f6",
+  });
+  // Ship Bridge Cabin
+  drawBox3D(ctx, shipX - 38, 27, shipZ, 34, 18, 36, cam, w, h, {
+    top: "#ffffff",
+    front: "#e2e8f0",
+    side: "#cbd5e1",
+  });
+
+  // 3D Express Truck
+  drawBox3D(ctx, truckX - 12, 16, truckZ, 44, 6, 26, cam, w, h, {
+    top: "#64748b",
+    front: "#334155",
+    side: "#475569",
+  });
+  drawBox3D(ctx, truckX + 18, 22, truckZ, 22, 18, 24, cam, w, h, {
+    top: "#38bdf8",
+    front: "#0071e3",
+    side: "#0284c7",
+  });
+
+  // 3D Glowing Cargo Container (Ship -> Dock -> Truck)
+  if (p >= 0.45) {
+    drawBox3D(ctx, cargoX, cargoY + 8, cargoZ, 30, 18, 20, cam, w, h, {
+      top: "#6ee7b7",
+      front: "#10b981",
+      side: "#059669",
+      stroke: "rgba(255,255,255,0.7)",
+    });
+  }
+
+  // 3D User Avatar (Torso + Head + Halo)
+  drawBox3D(ctx, ux, uy + 7, uz, 10, 14, 10, cam, w, h, {
+    top: "#7dd3fc",
+    front: "#0ea5e9",
+    side: "#0284c7",
+  });
+  drawBox3D(ctx, ux, uy + 18, uz, 8, 8, 8, cam, w, h, {
+    top: "#fef08a",
+    front: "#fde047",
+    side: "#eab308",
+  });
+
+  // 3D Exam Center Finish Portal Gate
+  drawBox3D(ctx, 545, 32, 28, 10, 44, 48, cam, w, h, {
+    top: "#818cf8",
+    front: p > 0.88 ? "#10b981" : "#4f46e5",
+    side: "#312e81",
+    stroke: "rgba(186,230,253,0.65)",
+  });
 }

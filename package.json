@@ -15,7 +15,46 @@
     "dev": "concurrently -n API,UI -c cyan,magenta \"npm run dev:server\" \"npm run dev:client\"",
     "build": "vite build --config client/vite.config.mjs",
     "dev:electron": "concurrently -k -n API,UI,APP \"npm run dev:server\" \"npm run dev:client\" \"wait-on http://localhost:5173 http://localhost:4000/api/health && env -u ELECTRON_RUN_AS_NODE electron .\"",
-    "start:electron": "npm run build && env -u ELECTRON_RUN_AS_NODE electron ."
+    "start:electron": "npm run build && env -u ELECTRON_RUN_AS_NODE electron .",
+    "build:win": "npm run build && env -u ELECTRON_RUN_AS_NODE electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "com.gate2027.examcenter",
+    "productName": "GATE 2027 Exam Center",
+    "asar": false,
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist_exe"
+    },
+    "files": [
+      "electron/**/*",
+      "server/**/*",
+      "client/dist/**/*",
+      "data/answer_keys_master.json",
+      "data/classified_by_field/**/*",
+      "data/classified_questions.json",
+      "data/ml_model_artifacts.json",
+      "data/multi_field_ml_artifacts.json",
+      "data/syllabi_by_field.json",
+      "data/syllabus_2027.json",
+      "data/verification_3x_report.json",
+      ".env",
+      "package.json",
+      "!Gate_Papers_Download/**",
+      "!Gate_AnswerKey/**",
+      "!shareable_gate_ml_kit/**",
+      "!client/src/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
   },
   "repository": {
     "type": "git",
@@ -37,6 +76,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "concurrently": "^9.1.0",
     "electron": "^31.7.7",
+    "electron-builder": "^26.18.0",
     "vite": "^5.4.11",
     "wait-on": "^8.0.1"
   }

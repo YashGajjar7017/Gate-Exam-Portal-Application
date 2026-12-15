@@ -199,8 +199,12 @@ async function startBackendIfNeeded() {
 
   serverExitInfo = null;
   const serverEntry = path.resolve(__dirname, "..", "server", "index.js");
+  const childEnv = { ...process.env, PORT, ELECTRON_RUN_AS_NODE: "1" };
+  if (app.isPackaged) {
+    childEnv.GATE_USER_DATA = path.join(app.getPath("userData"), "gate_data");
+  }
   serverProcess = spawn(process.execPath, [serverEntry], {
-    env: { ...process.env, PORT, ELECTRON_RUN_AS_NODE: "1" },
+    env: childEnv,
     stdio: ["ignore", "pipe", "pipe"],
   });
 

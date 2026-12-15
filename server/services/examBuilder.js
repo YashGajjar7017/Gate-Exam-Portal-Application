@@ -4,6 +4,24 @@ import { Question } from "../models/schemas.js";
 import { DATA_DIR, ensureFieldLoaded } from "../db.js";
 import { VERIFIED_GATE_QUESTIONS } from "./verifiedQuestions.js";
 
+function isValidPracticeQuestion(doc) {
+  const stem = String(doc?.stem || "").trim();
+  if (stem.length < 20) return false;
+  const low = stem.toLowerCase();
+  if (low.includes("carry one mark each") || low.includes("carry two marks each")) return false;
+  if (/^[–\-−]*\s*(?:to\s*)?q\.?\s*\d+/i.test(stem)) return false;
+
+  const opts =
+    doc.options instanceof Map
+      ? Object.fromEntries(doc.options.entries())
+      : doc.options || {};
+  const validOpts = Object.values(opts).filter((v) => String(v || "").trim().length > 0);
+  if ((doc.qType === "MCQ" || doc.qType === "MSQ") && validOpts.length < 2) {
+    return false;
+  }
+  return true;
+}
+
 function normalizeQuestionDoc(doc, idx, displaySection, forceMarks = null) {
   const opts =
     doc.options instanceof Map
@@ -101,7 +119,7 @@ export async function buildExamQuestions({ field = "CS", mode, paperId, syllabus
     const query = isGa
       ? { field: f, syllabusCode, inSyllabus: true }
       : { field: f, syllabusCode, inSyllabus: true };
-    const dbDocs = await Question.find(query).sort({ year: -1 }).limit(45).lean();
+    const dbDocs = (await Question.find(query).sort({ year: -1 }).limit(80).lean()).filter(isValidPracticeQuestion);
     const pool = [...verified, ...shuffle(dbDocs)].slice(0, 20);
     const secType = isGa ? "GA" : "CORE";
     const questions = pool.map((d, idx) => normalizeQuestionDoc(d, idx, secType));
@@ -116,7 +134,7 @@ export async function buildExamQuestions({ field = "CS", mode, paperId, syllabus
 
   // Default: "ml-mock-2027" — Official 65-Question (100 Marks, 180 Min) Field Paper Pattern Mock
   const blueprint = fieldMeta?.blueprint2027 || null;
-  const allInSyllabus = await Question.find({ field: f, inSyllabus: true }).lean();
+  const allInSyllabus = (await Question.find({ field: f, inSyllabus: true }).lean()).filter(isValidPracticeQuestion);
 
   const gaVerified = VERIFIED_GATE_QUESTIONS.filter((q) => q.section === "GA");
   const gaPool = allInSyllabus.filter((q) => q.sectionGroup === "GA" || q.section === "GA");

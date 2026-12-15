@@ -802,105 +802,111 @@ body,
   transform: translateX(16px);
 }
 
-/* ==================== LIQUID SCROLL VOYAGE & SANDWICH CARDS ==================== */
-.liquid-voyage-section {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
-  gap: 20px;
-  align-items: start;
-}
-
-.liquid-sticky-wrap {
-  position: sticky;
-  top: 78px;
-  z-index: 5;
-}
-
-.liquid-stage-card {
-  position: relative;
-  overflow: hidden;
-  padding: 20px 22px 18px;
-  border-radius: 26px;
-}
-
-.liquid-canvas-box {
+/* ==================== FULL-SCREEN 3D LIQUID SCROLL VOYAGE ==================== */
+.cinema-voyage-runway {
   position: relative;
   width: 100%;
-  height: 310px;
-  border-radius: 20px;
+  min-height: 290vh;
+}
+
+.cinema-sticky-viewport {
+  position: sticky;
+  top: 74px;
+  height: calc(100vh - 90px);
+  min-height: 520px;
+  max-height: 820px;
+  width: 100%;
+  border-radius: 28px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: linear-gradient(180deg, rgba(14, 165, 233, 0.18) 0%, rgba(79, 70, 229, 0.14) 52%, rgba(15, 23, 42, 0.36) 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -16px 36px rgba(14, 165, 233, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: radial-gradient(circle at 30% 18%, #102547 0%, #091326 55%, #040812 100%);
+  box-shadow: 0 28px 70px rgba(3, 7, 18, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  z-index: 6;
 }
 
-[data-theme="dark"] .liquid-canvas-box {
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.92) 0%, rgba(17, 36, 70, 0.88) 54%, rgba(6, 17, 38, 0.96) 100%);
-  border-color: rgba(125, 211, 252, 0.22);
+.cinema-canvas-3d {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
-@keyframes liquidWaveFlow {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.liquid-wave-path {
-  animation: liquidWaveFlow 7s linear infinite;
-}
-
-.liquid-wave-path-slow {
-  animation: liquidWaveFlow 11s linear infinite reverse;
-}
-
-.sandwich-stack {
+.cinema-hud-top {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  right: 24px;
   display: flex;
-  flex-direction: column;
-  gap: 14px;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  pointer-events: none;
+  z-index: 12;
 }
 
-.sandwich-card {
-  position: relative;
-  padding: 18px 20px;
+.cinema-glass-overlay {
+  pointer-events: auto;
+  max-width: 580px;
+  padding: 18px 22px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.68), rgba(15, 23, 42, 0.42));
+  border: 1px solid rgba(186, 230, 253, 0.28);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: #f8fafc;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.cinema-callout-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 11;
+}
+
+.cinema-3d-chip {
+  position: absolute;
+  padding: 9px 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(15, 23, 42, 0.56));
+  border: 1px solid rgba(125, 211, 252, 0.38);
+  backdrop-filter: blur(14px);
+  color: #f8fafc;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+  will-change: transform, opacity;
+  transition: opacity 0.3s ease;
+}
+
+.cinema-hud-bottom {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 20px;
+  padding: 12px 16px;
   border-radius: 20px;
-  border: 1px solid var(--glass-border);
-  background: linear-gradient(135deg, var(--glass-surface-strong), var(--glass-surface));
-  backdrop-filter: blur(22px) saturate(180%);
-  box-shadow: var(--prism-shadow), var(--prism-inset);
-  cursor: pointer;
-  transform-origin: center left;
-  transition:
-    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.42s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.48));
+  border: 1px solid rgba(186, 230, 253, 0.24);
+  backdrop-filter: blur(20px);
+  color: #f8fafc;
+  z-index: 12;
 }
 
-.sandwich-card.upcoming {
-  opacity: 0.56;
-  transform: translateY(10px) scale(0.97);
+.cinema-sandwich-dots {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.sandwich-card.passed {
-  opacity: 0.84;
-  transform: translateY(0) scale(0.99);
-}
-
-.sandwich-card.active {
-  opacity: 1;
-  transform: translateX(4px) scale(1.015);
-  border-color: rgba(56, 189, 248, 0.65);
-  box-shadow: 0 20px 44px rgba(0, 113, 227, 0.20), var(--prism-inset);
-}
-
-@media (max-width: 1020px) {
-  .liquid-voyage-section {
-    grid-template-columns: 1fr;
-  }
-  .liquid-sticky-wrap {
-    position: relative;
-    top: 0;
-  }
+@media (max-width: 780px) {
+  .cinema-voyage-runway { min-height: 240vh; }
+  .cinema-sticky-viewport { min-height: 460px; }
+  .cinema-hud-top { flex-direction: column; top: 12px; left: 12px; right: 12px; }
+  .cinema-hud-bottom { left: 12px; right: 12px; bottom: 12px; }
 }
 
 /* Unified Big Home Container & Subscription Grid */

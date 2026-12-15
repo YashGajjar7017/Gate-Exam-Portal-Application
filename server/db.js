@@ -16,8 +16,9 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT_DIR = path.resolve(__dirname, "..");
 export const DATA_DIR = path.join(ROOT_DIR, "data");
-const USER_PROGRESS_FILE = path.join(DATA_DIR, "user_progress.json");
-const STUDY_CALENDAR_FILE = path.join(DATA_DIR, "study_calendar.json");
+export const WRITABLE_DATA_DIR = process.env.GATE_USER_DATA ? path.resolve(process.env.GATE_USER_DATA) : DATA_DIR;
+const USER_PROGRESS_FILE = path.join(WRITABLE_DATA_DIR, "user_progress.json");
+const STUDY_CALENDAR_FILE = path.join(WRITABLE_DATA_DIR, "study_calendar.json");
 
 let memServer = null;
 let dbMode = "disconnected";
@@ -283,7 +284,7 @@ export async function persistUserProgress() {
   persistChain = persistChain
     .then(async () => {
       if (mongoose.connection.readyState !== 1) return;
-      await fs.mkdir(DATA_DIR, { recursive: true });
+      await fs.mkdir(WRITABLE_DATA_DIR, { recursive: true });
       const [attempts, progress, sessions, license] = await Promise.all([
         ExamAttempt.find().sort({ startedAt: -1 }).limit(100).lean(),
         PrepProgress.findOne({ profileId: "default" }).lean(),

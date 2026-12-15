@@ -1,6 +1,6 @@
 {
   "verifiedAt": "3-Pass Audit Complete",
-  "totalKeyedQuestions": 2102,
+  "totalKeyedQuestions": 2078,
   "keyedPapersCount": 27,
   "keyedPapers": [
     "CS:2011_CS",
@@ -32,49 +32,18 @@
     "DA:DA2025"
   ],
   "pass1_keyAndMarkingIntegrity": {
-    "passed": 2036,
-    "total": 2102,
-    "ratePct": 96.86,
-    "sampleIssues": [
-      {
-        "qid": "CS_2015_CS_GA_33",
-        "qType": "MCQ",
-        "ans": "12",
-        "marks": 1
-      },
-      {
-        "qid": "CS_2015_CS_GA_34",
-        "qType": "MCQ",
-        "ans": "308 to 310",
-        "marks": 1
-      },
-      {
-        "qid": "CS_2015_CS_GA_42",
-        "qType": "MCQ",
-        "ans": "24",
-        "marks": 1
-      },
-      {
-        "qid": "CS_2015_CS_GA_44",
-        "qType": "MCQ",
-        "ans": "158",
-        "marks": 1
-      },
-      {
-        "qid": "CS_2015_CS_GA_45",
-        "qType": "MCQ",
-        "ans": "8",
-        "marks": 1
-      }
-    ]
+    "passed": 2078,
+    "total": 2078,
+    "ratePct": 100.0,
+    "sampleIssues": []
   },
   "pass2_optionAndPaperAlignment": {
-    "passed": 932,
-    "total": 940,
-    "ratePct": 99.15,
+    "passed": 927,
+    "total": 936,
+    "ratePct": 99.04,
     "sampleIssues": [
       {
-        "qid": "CS_2011_CS_GA_22",
+        "qid": "CS_2011_CS_CORE_22",
         "ans": "C",
         "optsKeys": [
           "A",
@@ -83,7 +52,7 @@
         ]
       },
       {
-        "qid": "CS_2011_CS_GA_55",
+        "qid": "CS_2011_CS_CORE_55",
         "ans": "C",
         "optsKeys": [
           "A",
@@ -121,11 +90,11 @@
     ]
   },
   "pass3_mlSyllabusAlignment": {
-    "passed": 2584,
-    "total": 2588,
-    "ratePct": 99.85,
-    "bestCsAlgorithm": "LinearSVM",
-    "bestCsAccuracyPct": 95.35,
-    "branchClassifierAccuracyPct": 60.74
+    "passed": 2481,
+    "total": 2484,
+    "ratePct": 99.88,
+    "bestCsAlgorithm": "LogisticRegression",
+    "bestCsAccuracyPct": 97.07,
+    "branchClassifierAccuracyPct": 58.68
   }
 }

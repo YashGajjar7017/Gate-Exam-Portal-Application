@@ -13,6 +13,8 @@ from parse_questions import (
     extract_answer_keys,
     infer_marks_and_section,
     infer_qtype,
+    is_junk_question_body,
+    is_valid_numeric_stem,
     parse_options,
 )
 
@@ -82,15 +84,11 @@ def parse_field_paper(txt_path: Path, field: str):
         else:
             body = re.sub(r"^\s*(?:[a-zA-Z]{0,3}No\.?\s*\d{1,2}\.?|Q\.?\s*\d{1,2}\.?)\s*", "", body, count=1).strip()
 
-        if re.match(r"^[–\-]\s*Q\.?\d+", body) or len(body) < 25:
-            continue
-        if body.lower().startswith("carry one mark") or body.lower().startswith("carry two mark"):
-            continue
-        if re.match(r"^(Ans\.|Answer\s*:|\([A-D]\)\s*$)", body.strip(), re.I):
+        if is_junk_question_body(body):
             continue
 
         stem, opts = parse_options(body)
-        if len(stem) < 15:
+        if len(stem) < 20 or len(re.findall(r"[A-Za-z]{2,}", stem)) < 4:
             continue
 
         stem_sig = re.sub(r"\W+", "", stem.lower())[:90]
@@ -101,7 +99,6 @@ def parse_field_paper(txt_path: Path, field: str):
         sec_raw, marks = infer_marks_and_section(year, q_num, "GA" if section_hint == "GA" else "CS", header_marks)
         section = "GA" if sec_raw == "GA" else "CORE"
         qtype = header_qtype or infer_qtype(stem, opts)
-        neg = round(marks / 3.0, 2) if qtype == "MCQ" else 0.0
 
         unique_key = f"{field}_{paper_id}_{section}_{q_num}"
         if unique_key in seen_ids:
@@ -112,7 +109,15 @@ def parse_field_paper(txt_path: Path, field: str):
         answer = key_info["answer"] if key_info else None
         if key_info and key_info.get("qType"):
             qtype = key_info["qType"]
-            neg = round(marks / 3.0, 2) if qtype == "MCQ" else 0.0
+
+        # Eliminate blank MCQs / MSQs with missing option choices
+        if qtype in ("MCQ", "MSQ") and len(opts) < 2:
+            if is_valid_numeric_stem(stem):
+                qtype = "NAT"
+            else:
+                continue
+
+        neg = round(marks / 3.0, 2) if qtype == "MCQ" else 0.0
 
         questions.append({
             "id": unique_key,

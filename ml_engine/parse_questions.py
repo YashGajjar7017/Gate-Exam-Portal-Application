@@ -25,17 +25,29 @@ def clean_text(text: str) -> str:
     lines = []
     for raw_line in text.replace("\f", "\n").splitlines():
         s = raw_line.strip()
+        if not s:
+            lines.append("")
+            continue
         if re.match(r"^Page\s+\d+\s+of\s+\d+$", s, re.I):
             continue
         if re.match(r"^Organis?ing Institute\s*:", s, re.I):
             continue
         if re.match(r"^Computer Science\s*(&|and)\s*Information Technology(\s*\(CS\d*\))?$", s, re.I):
             continue
-        if re.match(r"^CS\s*-\s*[A-Z]\s*\d+/\d+$", s):
+        if re.match(r"^(?:CS|AG|EC|EE|ME|CE|IN|CH|PH|MA|AE|AR|BT|CY|DA|EY|GE|GG|MN|MT|NM|PE|PI|ST|TF|XE|XH|XL)\s*[-–]?\s*[A-Z]?\s*\d+/\d+\b", s):
+            continue
+        if re.match(r"^GATE\s+(?:19|20)\d{2}\b", s, re.I) and len(s) < 65:
             continue
         if re.match(r"^---\s*PAGE\s+\d+\s*---$", s):
             continue
-        lines.append(raw_line.rstrip())
+        # Strip inline footer strings like "AG 2/12 2012 AGRICULTURAL ENGG. – AG"
+        cleaned_line = re.sub(
+            r"\b[A-Z]{2,4}\s+\d{1,2}/\d{1,2}\s+(?:19|20)\d{2}\s+[A-Z0-9&\.\-\s]{3,40}[–\-]\s*[A-Z]{2,4}\b.*$",
+            "",
+            raw_line,
+        ).rstrip()
+        if cleaned_line.strip():
+            lines.append(cleaned_line)
     return "\n".join(lines)
 
 
@@ -74,31 +86,122 @@ def extract_answer_keys(raw_text: str):
     return keys
 
 
-def parse_options(block: str):
-    # Strip trailing 2015 "Options :\n 1. ..." markers from OCR
-    clean_block = re.split(r"\n\s*Options\s*:\s*\n", block, maxsplit=1)[0]
-    if len(clean_block) > 4000:
-        clean_block = clean_block[:4000]
+def _clean_option_val(val: str) -> str:
+    # Strip trailing common-data / linked-answer / page-footer noise
+    val = re.split(
+        r"\b(?:Common Data(?: Questions)?|Statement for Linked Answer|Linked Answer Questions|END OF THE QUESTION PAPER)\b",
+        val,
+        maxsplit=1,
+        flags=re.I,
+    )[0]
+    val = re.sub(
+        r"\b[A-Z]{2,4}\s+\d{1,2}/\d{1,2}\s+(?:19|20)\d{2}\s+[A-Z0-9&\.\-\s]{3,40}[–\-]\s*[A-Z]{2,4}\b.*$",
+        "",
+        val,
+    )
+    return re.sub(r"\s+", " ", val).strip()
 
-    # O(N) linear scan for (A) ... (B) ... (C) ... (D) ... without catastrophic regex backtracking
-    markers = list(re.finditer(r"(?:^|\s)\(([A-D])\)\s*", clean_block))
+
+def _scan_option_markers(clean_block: str, pattern: str):
+    markers = list(re.finditer(pattern, clean_block))
     pos_map = {}
     for m in markers:
-        lbl = m.group(1)
+        lbl = m.group(1).upper()
         if lbl not in pos_map:
             pos_map[lbl] = (m.start(), m.end())
-
     if "A" in pos_map and "B" in pos_map and pos_map["A"][0] < pos_map["B"][0]:
         order = sorted(pos_map.items(), key=lambda x: x[1][0])
         stem = clean_block[: order[0][1][0]].strip()
         opts = {}
         for i, (lbl, (_, val_start)) in enumerate(order):
             val_end = order[i + 1][1][0] if i + 1 < len(order) else len(clean_block)
-            opts[lbl] = re.sub(r"\s+", " ", clean_block[val_start:val_end]).strip()
-        if len(opts) >= 3:
+            cleaned_v = _clean_option_val(clean_block[val_start:val_end])
+            if cleaned_v:
+                opts[lbl] = cleaned_v
+        if len(opts) >= 2:
             return stem, opts
+    return None
+
+
+def parse_options(block: str):
+    # Support TCS 2015 "Options :\n 1. ... 2. ... 3. ... 4. ..." if no (A)-(D) exists
+    tcs_split = re.split(r"\n\s*Options\s*:\s*\n", block, maxsplit=1)
+    clean_block = tcs_split[0]
+    if len(clean_block) > 4000:
+        clean_block = clean_block[:4000]
+
+    for pat in (
+        r"(?:^|\s)\(([A-D])\)\s*",
+        r"(?:^|\s)\(([a-d])\)\s*",
+        r"(?:^|\n)\s*([A-D])\)\s+",
+        r"(?:^|\n)\s*([A-D])\.\s+",
+    ):
+        found = _scan_option_markers(clean_block, pat)
+        if found:
+            return found
+
+    if len(tcs_split) == 2:
+        opt_sec = tcs_split[1][:1800]
+        num_markers = list(re.finditer(r"(?:^|\n)\s*([1-4])[\.\)]\s+", opt_sec))
+        lbl_map = {"1": "A", "2": "B", "3": "C", "4": "D"}
+        pos_map = {}
+        for m in num_markers:
+            lbl = lbl_map.get(m.group(1))
+            if lbl and lbl not in pos_map:
+                pos_map[lbl] = (m.start(), m.end())
+        if "A" in pos_map and "B" in pos_map:
+            order = sorted(pos_map.items(), key=lambda x: x[1][0])
+            opts = {}
+            for i, (lbl, (_, val_start)) in enumerate(order):
+                val_end = order[i + 1][1][0] if i + 1 < len(order) else len(opt_sec)
+                cleaned_v = _clean_option_val(opt_sec[val_start:val_end])
+                if cleaned_v:
+                    opts[lbl] = cleaned_v
+            if len(opts) >= 2:
+                return clean_block.strip(), opts
 
     return clean_block.strip(), {}
+
+
+def is_junk_question_body(body: str) -> bool:
+    s = body.strip()
+    if len(s) < 25:
+        return True
+    low = s.lower()
+    if re.match(r"^[–\-−]*\s*(?:to\s*)?Q\.?\s*\d+", s, re.I):
+        return True
+    if low.startswith("carry one mark") or low.startswith("carry two mark"):
+        return True
+    if "carry one mark each" in low[:80] or "carry two marks each" in low[:80]:
+        return True
+    if re.match(r"^(Ans\.|Answer\s*:|Key\s*:|Solution\s*:|\([A-D]\)\s*$)", s, re.I):
+        return True
+    if len(re.findall(r"[A-Za-z]{2,}", s)) < 4:
+        return True
+    return False
+
+
+def is_valid_numeric_stem(stem: str) -> bool:
+    low = stem.lower()
+    return any(
+        k in low
+        for k in (
+            "___",
+            "?",
+            "value of",
+            "equal to",
+            "rounded to",
+            "decimal place",
+            "nearest integer",
+            "how many",
+            "percentage",
+            " is ",
+            "will be",
+            "determine",
+            "calculate",
+            "find ",
+        )
+    )
 
 
 def infer_qtype(stem: str, opts: dict) -> str:
@@ -127,10 +230,15 @@ def infer_marks_and_section(year: int, q_num: int, section_hint: str, header_mar
             return "GA", (1 if q_num <= 5 else 2)
         return "CS", (1 if q_num <= 35 else 2)
 
+    # In ALL GATE exams 2010-2020, Q.11-Q.55 are ALWAYS Core Technical (never General Aptitude)
+    if 11 <= q_num <= 55:
+        return "CS", (header_marks or (1 if q_num <= 25 else 2))
+
     if section_hint == "GA":
         if q_num <= 10:
             return "GA", (header_marks or (1 if q_num <= 5 else 2))
-        return "GA", (header_marks or (1 if q_num <= 60 else 2))
+        if q_num >= 56:
+            return "GA", (header_marks or (1 if q_num <= 60 else 2))
 
     if q_num <= 25:
         return "CS", (header_marks or 1)
@@ -194,16 +302,11 @@ def parse_paper(txt_path: Path):
         else:
             body = re.sub(r"^\s*(?:[a-zA-Z]{0,3}No\.?\s*\d{1,2}\.?|Q\.?\s*\d{1,2}\.?)\s*", "", body, count=1).strip()
 
-        if re.match(r"^[–\-]\s*Q\.?\d+", body) or len(body) < 25:
-            continue
-        if body.lower().startswith("carry one mark") or body.lower().startswith("carry two mark"):
-            continue
-        # Skip answer/solution explanation blocks in multi-set compilations (e.g. 2013/2014)
-        if re.match(r"^(Ans\.|Answer\s*:|\([A-D]\)\s*$)", body.strip(), re.I):
+        if is_junk_question_body(body):
             continue
 
         stem, opts = parse_options(body)
-        if len(stem) < 15:
+        if len(stem) < 20 or len(re.findall(r"[A-Za-z]{2,}", stem)) < 4:
             continue
 
         # Deduplicate repeated questions across sets in 2013/2014 compilations
@@ -214,7 +317,6 @@ def parse_paper(txt_path: Path):
 
         section, marks = infer_marks_and_section(year, q_num, section_hint, header_marks)
         qtype = header_qtype or infer_qtype(stem, opts)
-        neg = round(marks / 3.0, 2) if qtype == "MCQ" else 0.0
 
         unique_key = f"{paper_id}_{section}_{q_num}"
         if unique_key in seen_ids:
@@ -225,7 +327,15 @@ def parse_paper(txt_path: Path):
         answer = key_info["answer"] if key_info else None
         if key_info and key_info.get("qType"):
             qtype = key_info["qType"]
-            neg = round(marks / 3.0, 2) if qtype == "MCQ" else 0.0
+
+        # Never emit blank MCQs/MSQs (if options failed to parse as text, only allow NAT when valid numeric stem)
+        if qtype in ("MCQ", "MSQ") and len(opts) < 2:
+            if is_valid_numeric_stem(stem):
+                qtype = "NAT"
+            else:
+                continue
+
+        neg = round(marks / 3.0, 2) if qtype == "MCQ" else 0.0
 
         questions.append({
             "id": unique_key,
