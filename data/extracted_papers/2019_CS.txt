@@ -1,506 +1,462 @@
 --- PAGE 1 ---
 GATE 2019 General Aptitude (GA) Set-6
 Q.1-Q.5 carry one mark each.
-Q.1 The expenditure on the project as follows: equipment Rs.20 lakhs, salaries Rs.12
+The expenditure on the project as follows: equipment Rs.20 lakhs, salaries Rs.12
 lakhs, and contingency Rs.3 lakhs.
 (A) break down (B) break (C) breaks down (D) breaks
-Q.2 The search engine’s business model around the fulcrum of trust.
+The search engine s business model around the fulcrum of trust.
 (A) revolves (B) plays (C) sinks (D) bursts
-Q.3 Two cars start at the same time from the same location and go in the same direction. The
-speed of the first car is 50 kio/h and the speed of the second car is 60 km/h. The number of
-hours it takes for the distance between the two cars to be 20 kmis __.
-“1 ®2 © 3 6
-Q4 Ten friends planned to share equally the cost of buying a gift for their teacher. When two of
-them decided not to contribute, each of the other friends had (0 pay Rs 150 more. The cost
-of the gift was Rs. ©
+Two cars start at the same time from the same location and go in the same direction. The
+speed of the first car is 50 km/h and the speed of the second car is 60 km/h. The number of
+hours it takes for the distance between the two cars to be 20 km is.
+M1 B)2 ) 3 D) 6
+Ten friends planned to share equally the cost of buying a gift for their teacher. When two of
+them decided not to contribute, each of the other friends had to pay Rs 150 more. The cost
+of the gift was Rs. .
 (A)666 (B) 3000 (C) 6000 (D)12000
-Q.5  Acourtis to a judge as is to a teacher.
-(A) a student (B) a punishment (C) a syllabus (D) a school
-Q. 6-Q. 10 carry two marks each.
-Q6 The police arrested four criminals — P, Q, R and S. The criminals knew each other. They
+A court is to a judge as is to a teacher.
+(A) a student (B) apunishment (C) a syllabus (D) a school
+Q.6 Q.10 carry two marks each.
+The police arrested four criminals P, Q, R and S. The criminals knew each other. They
 made the following statements:
-P says “Q committed the crime.”
-Q says “S committed the crime.”
-R says “I did not do it.”
-S says “What Q said about me is false.”
+P says Q committed the crime.
+Q says S committed the crime.
+R says I did not do it.
+S says What Q said about me is false.
 Assume only one of the arrested four committed the crime and only one of the statements
 made above is true. Who committed the crime?
-[EV3 BR ©s ®Q
-Ga I)
-
+AP BR s D) Q
+13
 
 --- PAGE 2 ---
 GATE 2019 General Aptitude (GA) Set-6
-Q.7 In the given diagram, teachers are represented in the triangle, researchers in the circle and
+Q38
+In the given diagram, teachers are represented in the triangle, researchers in the circle and
 administrators in the rectangle. Out of the total number of the people, the percentage of
 administrators shall be in the range of .
 Teachers
-A 10
-“ 70 L
-~~ | 20 Administrators
-a0
-Researchers |
-. 40
-\ J
-(A)0to 15 (B) 16 t0 30 (C) 31t045 (D) 46 to 60
-Q.8 “A recent High Court judgement has sought to dispel the idea of begging as a disease —
-which leads fo its stigmatization and criminalization — and to regard it as a symptom. The
+10
+70
+20 Administrators
+20
+Researchers
+40
+(A)0to 15 (B) 16 to 30 (C) 31to 45 (D) 46 to 60
+A recent High Court judgement has sought to dispel the idea of begging as a disease
+which leads to its stigmatization and criminalization and to regard it as a symptom. The
 underlying disease is the failure of the state to protect citizens who fall through the social
-security net.”
-‘Which one of the following statements can be inferred from the given passage?
+security net.
+Which one of the following statements can be inferred from the given passage?
 (A) Beggars are lazy people who beg because they are unwilling to work
 (B) Beggars are created because of the lack of social welfare schemes
 (C) Begging is an offence that has to be dealt with firmly
 (D) Begging has to be banned because it adversely affects the welfare of the state
-Q9 In a college, there are three student clubs. Sixty students are only in the Drama club, 80
-students are only in the Dance club. 30 students are only in the Maths club, 10 students
+In a college, there are three student clubs. Sixty students are only in the Drama club, 80
+students are only in the Dance club, 30 students are only in the Maths club, 40 students
 are in both Drama and Dance clubs, 12 students are in both Dance and Maths clubs, 7
 students are in both Drama and Maths clubs, and 2 students are in all the clubs. If 75%
-of the students in the college are not in any of these clubs, then the total mumber of
+of the students in the college are not in any of these clubs, then the total number of
 students in the college is .
 (A) 1000 (B) 975 (C) 900 (D) 225
-Ga 23
-
 
 --- PAGE 3 ---
 GATE 2019 General Aptitude (GA) Set-6
 Q.10 Three of the five students allocated to a hostel put in special requests to the warden. Given the floor
 plan of the vacant rooms, select the allocation plan that will accommodate all their requests.
-Request by X: Due to pollen allergy. I want to avoid a wing next to the garden.
+Request by X: Due to pollen allergy, I want to avoid a wing next to the garden.
 Request by Y: I want to live as far from the washrooms as possible, since I am very sensitive to smell.
-Request by Z: Tbelieve in Vaastu and so wart to stay in the South-west wing.
+Request by Z: I believe in Vaastu and so want to stay in the South-west wing.
 The shaded rooms are already occupied. WR is washroom.
-(A) (B)
-5 5
-BH i E BH E h : :
-S [<]
-x XK
-nN v : B i hd ’
-g i
-SERRE HENEEERERE
-© [)
-=
-N 3 5
-E 8 E
-| RENNIE
-B B
-§ Fi
-8 3
-| BEER © = x ] ? B ©
 END OF THE QUESTION PAPER
-Ga 33
-
+GA 33
 
 --- PAGE 4 ---
-GATE 2019 Computer Science and Information Technology Set-2
-Q.1 A certain processor uses a fully associative cache of size 16 kB. The cache block size is 16
+GATE 2019
+Computer Science and Information Technology Set-2
+A certain processor uses a fully associative cache of size 16 kB. The cache block size is 16
 bytes. Assume that the main memory is byte addressable and uses a 32-bit address. How
-many bits are required for the Tug and the /ndex fields respectively in the addresses generated
+many bits are required for the Tag and the Index fields respectively in the addresses generated
 by the processor?
 (A) 24 bits and 0 bits (B) 28 bits and 4 bits
 (C) 24 bits and 4 bits (D) 28 bits and 0 bits
-Q.2 The chip select logic for a certain DRAM chip in a memory system design is shown below.
+The chip select logic for a certain DRAM chip in a memory system design is shown below.
 Assume that the memory system has 16 address lines denoted by Ais to Ao. What is the range
 of addresses (in hexadecimal) of the memory system that can get enabled by the chip select
 (CS) signal?
-As
-Au
-Ay cs
-An
-Ay
+Ags
+A; cs
 (A) C800 to CFFF (B) CA00 to CAFF
-(C) C800 to C8FF (D) DA0O to DFFF
-Q3 Which one of the following kinds of derivation is used by LR parsers?
+(C) C800 to CSFF (D) DA0O to DFFF
+Which one of the following kinds of derivation is used by LR parsers?
 (A) Leftmost (B) Leftmost in reverse
 (C) Rightmost (D) Rightmost in reverse
-Q4 In 16-bit 2’s complement representation, the decimal number —28 is:
-(A) 1111 11110001 1100 (B) 00000000 1110 0100
-(C) 1111 1111 1110 0100 (D) 1000 0000 1110 0100
-Q.5  LetU=1{12,..,n}.Let A = {(x,X)|x €X, X © UJ}. Consider the following two statements
+In 16-bit 2 s complement representation, the decimal number 28 is:
+(A) 1111 11110001 1100 (B) 0000 0000 1110 0100
+(C) 1111 1111 1110 0100 (D) 10000000 1110 0100
+LetU ={1,2,...,n}. Let A = {(x, X)|x X, X U}. Consider the following two statements
 on |A|.
-I 14] = n2nt
-IL JA — XR k(D)
-‘Which of the above statements is/are TRUE?
-(A) Only I (B) Only II
-(C) Both T and IT (D) Neither I nor IT
-C3 115
-
+L [A] = n2n-1
+LA = Tek)
+Which of the above statements is/are TRUE?
+(A) Only I (B) Only IT
+(C) BothIand IT (D) Neither I nor II
+1/15
 
 --- PAGE 5 ---
 GATE 2019 Computer Science and Information Technology Set-2
-
 Q.6 Which one of the following is NOT a valid identity?
-
-AW xBYDz=xD(yD2) B) (x+y) Dz =x®(y+2)
-(©)x8y =x+y,ifxy=0 D)xoy = xy+xy)
-is a regular language over ¥ = {a, b}, which one of the following languages is NOT
-Q7 FE lar 1 z b}, which f the following 1 i
+A) EOY)Pz=x8FD2 BE+y) z =x (+2)
+) x y =x+y,ifxy=0 D)x y = xy+x7y')
+Q.7 I L is a regular language over I = {a, b}, which one of the following languages is NOT
 regular ?
-(A)L-IR={xy|x€LyReL}
-(B) {(ww® |weL}
-(C) Prefix (L) — {x € 2*|3y € £* such thatxy C L}
-(D) Suffix (L) = {y € Z*|3x € Z* such thatxy € L}
-
-Q.8 Consider Z=X -Y, where X, Y and Z are all in sign-magnitude form. X and Y are each
+AL IR={y|xeLyRel}
+(C) Prefix (L) = {x 2*|3y X* such thatxy L}
+(D) Suffix (L) = {y Z*|3x Z* such that xy L}
+Q.8 Consider Z =X -Y, where X, Y and Z are all in sign-magnitude form. X and Y are each
 represented in n bits. To avoid overflow, the representation of Z would require a minimum
 of:
-
-(A) n bits (B) n— 1bits
-(C) n+ 1bits (D) n+ 2 bits
-Q9 Let X be a square matrix. Consider the following two statements on X.
+(A) n bits (B) n 1bits
+(C) n+ 1hbits MD) n+ 2 bits
+Q.9 Let X be a square matrix. Consider the following two statements on X.
 L X is invertible.
-IL Determinant of X is non-zero.
-‘Which one of the following is TRUE?
-(A) Limplies II; II does not imply I.
-(B) IT implies I: T does not imply IT.
-(C) I does not imply II; II does not imply I.
-(D) I and II are equivalent statements.
+II. Determinant of X is non-zero.
+Which one of the following is TRUE?
+(A) I implies IT; IT does not imply I.
+(B) I implies I; I does not imply II.
+(C) I does not imply IT; IT does not imply I.
+(D) I and IT are equivalent statements.
 Q.10 Let G be an arbitrary group. Consider the following relations on G:
-Ry:Va,b € G, aRyb ifand onlyif dg € G such thata = g7*bg
-Ry:Va,b €G, aR,b ifand onlyifa =b"*
-‘Which of the above is/are equivalence relation/relations?
-(A) Ry and R, (B) Ry only (C) Ry only (D) Neither Ry nor Ry
-cs 215
-
+Ri:Va,b G, a Rb ifand only if 3g G such thata = g bg
+R,:Va,b G, aR,b ifand onlyifa = b~1!
+Which of the above is/are equivalence relation/relations?
+(A)R; and R, (B) R; only ( ) R, only (D) Neither R; nor R,
+cs 2/15
 
 --- PAGE 6 ---
-GATE 2019 Computer Science and Information Technology Set-2
-Q.11 Consider the following two statements about database transaction schedules:
-I Strict two-phase locking protacol generates conflict serializable schedules that
+GATE 2019
+Ql1
+Q.12
+Q.13
+Q.l4
+Q.15
+Q.16
+Computer Science and Information Technology Set-2
+Consider the following two statements about database transaction schedules:
+L Strict two-phase locking protocol generates conflict serializable schedules that
 are also recoverable.
-I. Timestamp-ordering concurrency control protocol with Thomas’ Write Rule can
+I Timestamp-ordering concurrency control protocol with Thomas Write Rule can
 generate view serializable schedules that are not conflict serializable.
 Which of the above statements is/are TRUE?
-(A) only (B) only (C) Both Tand IT (D) Neither I nor II
-Q.12 Let G be an undirected complete graph on n vertices, where n > 2. Then, the number of
+(A) Ionly (B) II only (C)BothI and IT (D) Neither I nor IT
+Let G be an undirected complete graph on n vertices, where n > 2. Then, the number of
 different Hamiltonian cycles in G is equal to
-@n! ® (1! ©1 (py E22
-2
-Q.13 ” x*-81
-Comput: lim 2x2-5x-3
-Aa1 (B) 53/12
-(©) 10877 (D) Limit does not exist
-Q.14 Which one of the following statements is NOT correct about the B+ tree data structure used
+A) n! n 1)! 01 1)
+4) B ) (n-1) 0) =
+: x*-81
+Compute li) 2 5x3
+1 (B) 53/12
+(C) 108/7 (D) Limit does not exist
+Which one of the following statements is NOT correct about the B+ tree data structure used
 for creating an index of a relational database table?
 (A) B+ Tree is a height-balanced tree
 (B) Non-leaf nodes have pointers to data records
 (C) Key values in each node are kept in sorted order
 (D) Each leaf node has a pointer to the next leaf node
-Q.15 For X= {a,b}, let us consider the regular language L = {x |x = a®** or x = p10+1%k,
+For = = {a,b}, let us consider the regular language L = { x |x = a?*3* or x = p10+12k,
 k = 0}. Which one of the following can be a pumping length (the constant guaranteed by
 the pumping lemma) for L ?
-(4)3 ®)5 ©9 (D)24
-Q.16 Which of the following protocol pairs can be used to send and retrieve e-mails (in that order)?
+A3 )5 9 D)24
+Which of the following protocol pairs can be used to send and retrieve e-mails (in that order)?
 (A) IMAP, POP3 (B) SMTP, POP3
 (C) SMTP, MIME (D) IMAP, SMTP
-cs 315
-
+3/15
 
 --- PAGE 7 ---
-GATE 2019 Computer Science and Information Technology Set-2
+GATE 2019
+Computer Science and Information Technology Set-2
 Q.17 The following C program is executed on a Unix/Linux system:
+Q.18
+Q.19
 #include <unistd.h>
 int main()
-(
 int i;
 for (i=0; i<10; i++)
-if (1%2 == 0) fork();
+if (i%2 == 0) fork();
 return 0;
-t
-The total number of child processes created is .
-Q18 Consider the following C program:
+The total number of child processes created is
+Consider the following C program:
 #include <stdio.h>
 int jumble(int x, int y){
-x=2%x+ty;
+x=2*x+y;
 return x;
-)
 int main(){
 int x=2, y=5;
 y=jumble(y,x);
-x=Jumble(y,x);
-printf(™%d \n”, x);
+x=jumble(y,x);
+printf( *%d \n", x);
 return 0;
-)
-The value printed by the program is -
-Q.19 Consider the grammar given below:
-S— Aa
-A—BD
-B—ble
-D—dle
-Leta, b, d, and $ be indexed as follows:
-Bro]
+The value printed by the program is
+Consider the grammar given below:
+S Aa
+A BD
+B ble
+D d]e
+Let a, b, d, and $ be indexed as follows:
+32 t Jo]
 Compute the FOLLOW set of the non-terminal B and write the index values for the symbols
 in the FOLLOW set in the descending order. (For example, if the FOLLOW set is {a, b, d,
-$}. then the answer should be 3210)
-Answer: .
-cs 415
-
+$}, then the answer should be 3210)
+Answer:
+4/15
 
 --- PAGE 8 ---
-GATE 2019 Computer Science and Information Technology Set-2
-
-Q.20 An array of 25 distinct elements is to be sorted using quicksort. Assume that the pivot
+GATE 2019
+Q.20
+Q21
+Q22
+Q23
+Q24
+Computer Science and Information Technology Set-2
+An array of 25 distinct elements is to be sorted using quicksort. Assume that the pivot
 element is chosen uniformly at random. The probability that the pivot element gets placed in
 the worst possible location in the first round of partitioning (rounded off to 2 decimal places)
 is .
-
-Q21 The value of 3*'mod5 is .
-
-Q22 Two numbers are chosen independently and uniformly at random from the set {1,2,...,13}.
+The value of 3° mod 5 is
+Two numbers are chosen independently and uniformly at random from the set {1, 2,...,13}.
 The probability (rounded off to 3 decimal places) that their 4-bit (unsigned) binary
 representations have the same most significant bit is
-
-Q.23 Consider three concurrent processes P1, P2 and P3 as shown below, which access a shared
+Consider three concurrent processes P1, P2 and P3 as shown below, which access a shared
 variable D that has been initialized to 100.
-
-D=D+20 D-D-50 D=D+10
 The processes are executed on a uniprocessor system running a time-shared operating
 system. If the minimum and maximum possible values of D after the three processes have
-completed execution are X and Y respectively, then the value of Y — X is .
-Q24 Consider the following C program:
+completed execution are X and Y respectively, then the value of Y X is
+Consider the following C program:
 #include <stdio.h>
 int main(){
-int arr[]=(1,2,3,4,5,6,7,8,9,0,1,2,5}, *ip=arr+4;
-printf(*4d\n”, ip[l]);
+int arr[]1=(1,2,3,4,5,6,7,8,9,0,1,2,5}, *ip=arr+4;
+printf( %d\n , ip[l]);
 return 0;
-)
-The number that will be displayed on execution of the program is. .
-cs 5115
-
+The number that will be displayed on execution of the program is
+5/15
 
 --- PAGE 9 ---
-GATE 2019 Computer Science and Information Technology Set-2
-Q.25 Consider a sequence of 14 elements: A =[-5,-10,6,3,-1,-2,13,4,-9,-1, 4,12, -3, 0].
-The subsequence sum S(i,j) = Yj_;A[k] . Determine the maximum of S(,j),
+GATE 2019
+Q25
+Q26
+Q27
+Computer Science and Information Technology Set-2
+Consider a sequence of 14 elements: A= [-5,-10,6,3,-1,-2,13,4,-9,-1,4,12,-3, 0].
+The subsequence sum S(i,j) = Yj_;A[k] . Determine the maximum of S(i,j),
 where 0 <i <j < 14. (Divide and conquer approach may be used.)
-Answer: .
-Q.26 Consider the following C function.
+Answer:
+Consider the following C function.
 void convert(int n){
-1f(n<0)
-printf(“%d”,n);
-else {
+if(n<0)
+printf( %d ,n);
+else { )
 convert(n/2);
-printf(“%d”,n%2);
-}
-}
-‘Which one of the following will happen when the function convert is called with any
+printf( %d ,n%2);
+Which one of the following will happen when the function convert is called with any
 positive integer n as argument?
 (A) It will print the binary representation of n and terminate
 (B) It will print the binary representation of n in the reverse order and terminate
 (C) It will print the binary representation of n but will not terminate
 (D) It will not print anything and will not terminate
-Q.27 Consider the following C program:
+Consider the following C program:
 #include <stdio.h>
 int r(){
 static int num=7;
 return num--;
-}
-int main(){
-for (r();r()ir())
-printf(“%d”,r());
+int main(}){
+for (z{)i;r();r())
+printf( %d ,x());
 return 0;
-}
-‘Which one of the following values will be displayed on execution of the programs?
-(A) 41 (®)52 (C) 63 (D) 630
-cs 615
-
+Which one of the following values will be displayed on execution of the programs?
+(A) 41 B) 52 ) 63 (D) 630
+6/15
 
 --- PAGE 10 ---
-GATE 2019 Computer Science and Information Technology Set-2
+GATE 2019
+Q29
+Q30
+Q31
+Computer Science and Information Technology Set-2
 Q.28 Consider three machines M, N, and P with IP addresses 100.10.5.2, 100.10.5.5, and
 100.10.5.6 respectively. The subnet mask is set to 255.255.255.252 for all the three
 machines. Which one of the following is true?
-(A) MLN, and P all belong to the same subnet
+(A) M,N, and P all belong to the same subnet
 (B) Only M and N belong to the same subnet
 (C) Only N and P belong to the same subnet
 (D)M, N, and P belong to three different subnets
-Q?29 Suppose that in an TP-over-Fthernet network, a machine X wishes to find the MAC address
+Suppose that in an IP-over-Ethernet network, a machine X wishes to find the MAC address
 of another machine Y in its subnet. Which one of the following techniques can be used for
 this?
-(A) X sends an ARP request packet to the local gateway’s IP address which then finds the
+(A) X sends an ARP request packet to the local gateway s IP address which then finds the
 MAC address of Y and sends to X
-(B) X sends an ARP request packet to the local gateway’s MAC address which then finds
+(B) X sends an ARP request packet to the local gateway s MAC address which then finds
 the MAC address of Y and sends to X
 (C) X sends an ARP request packet with broadcast MAC address in its local subnet
 (D) X sends an ARP request packet with broadcast IP address in its local subnet
-Q.30 Consider three 4-variable functions fi, f>, and f3, which are expressed in sum-of-minterms as
-£1=2(0,2,5,8,14), £=2(23,6,814,15), £=X(2,7,11,14)
+Consider three 4-variable functions fi, f>, and f3, which are expressed in sum-of-minterms as
+i=2(0,2,5,8, 14), =2(2,3,6,8,14,15), =2(2,7,11,14)
 For the following circuit with one AND gate and one XOR gate, the output function f can be
 expressed as:
-fi
-’ '
-f, aE
-A) =(7.8,11)
-®B) £(2,7,8,11,14)
-© Z@. 149
-(D) =(0.2.3,5.6,7.8, 11. 14, 15)
-Q.31 Which one of the following languages over X = {a, b} 1s NO context-free?
-(A) ww” |w € {a, b}"}
-(B) wa™b™w® |w € {a,b}",n > 0}
-(C) {wa™wkb™ |w € {a,b}',n = 0}
-(D) {a"b* | i € {n,3n,5n},n = 0}
-cs ns
-
+) 2
+A) Z(7,8,11)
+B) ~(2,7,8,11,14)
+) 22,14
+D) 2(0,2,3,5,6,7, 8,11, 14, 15)
+Which one of the following languages over X = {a, b} is NOT context-free?
+(A) (ww? |w {a,b}*}
+B) {wa b"wR |w {a,b}",n = 0}
+( ) {wa wBb |w {a,b}",n > 0}
+D) {ab | i {n,3n,5n},n = 0}
+7115
 
 --- PAGE 11 ---
-GATE 2019 Computer Science and Information Technology Set-2
-Q.32 Let the set of functional dependencies F = {QR — S, R — P, S — Q} hold on a relation
+GATE 2019
+Q32
+Q33
+Q34
+Q35
+Computer Science and Information Technology Set-2
+Let the set of functional dependencies F = {QR S, R P, S Q} hold on a relation
 schema X = (PQRS). X is not in BCNF. Suppose X is decomposed into two schemas Y and
 Z, where Y = (PR) and Z = (QRS).
 Consider the two statements given below.
 L Both Y and Z are in BCNF
-I Decomposition of X into Y ard Z is dependency preserving and lossless
+IL Decomposition of X into Y and Z is dependency preserving and lossless
 Which of the above statements is/are correct?
-(A)BothTand Tl  (B)Tonly (C) only (D) Neither nor IT
-Q.33 Assume that in a certain computer, the virtual addresses are 64 bits long and the physical
+(A) BothIand IT (B) I only (C) IO only (D) Neither I nor II
+Assume that in a certain computer, the virtual addresses are 64 bits long and the physical
 addresses are 48 bits long. The memory is word addressible. The page size is 8 kB and the
 word size is 4 bytes. The Translation Look-aside Buffer (TLB) in the address translation path
 has 128 valid entries. At most how many distinct virtual addresses can be translated without
 any TLB miss?
-(A) 16x20 (B) 256x210 (C) 42% (D) 8x22
-Q.34 Consider the following sets:
-SI. Sct ofall recursively cnumerable languages over the alphabet {0,1}
-S2.  Setof all syntactically valid C programs
-$3. Set ofall languages over the alphabet {0,1}
+(A) 16x21 (B) 256x210 (C) 4x22 (D) 8x22
+Consider the following sets:
+S1. Set of all recursively enumerable languages over the alphabet {0,1}
+S2. Set of all syntactically valid C programs
+S3. Set of all languages over the alphabet {0,1}
 S4. Set of all non-regular languages over the alphabet {0,1}
-‘Which of the above sets are uncountable?
-(A) SI and S2 (B) S3 and $4 (C) S2andS3 (D)S1 and S4
-Q.35 Consider the first order predicate formula ¢:
-VX[(Vz zlx 2 (Z=2)V(Ez=1))=23w W>X)A(Vz zZlw= (W=2)V (z = 1)))]
-Here ‘a|b’ denotes that ‘a divides b’, where a and b are integers. Consider the following
+Which of the above sets are uncountable?
+(A) S1 and S2 (B) S3 and S4 (C) S2andS3 (D) S1 and $4
+Consider the first order predicate formula :
+Vx[(Vz zx => (z=x)V(EZ=1))=2Iw W>x)A (Vz zlw=> (Ww =2) V (z =1)))]
+Here a|b denotes that a divides b , where a and b are integers. Consider the following
 sets:
-SL {123,..,100}
-$2. Set ofall positive integers
-$3. Set ofall integers
-“Which of the above sets satisfy ¢?
-(A) SI and $2 (B) S1 and $3 (C) S2and S3 (D) $1, S2 and S3
-cs 815
-
+Si. {1,23,..,100}
+S2. Set of all positive integers
+S3. Set of all integers
+Which of the above sets satisfy ?
+(A) S1 and S2 (B) S1 and S3 (C) S2 and S3 (D) S1, S2 and S3
+8/15
 
 --- PAGE 12 ---
 GATE 2019 Computer Science and Information Technology Set-2
 Q.36 Consider the following grammar and the semantic actions to support the inherited type
-declaration attributes. Let X;, X,, X35, X,, Xs, and X4 be the placeholders for the non-
-terminals D, T, L or Ly in the following table:
-LoL, id X.type = X type
-add Type(id.entry, Xs.type)
-apes. 2100)
-Which one of the following are the appropriate choices for X;. X. X5 and X,?
-WX =L,X=T.X=L, X= BX =T X,=L X= LX, =T
-OX =L.X=LX3=L.X,=T DX, =T.X, = LX =T.Xy= Ly
-Q.37 There are » unsorted arrays: Ai, 4», ..., A». Assume that n is odd. Each of 41, 4a, ..., Ax
-contains 7 distinct elements. There are no common elements between any two arrays. The
-‘worst-case time complexity of computing the median of the medians of 41, 42, ..., 4 is
-@) 0m) ®) O(mlogn) (©) OG) (©) 26P log n)
-Q38 Let G be any connected, weighted, undirected graph.
-L G has a unique minimum spanning ‘ree, if no two edges of G have the same weight.
-IL G has a unique minimum spanning tree, if. for every cut of G. there is a unique
+declaration attributes. Let Xj, X,, Xa, X4, X5, and Xg be the placeholders for the non-
+terminals D, T, L or L; in the following table:
+Prodwtion ml
+addType(id.entry, X5.type)
+[od Jute Keto
+Which one of the following are the appropriate choices for X;, X,, X5 and X,?
+A) Xx, L,X, T,X; Ly, Xs L B)X,=T,X;=L,X3=1L1,X,=T
+CO) X1=L,X,=L,X3=1L1,X,=T DX =T,X,=LX3=T,X,=1,
+Q.37 There are n unsorted arrays: 41, 4a, ..., An. Assume that # is odd. Each of 41, 4a, ..., 4A
+contains distinct elements. There are no common elements between any two arrays. The
+worst-case time complexity of computing the median of the medians of 41, 42, ..., 4x is
+A) O(n) (B) O(n log n) ( om (D) Q(r log n)
+Q.38 Let G be any connected, weighted, undirected graph.
+1 G has a unique minimum spanning tree, if no two edges of G have the same weight.
+II. G has a unique minimum spanning tree, if, for every cut of G, there is a unique
 minimum-weight edge crossing the cut.
 Which of the above two statements is/are TRUE?
-(A) Ionly (B) I only (C) Both Iand I (D) Neither I nor IT
-cs 915
-
+(A) Ionly (B) II only (C) BothIand IT (D) Neither I nor IT
+cs 9/15
 
 --- PAGE 13 ---
 GATE 2019 Computer Science and Information Technology Set-2
-
 Q.39 Consider the following snapshot of a system running n concurrent processes. Process i is
 holding X; instances of a resource R, 1 < i < n. Assume that all instances of R are
-currently in use. Further. for all i, process i can place a request for at most ¥; additional
+currently in use. Further, for all i, process i can place a request for at most Y; additional
 instances of R while holding the X; instances it already has. Of the n processes, there are
-exactly two processes p and q such that ¥, = ¥, = 0. Which one of the following
-conditions guarantees that no other process apart from p and q can complete execution?
-
-AX, + X;<Min {\; | 1<k<n,kzpk=zq}
-B)X, + X,< Max {V; [1=k <n kzpk=zq}
-(CO) Min (X,, ,X,) = Min {Y; | 1<k <n,kzpk=q}
-(D) Min (Xp, X) = Max (% [1 =k =n, k=p,k=q}
+exactly two processes p and q such that ;, = ; = 0. Which one of the following
+conditions guarantees that no other process apart from p and gq can complete execution?
+AX, + X,<Min {ly |1<k<n,k+pk=zq}
+BX, + Xy< Max {Y |1<k<n,kzpk=q}
+(C)Min (Xp ,Xq) 2Min {{; | 1 <k <n,kzpk=q}
+(D) Min (Xp, X,) < Max {Y;, |[1<k <n,k=pk=q}
 Q.40 Consider the following statements:
-1 The smallest element in a max-heap is always at a leaf node
+I. The smallest element in a max-heap is always at a leaf node
 II. The second largest element in a max-heap is always a child of the root node
-II. A max-heap can be constructed from a binary search tree in ©(n) time
-IV. A binary search tree can be ccnstructed from a max-heap in ©(n) time
-‘Which of the above statements are TRUE?
-(A)L I and IIT (B)L Mand IV (O)L II and IV (D) IL, IT and IV
-
+II. A max-heap can be constructed from a binary search tree in O(n) time
+IV. A binary search tree can be constructed from a max-heap in @(n) time
+Which of the above statements are TRUE?
+(A) I II and IIT (B)L Mand IV (C)L, II and IV (D) II, I and IV
 Q41 Consider the following four processes with arrival times (in milliseconds) and their length
 of CPU bursts (in milliseconds) as shown below:
-
-[Process [PI J Pa [ P35 [ P4 |
-
-[Amivalime [ 0 | 1 [ 3 [ 4 |
-
-CPU burst lime
+[Process | PI | P2 | P3 | P4 |
+[Amivaltime | 0 | 1 | 3 | 4 |
+CPU burst time
 These processes are run on a single processor using preemptive Shortest Remaining Time
-First scheduling algorithm. Tf the average waiting time of the processes is 1 millisecond,
-then the value of Z is, .
-
-Q42 The index node (inode) of a Unix-like fil system has 12 direct, one single-indirect and one
+First scheduling algorithm. If the average waiting time of the processes is 1 millisecond,
+then the value of Z is .
+Q.42 The index node (inode) of a Unix-like file system has 12 direct, one single-indirect and one
 double-indirect pointers. The disk block size is 4 kB, and the disk block address is 32-bits
-long. The maximum possible file size is (rounded ofT (0 1 decimal place) GB.
-
-cs 10/15
-
+long. The maximum possible file size is (rounded off to 1 decimal place) GB.
+Cs 10/15
 
 --- PAGE 14 ---
-GATE 2019 Computer Science and Information Technology Set-2
-
-Q.43 Consider the augmented grammar given below:
-
-§'—8§
-S—(Ly|id
-L—LS|S
-Let To= CLOSURE ({[S' — +S]}). The umber of items in the set GOTO (Io , ( ) is:
-Q44 Consider the following matrix:
+GATE 2019
+Q43
+Q44
+Q45
+Q.46
+QA47
+Q.48
+Computer Science and Information Technology Set-2
+Consider the augmented grammar given below:
+S' S
+S (L)|id
+L LS|S
+Let Io = CLOSURE ({[S' *S]}). The number of items in the set GOTO (Ip , () is:
+Consider the following matrix:
 12 4 8
-R= 13 9 27
-T|1 4 16 64
+ro |1 3 9 27
+1 4 16 64
 1 5 25 125
-The absolute value of the product of Eigen values of R is .
-
-Q45 A certain processor deploys a single-level cache. The cache block size is 8 words and the
+The absolute value of the product of Figen values of R is
+A certain processor deploys a single-level cache. The cache block size is 8 words and the
 word size is 4 bytes. The memory system uses a 60-MHz clock. To service a cache miss, the
-‘memory controller first takes 1 cycle to accept the starting address of the block, it then takes
+memory controller first takes 1 cycle to accept the starting address of the block, it then takes
 3 cycles to fetch all the eight words of the block, and finally transmits the words of the
 requested block at the rate of 1 word per cycle. The maximum bandwidth for the memory
 system when the program running on the processor issues a series of read operations is
-
-* 10° bytes/sec.
-
-Q46 Let T be a full binary tree with 8 leaves. (A full binary tree has every level full) Suppose
+x 10° bytes/sec.
+Let T be a full binary tree with 8 leaves. (A full binary tree has every level full.) Suppose
 two leaves a and b of T are chosen uniformly and independently at random. The expected
 value of the distance between a and b in T (i.e., the number of edges in the unique path
-between a and b) is (rounded off to 2 decimal places) E
-
-Q.47 Suppose Y is distributed uniformly in the open interval (1,6). The probability that the
-polynomial 3x2 + 6xY + 3Y + 6 has ouly real roots is (rounded off to 1 decimal place)
-
-Q48 Let I be the set of all bijections from {1,...,5} to {1,..., 5}, where id denotes the identity
+between a and b) is (rounded off to 2 decimal places)
+Suppose Y is distributed uniformly in the open interval (1,6). The probability that the
+polynomial 3x2 + 6xY + 3Y + 6 has only real roots is (rounded off to 1 decimal place)
+Let X be the set of all bijections from {1, ..., 5} to {1, ..., 5}, where id denotes the identity
 function, ie. id(j) =j,Vj. Let o denote composition on functions. For a string x =
-xy Xp xy ETM, n= 0, let w(x) = xg 0x00 Xp.
-
-Consider the language L = {x € £*| (x) = id}. The minimum number of states in any
-DFA accepting L is .
-cs 10/15
-
+X1 Xp Xp EX, N=0, letm(x) = x3 0x3 000 xp.
+Consider the language L= bx Y*| w(x) =id}. The minimum number of states in any
+DFA accepting L is
+11/15
 
 --- PAGE 15 ---
 GATE 2019 Computer Science and Information Technology Set-2
 Q.49 Consider that 15 machines need to be connected in a LAN using 8-port Ethernet switches.
 Assume that these switches do not have any separate uplink ports. The minimum number of
-switches needed is "
+switches needed is
 Q.50 What is the minimum number of 2-input NOR gates required to implement a 4-variable
 function expressed in sum-of-minterms form as f=3 (0, 2, 5, 7, 8, 10, 13, 15)? Assume that
 all the inputs and their complements are available. Answer: .
 Q.51 A relational database contains two tables Student and Performance as shown below:
-Student Performance
-[Roll no. [ Student name |
-[1 [A | s6 |
-[Lt [ B [09 |
-[1c To]
-[2 [A [| |
-[2 [ co]
-[3 [¢ Ts]
+Performance
 The primary key of the Student table is Roll no. For the Performance table, the columns
 Roll no. and Subject code together form the primary key. Consider the SQL query given
 below:
@@ -508,83 +464,58 @@ SELECT S.Student_name, sum(P.Marks)
 FROM Student S, Performance P
 WHERE P.Marks > 84
 GROUP BY S.Student_name;
-The number of rows returned by the above SQL. query is .
+The number of rows returned by the above SQL query is
 Q.52 Consider the following C program:
 #include <stdio.h>
 int main(){
 float sum = 0.0, j = 1.0, i = 2.0;
-while (i/3 > 0.0625){
-j=3+13i
-sum = sum + i/3;
-printf("$£\n", sum);
-)
+while (i/j > 0.0625) {
+ij=3+ 3%
+sum = sum + i/7j;
+printf("$ \n", sum);
 return 0;
-}
 The number of times the variable sum will be printed, when the above program is executed,
-is .
-cs 12/15
-
+Cs 12/15
 
 --- PAGE 16 ---
 GATE 2019 Computer Science and Information Technology Set-2
 Q.53 Consider the following C program:
 #include <stdio.h>
 int main()
-(
 int a[] = (2, 4, 6, 8, 10};
 int i, sum = 0, *b = a + 4;
-for (1 = 0; 1 <5; i++)
-sum = sum + (*b — i) — *(b — i);
-printf (“%d\n”, sum);
+for (i = 0; i <5; i++) )
+sum = sum + (*b i) *(b i);
+printf ( %d\n , sum);
 return 0;
-}
 The output of the above C program is
 Q.54 In an RSA cryptosystem, the value of the public modulus parameter n is 3007. If it is also
-known that @(n) = 2880, where ¢() denotes Euler’s Totient Function, then the prime factor
-of n which is greater than 50 is .
-Q.55 Consider the following relations P(X.Y.Z), Q(X.Y.T) and R(Y,V)
-HME
-[(XL]vi]o6]|
-EIRSIEN
+known that (n) = 2880, where () denotes Euler s Totient Function, then the prime factor
+of n which is greater than 50 is
+Q.55 Consider the following relations P(X,Y,Z), Q(X,Y,T) and R(Y,V).
 How many tuples will be returned by the following relational algebra query?
-[1 (twrmsrare=eo Px RB) - [] Gernrerne@ x R))
-Answer: .
+[1 (0wy=ry ARV=V2) (Px R)) - [1 (0(oy=ryroT>2) @ x R))
+x x
+Answer:
 cs 13/15
 
-
 --- PAGE 17 ---
-IE I = IR
-IEE 0 FC CR BE
-wee [|
-ICE 0 CN IC BEN
-IE 0 FC CR BEN
-IEE 0 AE BE
-IEC 0 FC CR NE
-we [oe [oi]
-IE CN I ECR BN
-we [eo [co]
-we [ee |]
-I CN IC RC BE
-we [eo [co]
-IE EC CR BE
-IEC IC CR BE
 
 
 --- PAGE 18 ---
-IE I = I
-Cw [wa [os [| 1]
-IEE CN IC CR
-Ce [we [so [vo]
-owe [ewe]
-EE EN CN EC NEN
-we [ov]
-IE I IC CR BE
-IE CN I I NE
-
+0.08 to 0.08
+[a] [Vo BY)
+0.502 to 0.504
+80 to 80
 
 --- PAGE 19 ---
-EC EN ECR
-Ca [we [eo [wen |]
-Ce [Tw [eo [mew
-IEC EC CE IT IE
-Co [ws [sw |]
+0.8t0 0.8
+120 to 120
+8
+o glx
+> al
+[eo]
+o 2] =
+[o] lA
+on | <
+[eo]

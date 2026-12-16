@@ -331,6 +331,21 @@ ipcMain.handle("exam:isFullscreen", () => {
   return mainWindow ? mainWindow.isFullScreen() : false;
 });
 
+ipcMain.handle("app:getSystemMetrics", () => {
+  const metrics = app.getAppMetrics();
+  let ramKb = 0;
+  let cpuPct = 0;
+  for (const m of metrics) {
+    ramKb += m.memory?.workingSetSize || 0;
+    cpuPct += m.cpu?.percentCPUUsage || 0;
+  }
+  return {
+    electronRamMb: Math.round((ramKb / 1024) * 10) / 10,
+    electronCpuPct: Math.round(cpuPct * 10) / 10,
+    processCount: metrics.length,
+  };
+});
+
 app.whenReady().then(async () => {
   const target = createWindow();
   await startBackendIfNeeded();

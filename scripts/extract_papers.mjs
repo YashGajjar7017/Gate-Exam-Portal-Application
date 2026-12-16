@@ -18,8 +18,19 @@ import { fileURLToPath } from "node:url";
 const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-const PDF_DIR = path.join(ROOT, "Gate_Papers_Download");
+const DOWNLOAD_ROOT = path.join(ROOT, "Gate_Papers_Download");
 const OUT_DIR = path.join(ROOT, "data", "extracted_papers");
+
+async function resolvePdfDir() {
+  const csDir = path.join(DOWNLOAD_ROOT, "CS");
+  try {
+    const stat = await fs.stat(csDir);
+    if (stat.isDirectory()) return csDir;
+  } catch {
+    // fallback
+  }
+  return DOWNLOAD_ROOT;
+}
 
 async function getPdfPages(pdfPath) {
   const { stdout } = await execFileAsync("pdfinfo", [pdfPath]);
@@ -34,22 +45,87 @@ async function extractTextNative(pdfPath) {
   return stdout;
 }
 
-async function createOcrPool(concurrency = 2) {
-  const { createScheduler, createWorker } = await import("tesseract.js");
+async function createOcrPool(concurrency = 4) {
+  const { createScheduler, createWorker, PSM } = await import("tesseract.js");
   const scheduler = createScheduler();
   for (let i = 0; i < concurrency; i++) {
-    const w = await createWorker("eng");
+    const w = await createWorker("eng", 1, {
+      cachePath: ROOT,
+      gzip: false,
+    });
+    await w.setParameters({
+      tessedit_pageseg_mode: PSM?.AUTO || "3",
+      preserve_interword_spaces: "1",
+    });
     scheduler.addWorker(w);
   }
   return scheduler;
 }
 
+async function preprocessImages(tmpDir) {
+  const pyScript = `
+import os, sys
+from PIL import Image, ImageOps, ImageEnhance, ImageFilter
+
+d = sys.argv[1]
+for fn in sorted(os.listdir(d)):
+    if not fn.endswith(".png"):
+        continue
+    p = os.path.join(d, fn)
+    with Image.open(p) as im:
+        g = im.convert("L")
+        g = ImageOps.autocontrast(g, cutoff=1)
+        g = ImageEnhance.Contrast(g).enhance(1.55)
+        g = g.filter(ImageFilter.UnsharpMask(radius=1.4, percent=160, threshold=3))
+        g.save(p)
+`;
+  await execFileAsync("python3", ["-c", pyScript, tmpDir], {
+    maxBuffer: 10 * 1024 * 1024,
+  });
+}
+
+function cleanOcrText(raw) {
+  const lines = raw.split(/\r?\n/);
+  const cleaned = [];
+  for (let line of lines) {
+    // Strip random non-ASCII OCR symbols while keeping math & punctuation
+    line = line
+      .replace(/[^\x20-\x7E\t°±×÷≤≥≠≈∈∉∪∩⊂⊆∀∃→⇒↔αβγδεθλμπσφωΩ∑∏∫√∞]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!line) continue;
+
+    // Fix common GATE OCR typos
+    line = line
+      .replace(/\bQNo\.?\s*t\b/gi, "QNo.1")
+      .replace(/\b(?:aMNo|qNo|QNo)\s*\.\s*(\d+)/gi, "QNo.$1")
+      .replace(/\bQ\s*\.\s*(\d+)/g, "Q.$1")
+      .replace(/\b(?:kio|ki)\/h\b/gi, "km/h")
+      .replace(/\bt0\b/g, "to")
+      .replace(/\btobe\b/g, "to be")
+      .replace(/\barc of\b/g, "are of")
+      .replace(/\bwilh\b/g, "with")
+      .replace(/\beuch\b/g, "each")
+      .replace(/\bcary\b/g, "carry");
+
+    // Drop pure-noise lines (keep Q.1..Q.85, option markers, numbers)
+    const alnum = (line.match(/[A-Za-z0-9]/g) || []).length;
+    const ratio = alnum / Math.max(1, line.length);
+    if (line.length <= 2 && !/^[A-D0-9]+$/.test(line)) continue;
+    if (line.length > 4 && ratio < 0.35 && !/[0-9=+\-*/<>]/.test(line)) continue;
+
+    cleaned.push(line);
+  }
+  return cleaned.join("\n");
+}
+
 async function ocrPdf(scheduler, pdfPath, paperId, existingText) {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `gate-ocr-${paperId}-`));
   try {
-    await execFileAsync("pdftoppm", ["-png", "-r", "130", pdfPath, path.join(tmpDir, "page")], {
+    await execFileAsync("pdftoppm", ["-png", "-gray", "-r", "240", pdfPath, path.join(tmpDir, "page")], {
       maxBuffer: 20 * 1024 * 1024,
     });
+    await preprocessImages(tmpDir).catch(() => {});
     const files = (await fs.readdir(tmpDir))
       .filter((f) => f.endsWith(".png"))
       .sort();
@@ -63,7 +139,8 @@ async function ocrPdf(scheduler, pdfPath, paperId, existingText) {
         if (done % 15 === 0 || done === files.length) {
           console.log(`  [OCR ${paperId}] ${done}/${files.length} pages`);
         }
-        return `--- PAGE ${idx + 1} ---\n${data.text}`;
+        const cleanedPage = cleanOcrText(data.text || "");
+        return `--- PAGE ${idx + 1} ---\n${cleanedPage}`;
       })
     );
 
@@ -79,6 +156,7 @@ async function ocrPdf(scheduler, pdfPath, paperId, existingText) {
 
 async function main() {
   await fs.mkdir(OUT_DIR, { recursive: true });
+  const PDF_DIR = await resolvePdfDir();
   const skipExisting = process.argv.includes("--skip-existing");
   const ocrEnabled = !process.argv.includes("--no-ocr");
   const onlyArg = process.argv.find((a) => a.startsWith("--only="));
@@ -88,6 +166,7 @@ async function main() {
     .filter((f) => f.toLowerCase().endsWith(".pdf"))
     .sort();
 
+  const concurrency = Math.min(4, Math.max(2, Math.floor(os.cpus().length / 2)));
   const manifest = [];
   let scheduler = null;
 
@@ -123,8 +202,8 @@ async function main() {
       if (charsPerPage < 250) {
         if (ocrEnabled) {
           if (!scheduler) {
-            console.log("[OCR] Initializing 2-worker Tesseract OCR pool...");
-            scheduler = await createOcrPool(2);
+            console.log(`[OCR] Initializing ${concurrency}-worker Tesseract OCR pool (240 DPI + PIL preprocessing)...`);
+            scheduler = await createOcrPool(concurrency);
           }
           console.log(`[OCR] ${paperId} (${pages} pages, ${Math.round(charsPerPage)} chars/page native)...`);
           finalText = await ocrPdf(scheduler, pdfPath, paperId, nativeText);

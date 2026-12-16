@@ -32,6 +32,7 @@ from train_model import (
     compute_metrics,
     rule_score_question,
     stratified_kfold,
+    stratified_train_test_split,
     tokenize_chars,
     tokenize_words,
     train_marks_predictor,
@@ -297,6 +298,43 @@ class FiveAlgoBenchmarkSuite:
         benchmarks.sort(key=lambda x: x["accuracy"], reverse=True)
         return benchmarks, best_eval
 
+    def evaluate_split_40_60(self, X_real, y_real_idx, X_anc=None, y_anc_idx=None, svd_k=140, maxiter=420, hidden=144):
+        tr_idx, te_idx = stratified_train_test_split(y_real_idx, train_ratio=0.40, seed=42)
+        X_tr = sparse.vstack([X_real[tr_idx], X_anc]) if X_anc is not None else X_real[tr_idx]
+        y_tr = np.concatenate([y_real_idx[tr_idx], y_anc_idx]) if y_anc_idx is not None else y_real_idx[tr_idx]
+
+        k = min(svd_k, min(X_tr.shape) - 2)
+        _, _, vt = svds(X_tr, k=k)
+        Z_tr = np.asarray(X_tr @ vt.T)
+        Z_te = np.asarray(X_real[te_idx] @ vt.T)
+
+        counts = np.bincount(y_tr, minlength=self.n_classes)
+        cw = np.clip(len(y_tr) / (self.n_classes * np.maximum(1.0, counts)), 0.5, 4.5)
+        sw = cw[y_tr][:, None]
+
+        nb_lp = self._fit_nb(X_tr, y_tr, alpha=0.10)
+        p_nb = self._pred_nb(X_real[te_idx], nb_lp)
+        lr_W, lr_b = self._fit_logreg(X_tr, y_tr, sw, reg_c=18.0, maxiter=maxiter)
+        p_lr = self._pred_logreg(X_real[te_idx], lr_W, lr_b)
+        svm_W, svm_b = self._fit_linear_svm(X_tr, y_tr, sw, reg_c=12.0, maxiter=maxiter)
+        p_svm = self._pred_svm(X_real[te_idx], svm_W, svm_b)
+        mlp_p = self._fit_mlp(Z_tr, y_tr, sw, hidden=hidden, reg=0.002, maxiter=maxiter)
+        p_mlp = self._pred_mlp(Z_te, mlp_p)
+        br_W, br_b = self._fit_bagged_ridge(X_tr, y_tr, n_estimators=6, frac=0.72, reg=1.2)
+        p_br = self._pred_logreg(X_real[te_idx], br_W, br_b)
+        cent = self._fit_centroid(X_tr, y_tr)
+        p_cent = self._pred_centroid(X_real[te_idx], cent)
+
+        ens_probs = 0.07 * p_nb + 0.26 * p_lr + 0.22 * p_svm + 0.22 * p_mlp + 0.15 * p_br + 0.08 * p_cent
+        y_true = [self.classes[int(i)] for i in y_real_idx[te_idx]]
+        preds = [self.classes[int(i)] for i in ens_probs.argmax(axis=1)]
+        m = compute_metrics(y_true, preds, self.classes)
+        m["trainRatio"] = 0.40
+        m["testRatio"] = 0.60
+        m["trainSamples"] = int(len(tr_idx))
+        m["testSamples"] = int(len(te_idx))
+        return m
+
     def fit_full(self, X_all, y_all_idx):
         counts = np.bincount(y_all_idx, minlength=self.n_classes)
         cw = np.clip(len(y_all_idx) / (self.n_classes * np.maximum(1.0, counts)), 0.5, 4.5)
@@ -382,6 +420,12 @@ def run_cs_suite():
     for b in benchmarks:
         print(f"  {b['algorithm']:22s} | Acc={b['accuracy']*100:6.2f}% | Macro-F1={b['macroF1']*100:6.2f}% | Time={b['cvSeconds']}s")
 
+    split_40_60_eval = suite.evaluate_split_40_60(X_real, y_real_idx, X_anc, y_anc_idx, svd_k=140)
+    print(
+        f"  [6-Algo Meta-Ensemble 40% Train / 60% Test] ({split_40_60_eval['trainSamples']} train / {split_40_60_eval['testSamples']} test) "
+        f"| Acc={split_40_60_eval['accuracy']*100:6.2f}% | Macro-F1={split_40_60_eval['macroF1']*100:6.2f}%"
+    )
+
     # Fit full production ensemble
     X_full = sparse.vstack([X_real, X_anc])
     y_full = np.concatenate([y_real_idx, y_anc_idx])
@@ -394,6 +438,7 @@ def run_cs_suite():
         "6-Algorithm Meta-Ensemble (MultinomialNB + L2-LogReg + L2-LinearSVM + 2-Layer ReLU MLP + BaggedSubspaceRidge + CosineCentroid)"
     )
     existing["evaluation"] = ensemble_eval
+    existing["split40_60"] = split_40_60_eval
     existing["algorithmBenchmarks"] = benchmarks
     existing["vocab"] = vocab_list
     existing["idf"] = np.round(idf, 6).tolist()

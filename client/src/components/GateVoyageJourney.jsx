@@ -64,6 +64,12 @@ const VOYAGE_STAGES = [
   },
 ];
 
+// Smooth easing helpers
+const ss = (a, b, x) => {
+  const k = clamp((x - a) / Math.max(0.0001, b - a));
+  return k * k * (3 - 2 * k);
+};
+
 // True 3D perspective camera projection with yaw & pitch rotation
 function project3D(wx, wy, wz, cam, w, h) {
   const dx = wx - cam.x;
@@ -81,7 +87,7 @@ function project3D(wx, wy, wz, cam, w, h) {
   const rz = dy * sp + rz1 * cp;
 
   if (rz < 12) return null;
-  const fov = Math.min(w, h) * 0.92;
+  const fov = Math.min(w, h) * 0.96;
   const scale = fov / rz;
   return {
     x: w * 0.5 + rx * scale,
@@ -91,58 +97,67 @@ function project3D(wx, wy, wz, cam, w, h) {
   };
 }
 
-function drawPoly3D(ctx, pts3D, cam, w, h, fill, stroke = null, lineWidth = 1) {
-  const proj = pts3D.map((p) => project3D(p[0], p[1], p[2], cam, w, h));
-  if (proj.some((p) => !p)) return null;
-  ctx.beginPath();
-  ctx.moveTo(proj[0].x, proj[0].y);
-  for (let i = 1; i < proj.length; i++) ctx.lineTo(proj[i].x, proj[i].y);
-  ctx.closePath();
-  if (fill) {
-    ctx.fillStyle = fill;
-    ctx.fill();
-  }
-  if (stroke) {
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = lineWidth;
-    ctx.stroke();
-  }
-  return proj;
+// Compute directional diffuse lighting for a 3D face
+function shadeColor(rgb, pts, ambient = 0.48) {
+  if (pts.length < 3) return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+  const ax = pts[1][0] - pts[0][0], ay = pts[1][1] - pts[0][1], az = pts[1][2] - pts[0][2];
+  const bx = pts[2][0] - pts[0][0], by = pts[2][1] - pts[0][1], bz = pts[2][2] - pts[0][2];
+  let nx = ay * bz - az * by;
+  let ny = az * bx - ax * bz;
+  let nz = ax * by - ay * bx;
+  const len = Math.hypot(nx, ny, nz) || 1;
+  nx /= len; ny /= len; nz /= len;
+  // Sun vector (0.42, 0.80, 0.42)
+  const dot = Math.abs(nx * 0.42 + ny * 0.80 + nz * 0.42);
+  const lit = clamp(ambient + (1 - ambient) * dot, 0.25, 1.12);
+  return `rgb(${Math.min(255, Math.round(rgb[0] * lit))},${Math.min(255, Math.round(rgb[1] * lit))},${Math.min(255, Math.round(rgb[2] * lit))})`;
 }
 
-function drawBox3D(ctx, cx, cy, cz, sx, sy, sz, cam, w, h, colors) {
-  const hx = sx / 2;
-  const hy = sy / 2;
-  const hz = sz / 2;
-  const v = [
-    [cx - hx, cy - hy, cz - hz], // 0
-    [cx + hx, cy - hy, cz - hz], // 1
-    [cx + hx, cy + hy, cz - hz], // 2
-    [cx - hx, cy + hy, cz - hz], // 3
-    [cx - hx, cy - hy, cz + hz], // 4
-    [cx + hx, cy - hy, cz + hz], // 5
-    [cx + hx, cy + hy, cz + hz], // 6
-    [cx - hx, cy + hy, cz + hz], // 7
-  ];
-
-  const faces = [
-    { pts: [v[3], v[2], v[6], v[7]], color: colors.top },
-    { pts: [v[0], v[1], v[2], v[3]], color: colors.front },
-    { pts: [v[1], v[5], v[6], v[2]], color: colors.side },
-    { pts: [v[0], v[4], v[7], v[3]], color: colors.side },
-    { pts: [v[4], v[5], v[6], v[7]], color: colors.back || colors.front },
-  ];
-
-  // Painter's depth sort per face
-  faces.sort((a, b) => {
-    const za = a.pts.reduce((s, p) => s + p[2] - cam.z, 0) / 4;
-    const zb = b.pts.reduce((s, p) => s + p[2] - cam.z, 0) / 4;
-    return zb - za;
-  });
-
-  for (const f of faces) {
-    drawPoly3D(ctx, f.pts, cam, w, h, f.color, colors.stroke || "rgba(255,255,255,0.28)", 1);
-  }
+// Global scene face batch for true camera-space Painter's Algorithm sorting
+function createFaceBatch(cam, w, h) {
+  const list = [];
+  return {
+    poly(pts3D, rgb, stroke = "rgba(255,255,255,0.22)", alpha = 1, lineWidth = 0.9, unlit = false) {
+      const proj = pts3D.map((p) => project3D(p[0], p[1], p[2], cam, w, h));
+      if (proj.some((p) => !p)) return;
+      const depth = proj.reduce((s, p) => s + p.z, 0) / proj.length;
+      const fill = typeof rgb === "string" ? rgb : unlit ? `rgb(${rgb[0]},${rgb[1]},${rgb[2]})` : shadeColor(rgb, pts3D);
+      list.push({ proj, depth, fill, stroke, alpha, lineWidth });
+    },
+    box(cx, cy, cz, sx, sy, sz, rgbTop, rgbSide, stroke = "rgba(255,255,255,0.22)", alpha = 1) {
+      const hx = sx * 0.5, hy = sy * 0.5, hz = sz * 0.5;
+      const v = [
+        [cx - hx, cy - hy, cz - hz], [cx + hx, cy - hy, cz - hz],
+        [cx + hx, cy + hy, cz - hz], [cx - hx, cy + hy, cz - hz],
+        [cx - hx, cy - hy, cz + hz], [cx + hx, cy - hy, cz + hz],
+        [cx + hx, cy + hy, cz + hz], [cx - hx, cy + hy, cz + hz],
+      ];
+      this.poly([v[3], v[2], v[6], v[7]], rgbTop || rgbSide, stroke, alpha);
+      this.poly([v[0], v[1], v[2], v[3]], rgbSide, stroke, alpha);
+      this.poly([v[1], v[5], v[6], v[2]], rgbSide, stroke, alpha);
+      this.poly([v[0], v[4], v[7], v[3]], rgbSide, stroke, alpha);
+      this.poly([v[4], v[5], v[6], v[7]], rgbSide, stroke, alpha);
+    },
+    flush(ctx) {
+      list.sort((a, b) => b.depth - a.depth);
+      for (const f of list) {
+        ctx.save();
+        if (f.alpha < 1) ctx.globalAlpha = f.alpha;
+        ctx.beginPath();
+        ctx.moveTo(f.proj[0].x, f.proj[0].y);
+        for (let i = 1; i < f.proj.length; i++) ctx.lineTo(f.proj[i].x, f.proj[i].y);
+        ctx.closePath();
+        ctx.fillStyle = f.fill;
+        ctx.fill();
+        if (f.stroke) {
+          ctx.strokeStyle = f.stroke;
+          ctx.lineWidth = f.lineWidth;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    },
+  };
 }
 
 export default function GateVoyageJourney({
@@ -188,10 +203,12 @@ export default function GateVoyageJourney({
       lastTs = now;
       timeRef.current += dt;
 
+      // Frame-rate independent exponential smoothing for buttery-smooth 60/120fps motion
+      const alpha = 1 - Math.exp(-7.5 * dt);
       const diff = targetPRef.current - currentPRef.current;
-      currentPRef.current += diff * 0.11;
+      currentPRef.current += diff * alpha;
       const p = currentPRef.current;
-      if (Math.abs(diff) > 0.0005) {
+      if (Math.abs(diff) > 0.0003) {
         setSmoothP(p);
       }
 
@@ -390,142 +407,281 @@ export default function GateVoyageJourney({
 function render3DScene(ctx, w, h, p, t, mouse) {
   ctx.clearRect(0, 0, w, h);
 
-  // World positions along X (-260 boat -> 0 ship -> 220 dock -> 360 truck -> 540 user finish)
-  const boatX = lerp(-240, -90, seg(p, 0.04, 0.24));
-  const boatZ = lerp(60, 20, seg(p, 0.04, 0.24));
-  const shipX = lerp(-10, 150, seg(p, 0.24, 0.52));
-  const shipZ = 0;
+  const waveY = (x, z) =>
+    Math.sin(x * 0.028 + t * 2.1 + p * 7) * 3.0 +
+    Math.cos(z * 0.036 + t * 1.65) * 2.2 +
+    Math.sin((x + z) * 0.018 - t * 1.3) * 1.1;
 
-  // User world coords: boat edge -> transfers onto ship -> steps onto dock finish gate
-  const userStart = [boatX + 36, 16, boatZ];
-  const userShip = [shipX - 18, 22, shipZ];
+  // World positions along X (-260 boat -> 0 ship -> 220 dock -> 360 truck -> 540 user finish)
+  const boatX = lerp(-245, -82, ss(0.03, 0.24, p));
+  const boatZ = lerp(64, 18, ss(0.03, 0.24, p));
+  const boatBob = waveY(boatX, boatZ) * 0.55;
+
+  const shipX = lerp(-12, 148, ss(0.24, 0.52, p));
+  const shipZ = 0;
+  const shipBob = waveY(shipX, shipZ) * 0.28;
+
+  // User world coords: boat deck -> jumps onto ship -> steps onto dock finish gate
+  const userStart = [boatX + 18, 13 + boatBob, boatZ];
+  const userShip = [shipX - 18, 22 + shipBob, shipZ];
   const userFinish = [520, 18, 28];
 
   let ux, uy, uz;
   if (p < 0.16) {
     [ux, uy, uz] = userStart;
   } else if (p < 0.34) {
-    const k = seg(p, 0.16, 0.34);
+    const k = ss(0.16, 0.34, p);
     ux = lerp(userStart[0], userShip[0], k);
-    uy = lerp(userStart[1], userShip[1], k) + Math.sin(k * Math.PI) * 18;
+    uy = lerp(userStart[1], userShip[1], k) + Math.sin(k * Math.PI) * 20;
     uz = lerp(userStart[2], userShip[2], k);
   } else if (p < 0.54) {
     [ux, uy, uz] = userShip;
   } else if (p < 0.72) {
-    const k = seg(p, 0.54, 0.72);
+    const k = ss(0.54, 0.72, p);
     ux = lerp(userShip[0], userFinish[0], k);
-    uy = lerp(userShip[1], userFinish[1], k) + Math.sin(k * Math.PI) * 12;
+    uy = lerp(userShip[1], userFinish[1], k) + Math.sin(k * Math.PI) * 14;
     uz = lerp(userShip[2], userFinish[2], k);
   } else {
     [ux, uy, uz] = userFinish;
   }
 
   // Truck world coords
-  const truckX = p < 0.8 ? 355 : lerp(355, 452, seg(p, 0.8, 0.97));
+  const truckX = p < 0.8 ? 355 : lerp(355, 458, ss(0.8, 0.97, p));
   const truckZ = 22;
 
   // Cargo world coords (inside ship -> lifted by crane onto dock -> placed onto truck -> rides with truck)
   let cargoX = shipX + 26;
-  let cargoY = 18;
+  let cargoY = 18 + shipBob;
   let cargoZ = 0;
   if (p >= 0.52 && p < 0.68) {
-    const k = seg(p, 0.52, 0.68);
+    const k = ss(0.52, 0.68, p);
     cargoX = lerp(shipX + 26, 265, k);
-    cargoY = 18 + Math.sin(k * Math.PI) * 46;
+    cargoY = 18 + Math.sin(k * Math.PI) * 48;
     cargoZ = lerp(0, 12, k);
   } else if (p >= 0.68 && p < 0.82) {
-    const k = seg(p, 0.68, 0.82);
-    cargoX = lerp(265, truckX - 10, k);
-    cargoY = lerp(18, 22, k) + Math.sin(k * Math.PI) * 38;
+    const k = ss(0.68, 0.82, p);
+    cargoX = lerp(265, truckX - 12, k);
+    cargoY = lerp(18, 22, k) + Math.sin(k * Math.PI) * 40;
     cargoZ = lerp(12, truckZ, k);
   } else if (p >= 0.82) {
-    cargoX = truckX - 10;
+    cargoX = truckX - 12;
     cargoY = 22;
     cargoZ = truckZ;
   }
 
-  // USER PERSPECTIVE 3D CAMERA: follows user/action cleanly with gentle parallax
-  const focusX = p < 0.34 ? ux + 55 : p < 0.54 ? shipX + 40 : p < 0.82 ? lerp(250, truckX, seg(p, 0.68, 0.82)) : lerp(truckX, userFinish[0] - 25, seg(p, 0.82, 0.98));
+  // ELEVATED 3/4 CINEMATIC ORBIT CAMERA (never flat side-view!)
+  const focusX =
+    p < 0.34
+      ? ux + 42
+      : p < 0.54
+      ? shipX + 32
+      : p < 0.82
+      ? lerp(255, truckX, ss(0.68, 0.82, p))
+      : lerp(truckX, userFinish[0] - 18, ss(0.82, 0.98, p));
+
+  const focusZ = p < 0.34 ? boatZ * 0.45 : p < 0.54 ? 6 : 20;
+  const orbitYaw =
+    lerp(0.58, 0.38, ss(0.0, 0.45, p)) +
+    Math.sin(p * Math.PI * 1.4) * 0.12 +
+    mouse.x * 0.07;
+  const orbitDist = lerp(225, 255, ss(0.15, 0.75, p));
   const cam = {
-    x: focusX - lerp(125, 165, seg(p, 0.1, 0.85)) + mouse.x * 16,
-    y: lerp(62, 86, seg(p, 0.15, 0.6)) - mouse.y * 10,
-    z: lerp(-190, -250, seg(p, 0.1, 0.7)),
-    yaw: lerp(0.32, 0.18, seg(p, 0.2, 0.9)) + mouse.x * 0.04,
-    pitch: -0.22 - mouse.y * 0.03,
+    x: focusX - Math.sin(orbitYaw) * orbitDist + mouse.x * 14,
+    y: lerp(88, 108, ss(0.1, 0.65, p)) - mouse.y * 10,
+    z: focusZ - Math.cos(orbitYaw) * orbitDist,
+    yaw: orbitYaw,
+    pitch: -0.35 - mouse.y * 0.035,
   };
 
   // Atmospheric gradient sky
   const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
-  skyGrad.addColorStop(0, "#050a18");
-  skyGrad.addColorStop(0.45, "#0d2347");
+  skyGrad.addColorStop(0, "#040814");
+  skyGrad.addColorStop(0.42, "#0c2246");
+  skyGrad.addColorStop(0.78, "#0b2c4d");
   skyGrad.addColorStop(1, "#061529");
   ctx.fillStyle = skyGrad;
   ctx.fillRect(0, 0, w, h);
 
-  // Ambient glowing sun/prism sphere in sky
-  const sun = project3D(260, 130, 520, cam, w, h);
+  // Subtle twinkling stars in upper sky
+  ctx.fillStyle = "rgba(226, 232, 240, 0.55)";
+  for (let i = 0; i < 28; i++) {
+    const sx = ((i * 197 + 43) % 1000) * 0.001 * w;
+    const sy = ((i * 131 + 19) % 420) * 0.001 * h;
+    const tw = 0.4 + 0.6 * Math.abs(Math.sin(t * 1.4 + i));
+    ctx.globalAlpha = tw * 0.65;
+    ctx.fillRect(sx, sy, 1.8, 1.8);
+  }
+  ctx.globalAlpha = 1;
+
+  // Ambient glowing sun/prism sphere + horizon glow
+  const sun = project3D(260, 135, 520, cam, w, h);
   if (sun) {
-    const rg = ctx.createRadialGradient(sun.x, sun.y, 6, sun.x, sun.y, 170);
-    rg.addColorStop(0, "rgba(125, 211, 252, 0.42)");
-    rg.addColorStop(0.5, "rgba(129, 140, 248, 0.16)");
+    const rg = ctx.createRadialGradient(sun.x, sun.y, 6, sun.x, sun.y, 210);
+    rg.addColorStop(0, "rgba(125, 211, 252, 0.48)");
+    rg.addColorStop(0.45, "rgba(129, 140, 248, 0.18)");
     rg.addColorStop(1, "rgba(15, 23, 42, 0)");
     ctx.fillStyle = rg;
     ctx.fillRect(0, 0, w, h);
   }
 
-  // 3D Liquid Ocean Mesh Grid (-360..235 in X, -140..220 in Z)
-  const stepX = 34;
-  const stepZ = 34;
-  for (let gz = 190; gz >= -110; gz -= stepZ) {
+  // 3D Liquid Ocean Mesh Grid (-360..220 in X, -120..210 in Z)
+  const stepX = 32;
+  const stepZ = 32;
+  const oceanBatch = createFaceBatch(cam, w, h);
+  for (let gz = 180; gz >= -110; gz -= stepZ) {
     for (let gx = -360; gx < 210; gx += stepX) {
-      const wave = (x, z) => Math.sin(x * 0.03 + t * 2.2 + p * 8) * 3.4 + Math.cos(z * 0.04 + t * 1.7) * 2.5;
-      const p0 = [gx, wave(gx, gz), gz];
-      const p1 = [gx + stepX, wave(gx + stepX, gz), gz];
-      const p2 = [gx + stepX, wave(gx + stepX, gz + stepZ), gz + stepZ];
-      const p3 = [gx, wave(gx, gz + stepZ), gz + stepZ];
-      const crest = clamp((p0[1] + 6) / 12);
-      const fill = `rgba(${Math.round(14 + crest * 45)}, ${Math.round(105 + crest * 75)}, ${Math.round(190 + crest * 60)}, ${lerp(0.58, 0.25, gz / 220)})`;
-      drawPoly3D(ctx, [p0, p1, p2, p3], cam, w, h, fill, "rgba(125, 211, 252, 0.18)", 0.7);
+      const p0 = [gx, waveY(gx, gz), gz];
+      const p1 = [gx + stepX, waveY(gx + stepX, gz), gz];
+      const p2 = [gx + stepX, waveY(gx + stepX, gz + stepZ), gz + stepZ];
+      const p3 = [gx, waveY(gx, gz + stepZ), gz + stepZ];
+      const crest = clamp((p0[1] + 5.5) / 11);
+      const fill = `rgba(${Math.round(12 + crest * 48)}, ${Math.round(98 + crest * 86)}, ${Math.round(182 + crest * 68)}, ${lerp(0.64, 0.28, gz / 210)})`;
+      oceanBatch.poly([p0, p1, p2, p3], fill, "rgba(125, 211, 252, 0.16)", 1, 0.65, true);
     }
   }
+  oceanBatch.flush(ctx);
 
-  // 3D Port Docking Station & Highway Pier (x = 205..620)
-  drawBox3D(ctx, 415, 3, 22, 420, 14, 150, cam, w, h, {
-    top: "#1e293b",
-    front: "#0f172a",
-    side: "#334155",
-    stroke: "rgba(56, 189, 248, 0.35)",
-  });
-  // Glowing Highway Strip & Dock Edge Strip
-  drawPoly3D(
-    ctx,
-    [[208, 10.5, 90], [620, 10.5, 90], [620, 10.5, -45], [208, 10.5, -45]],
-    cam,
-    w,
-    h,
-    "rgba(30, 41, 59, 0.8)",
-    "rgba(56, 189, 248, 0.5)",
-    1.2
+  // Glowing animated boat wake on water surface
+  const boatOpacity = 1 - ss(0.4, 0.55, p);
+  if (boatOpacity > 0.03) {
+    const wakeBatch = createFaceBatch(cam, w, h);
+    for (let wi = 1; wi <= 4; wi++) {
+      const wx = boatX - 36 - wi * 16;
+      const spread = 8 + wi * 5;
+      wakeBatch.poly(
+        [
+          [wx, waveY(wx, boatZ - spread) + 0.5, boatZ - spread],
+          [wx + 12, waveY(wx + 12, boatZ - spread * 0.6) + 0.5, boatZ - spread * 0.6],
+          [wx + 12, waveY(wx + 12, boatZ + spread * 0.6) + 0.5, boatZ + spread * 0.6],
+          [wx, waveY(wx, boatZ + spread) + 0.5, boatZ + spread],
+        ],
+        [186, 230, 253],
+        null,
+        boatOpacity * (0.36 - wi * 0.07),
+        0,
+        true
+      );
+    }
+    wakeBatch.flush(ctx);
+  }
+
+  // Unified depth-sorted 3D scene batch for all structures & vehicles!
+  const scene = createFaceBatch(cam, w, h);
+
+  // 1. Port Docking Station, Pilings & Illuminated Glass Highway
+  for (let px = 225; px <= 585; px += 90) {
+    scene.box(px, -8, -42, 10, 18, 10, [51, 65, 85], [30, 41, 59]);
+    scene.box(px, -8, 86, 10, 18, 10, [51, 65, 85], [30, 41, 59]);
+  }
+  scene.box(415, 3, 22, 420, 14, 150, [30, 41, 59], [15, 23, 42], "rgba(56, 189, 248, 0.35)");
+  scene.poly(
+    [[208, 10.6, 90], [620, 10.6, 90], [620, 10.6, -45], [208, 10.6, -45]],
+    "rgba(30, 41, 59, 0.85)",
+    "rgba(56, 189, 248, 0.55)",
+    1,
+    1.2,
+    true
   );
-  for (let hx = 240; hx < 590; hx += 46) {
-    drawPoly3D(
-      ctx,
-      [[hx, 11, 20], [hx + 22, 11, 20], [hx + 22, 11, 24], [hx, 11, 24]],
-      cam,
-      w,
-      h,
-      "rgba(148, 163, 184, 0.75)"
+  // Animated highway lane chevrons
+  for (let hx = 232; hx < 590; hx += 42) {
+    const pulse = 0.45 + 0.45 * Math.sin(t * 4 - hx * 0.04);
+    scene.poly(
+      [[hx, 11.1, 19], [hx + 20, 11.1, 19], [hx + 20, 11.1, 25], [hx, 11.1, 25]],
+      `rgba(56, 189, 248, ${pulse.toFixed(2)})`,
+      null,
+      1,
+      0,
+      true
     );
   }
 
-  // 3D Gantry Crane at Dock (x = 265)
-  drawBox3D(ctx, 250, 44, -18, 10, 72, 10, cam, w, h, { top: "#94a3b8", front: "#475569", side: "#64748b" });
-  drawBox3D(ctx, 290, 78, 4, 110, 8, 14, cam, w, h, { top: "#bae6fd", front: "#0284c7", side: "#0369a1" });
+  // 2. 3D Gantry Crane at Dock (x = 265)
+  scene.box(246, 44, -22, 10, 74, 10, [148, 163, 184], [71, 85, 105]);
+  scene.box(246, 44, 30, 10, 74, 10, [148, 163, 184], [71, 85, 105]);
+  scene.box(292, 79, 4, 118, 9, 58, [186, 230, 253], [2, 132, 199]);
+  // Moving crane trolley
+  const trolleyX = p >= 0.48 && p <= 0.84 ? clamp(cargoX, 235, 345) : 275;
+  scene.box(trolleyX, 72, cargoZ, 18, 7, 16, [253, 224, 71], [234, 179, 8]);
+
+  // 3. Tapered 3D Speedboat (V-Bow + Cockpit + Windshield)
+  if (boatOpacity > 0.02) {
+    const bx = boatX, by = 6 + boatBob, bz = boatZ;
+    // Main hull aft
+    scene.box(bx - 10, by, bz, 52, 11, 30, [56, 189, 248], [2, 132, 199], "rgba(255,255,255,0.32)", boatOpacity);
+    // Tapered pointed V-bow
+    const bowTip = [bx + 44, by + 3, bz];
+    const bTL = [bx + 16, by + 5.5, bz - 15], bTR = [bx + 16, by + 5.5, bz + 15];
+    const bBL = [bx + 16, by - 5.5, bz - 12], bBR = [bx + 16, by - 5.5, bz + 12];
+    scene.poly([bTL, bTR, bowTip], [125, 211, 252], "rgba(255,255,255,0.4)", boatOpacity);
+    scene.poly([bBL, bTL, bowTip], [2, 132, 199], "rgba(255,255,255,0.28)", boatOpacity);
+    scene.poly([bTR, bBR, bowTip], [3, 105, 161], "rgba(255,255,255,0.28)", boatOpacity);
+    // Boat Cabin & Angled Windshield
+    scene.box(bx - 14, by + 9, bz, 22, 8, 20, [248, 250, 252], [203, 213, 225], "rgba(255,255,255,0.35)", boatOpacity);
+    scene.poly(
+      [[bx - 3, by + 13, bz - 9], [bx - 3, by + 13, bz + 9], [bx + 5, by + 6, bz + 10], [bx + 5, by + 6, bz - 10]],
+      [14, 165, 233],
+      "rgba(186,230,253,0.7)",
+      boatOpacity * 0.85
+    );
+  }
+
+  // 4. Tapered 3D Flagship Cargo Liner Ship
+  const sx = shipX, sy = 10 + shipBob, sz = shipZ;
+  scene.box(sx - 12, sy, sz, 114, 18, 52, [37, 99, 235], [30, 58, 138], "rgba(186,230,253,0.35)");
+  // Tapered Ship Bow Prow
+  const shipBow = [sx + 82, sy + 7, sz];
+  const sTL = [sx + 45, sy + 9, sz - 26], sTR = [sx + 45, sy + 9, sz + 26];
+  const sBL = [sx + 45, sy - 9, sz - 22], sBR = [sx + 45, sy - 9, sz + 22];
+  scene.poly([sTL, sTR, shipBow], [59, 130, 246], "rgba(186,230,253,0.45)");
+  scene.poly([sBL, sTL, shipBow], [30, 64, 175], "rgba(186,230,253,0.3)");
+  scene.poly([sTR, sBR, shipBow], [29, 78, 216], "rgba(186,230,253,0.3)");
+  // Multi-Tier Ship Bridge + Radar Mast
+  scene.box(sx - 40, sy + 17, sz, 34, 16, 38, [255, 255, 255], [226, 232, 240]);
+  scene.box(sx - 42, sy + 28, sz, 20, 9, 26, [248, 250, 252], [203, 213, 225]);
+  scene.box(sx - 44, sy + 38, sz, 4, 12, 4, [148, 163, 184], [100, 116, 139]);
+  // Decorative stacked deck containers
+  scene.box(sx - 2, sy + 14, sz - 11, 24, 10, 16, [56, 189, 248], [2, 132, 199]);
+  scene.box(sx - 2, sy + 14, sz + 11, 24, 10, 16, [167, 139, 250], [109, 40, 217]);
+
+  // 5. 3D Express Truck (Flatbed + Sloped Cab + Wheels)
+  scene.box(truckX - 14, 16, truckZ, 46, 6, 26, [100, 116, 139], [51, 65, 85]);
+  scene.box(truckX + 18, 22, truckZ, 22, 18, 24, [56, 189, 248], [0, 113, 227]);
+  // Truck sloped windshield
+  scene.poly(
+    [[truckX + 29.2, 29, truckZ - 10], [truckX + 29.2, 29, truckZ + 10], [truckX + 29.2, 20, truckZ + 10], [truckX + 29.2, 20, truckZ - 10]],
+    [186, 230, 253],
+    "rgba(255,255,255,0.65)"
+  );
+  // Truck wheels
+  for (const wx of [truckX - 28, truckX - 6, truckX + 20]) {
+    scene.box(wx, 12, truckZ - 13, 8, 8, 4, [30, 41, 59], [15, 23, 42]);
+    scene.box(wx, 12, truckZ + 13, 8, 8, 4, [30, 41, 59], [15, 23, 42]);
+  }
+
+  // 6. Glowing Cargo Container (Ship -> Crane -> Truck)
+  if (p >= 0.45) {
+    scene.box(cargoX, cargoY + 8, cargoZ, 30, 18, 20, [110, 231, 183], [16, 185, 129], "rgba(255,255,255,0.75)");
+  }
+
+  // 7. User Avatar (Torso + Head)
+  scene.box(ux, uy + 7, uz, 10, 14, 10, [125, 211, 252], [14, 165, 233]);
+  scene.box(ux, uy + 18, uz, 8, 8, 8, [254, 240, 138], [234, 179, 8]);
+
+  // 8. Exam Center Finish Portal Arch (Twin Pillars + Header)
+  const portalRgb = p > 0.88 ? [16, 185, 129] : [99, 102, 241];
+  scene.box(545, 32, 6, 10, 44, 10, [129, 140, 248], portalRgb, "rgba(186,230,253,0.65)");
+  scene.box(545, 32, 50, 10, 44, 10, [129, 140, 248], portalRgb, "rgba(186,230,253,0.65)");
+  scene.box(545, 52, 28, 12, 10, 56, [165, 180, 252], portalRgb, "rgba(255,255,255,0.75)");
+
+  // Flush all sorted 3D polygons!
+  scene.flush(ctx);
+
+  // Crane hoist cable overlay (drawn cleanly between trolley and cargo)
   if (p >= 0.48 && p <= 0.84) {
-    const hookTop = project3D(cargoX, 74, cargoZ, cam, w, h);
-    const hookBot = project3D(cargoX, cargoY + 12, cargoZ, cam, w, h);
+    const hookTop = project3D(trolleyX, 68, cargoZ, cam, w, h);
+    const hookBot = project3D(cargoX, cargoY + 17, cargoZ, cam, w, h);
     if (hookTop && hookBot) {
-      ctx.strokeStyle = "rgba(186, 230, 253, 0.85)";
+      ctx.strokeStyle = "rgba(186, 230, 253, 0.9)";
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(hookTop.x, hookTop.y);
@@ -533,77 +689,4 @@ function render3DScene(ctx, w, h, p, t, mouse) {
       ctx.stroke();
     }
   }
-
-  // 3D Boat (with bow edge)
-  const boatOpacity = 1 - seg(p, 0.4, 0.55);
-  if (boatOpacity > 0.02) {
-    ctx.save();
-    ctx.globalAlpha = boatOpacity;
-    drawBox3D(ctx, boatX, 6, boatZ, 78, 12, 34, cam, w, h, {
-      top: "#38bdf8",
-      front: "#0284c7",
-      side: "#0369a1",
-    });
-    drawBox3D(ctx, boatX - 14, 15, boatZ, 24, 10, 22, cam, w, h, {
-      top: "#f8fafc",
-      front: "#cbd5e1",
-      side: "#94a3b8",
-    });
-    ctx.restore();
-  }
-
-  // 3D Flagship Cargo Liner Ship
-  drawBox3D(ctx, shipX, 10, shipZ, 138, 18, 52, cam, w, h, {
-    top: "#1d4ed8",
-    front: "#1e3a8a",
-    side: "#3b82f6",
-  });
-  // Ship Bridge Cabin
-  drawBox3D(ctx, shipX - 38, 27, shipZ, 34, 18, 36, cam, w, h, {
-    top: "#ffffff",
-    front: "#e2e8f0",
-    side: "#cbd5e1",
-  });
-
-  // 3D Express Truck
-  drawBox3D(ctx, truckX - 12, 16, truckZ, 44, 6, 26, cam, w, h, {
-    top: "#64748b",
-    front: "#334155",
-    side: "#475569",
-  });
-  drawBox3D(ctx, truckX + 18, 22, truckZ, 22, 18, 24, cam, w, h, {
-    top: "#38bdf8",
-    front: "#0071e3",
-    side: "#0284c7",
-  });
-
-  // 3D Glowing Cargo Container (Ship -> Dock -> Truck)
-  if (p >= 0.45) {
-    drawBox3D(ctx, cargoX, cargoY + 8, cargoZ, 30, 18, 20, cam, w, h, {
-      top: "#6ee7b7",
-      front: "#10b981",
-      side: "#059669",
-      stroke: "rgba(255,255,255,0.7)",
-    });
-  }
-
-  // 3D User Avatar (Torso + Head + Halo)
-  drawBox3D(ctx, ux, uy + 7, uz, 10, 14, 10, cam, w, h, {
-    top: "#7dd3fc",
-    front: "#0ea5e9",
-    side: "#0284c7",
-  });
-  drawBox3D(ctx, ux, uy + 18, uz, 8, 8, 8, cam, w, h, {
-    top: "#fef08a",
-    front: "#fde047",
-    side: "#eab308",
-  });
-
-  // 3D Exam Center Finish Portal Gate
-  drawBox3D(ctx, 545, 32, 28, 10, 44, 48, cam, w, h, {
-    top: "#818cf8",
-    front: p > 0.88 ? "#10b981" : "#4f46e5",
-    side: "#312e81",
-    stroke: "rgba(186,230,253,0.65)",
-  });
 }

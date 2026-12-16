@@ -1,10 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
+  Activity,
   Brain,
   CalendarDays,
   Clock,
+  Cpu,
   FileText,
   Home,
+  MemoryStick,
   MonitorPlay,
   ShieldCheck,
   Zap,
@@ -65,6 +68,7 @@ export default function App() {
   const [sessionStartTime, setSessionStartTime] = useState(() => new Date());
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [calendarData, setCalendarData] = useState({ days: [], recentSessions: [] });
+  const [sysMetrics, setSysMetrics] = useState(null);
   const sessionIdRef = useRef(null);
 
   useEffect(() => {
@@ -157,6 +161,43 @@ export default function App() {
     }, 15000);
     return () => clearInterval(hb);
   }, [sessionId, activeField]);
+
+  // Poll live App RAM & CPU usage every 2.5s
+  useEffect(() => {
+    let alive = true;
+    const pollMetrics = async () => {
+      try {
+        const [srv, elec] = await Promise.all([
+          api.getSystemMetrics().catch(() => null),
+          window.electronAPI?.getSystemMetrics ? window.electronAPI.getSystemMetrics().catch(() => null) : Promise.resolve(null),
+        ]);
+        if (!alive || !srv) return;
+        const browserHeapMb =
+          typeof performance !== "undefined" && performance.memory
+            ? Math.round((performance.memory.usedJSHeapSize / (1024 * 1024)) * 10) / 10
+            : 0;
+        const totalRamMb = Math.round(((srv.appRamMb || 0) + (elec?.electronRamMb || 0) + (elec ? 0 : browserHeapMb)) * 10) / 10;
+        const totalCpuPct = Math.min(100, Math.round(((srv.appCpuPct || 0) + (elec?.electronCpuPct || 0)) * 10) / 10);
+        const ramPct = srv.systemRamTotalMb > 0 ? Math.min(100, Math.round((totalRamMb / srv.systemRamTotalMb) * 1000) / 10) : 0;
+        setSysMetrics({
+          ramMb: totalRamMb,
+          ramPct,
+          cpuPct: totalCpuPct,
+          heapMb: srv.heapUsedMb || 0,
+          cores: srv.cpuCores || 1,
+          isElectron: Boolean(elec),
+        });
+      } catch {
+        // ignore transient errors
+      }
+    };
+    pollMetrics();
+    const id = setInterval(pollMetrics, 2500);
+    return () => {
+      alive = false;
+      clearInterval(id);
+    };
+  }, []);
 
   const refreshCalendar = () => {
     if (sessionId) {
@@ -447,6 +488,46 @@ export default function App() {
           onClose={() => setShowSettings(false)}
         />
       )}
+
+      {/* Bottom Live App RAM & CPU Telemetry Bar */}
+      <footer className="app-telemetry-bar" aria-label="Application Resource Monitor">
+        <div className="app-telemetry-left">
+          <span className="telemetry-dot" />
+          <span className="telemetry-label">
+            GATE 2027 Studio • {sysMetrics?.isElectron ? "Electron Desktop" : "Web Mode"} • {activeField}
+          </span>
+        </div>
+        <div className="app-telemetry-metrics">
+          <div className="telemetry-pill" title="Total RAM used by application">
+            <MemoryStick size={13} className="telemetry-icon-ram" />
+            <span>App RAM:</span>
+            <strong>{sysMetrics ? `${sysMetrics.ramMb.toFixed(1)} MB` : "—"}</strong>
+            <span className="telemetry-sub">({sysMetrics ? `${sysMetrics.ramPct.toFixed(1)}%` : "—"})</span>
+            <span className="telemetry-mini-track">
+              <span
+                className="telemetry-mini-fill ram"
+                style={{ width: `${Math.min(100, Math.max(4, (sysMetrics?.ramPct || 0) * 4))}%` }}
+              />
+            </span>
+          </div>
+          <div className="telemetry-pill" title={`CPU usage across ${sysMetrics?.cores ?? 1} cores`}>
+            <Cpu size={13} className="telemetry-icon-cpu" />
+            <span>App CPU:</span>
+            <strong>{sysMetrics ? `${sysMetrics.cpuPct.toFixed(1)}%` : "—"}</strong>
+            <span className="telemetry-mini-track">
+              <span
+                className="telemetry-mini-fill cpu"
+                style={{ width: `${Math.min(100, Math.max(4, sysMetrics?.cpuPct || 0))}%` }}
+              />
+            </span>
+          </div>
+          <div className="telemetry-pill telemetry-hide-sm" title="Node.js V8 Heap Used">
+            <Activity size={13} style={{ color: "#a78bfa" }} />
+            <span>Heap:</span>
+            <strong>{sysMetrics ? `${sysMetrics.heapMb.toFixed(1)} MB` : "—"}</strong>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

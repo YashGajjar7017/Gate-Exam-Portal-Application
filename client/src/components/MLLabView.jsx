@@ -45,6 +45,7 @@ export default function MLLabView({ activeField = "CS", fieldName = "Computer Sc
   };
 
   const ev = mlMetrics?.evaluation;
+  const split40_60 = mlMetrics?.split40_60;
   const marksModel = mlMetrics?.marksModel;
   const stats = mlMetrics?.trainingStats;
   const classes = mlMetrics?.classes || [];
@@ -95,6 +96,11 @@ export default function MLLabView({ activeField = "CS", fieldName = "Computer Sc
             <div style={{ fontSize: 12, color: "#10b981", fontWeight: 600 }}>
               Macro-F1: {ev ? `${(ev.macroF1 * 100).toFixed(2)}%` : "—"}
             </div>
+            {split40_60 && (
+              <div style={{ fontSize: 11.5, marginTop: 4, color: "#38bdf8", fontWeight: 600 }}>
+                40/60 Split Acc: {(split40_60.accuracy * 100).toFixed(2)}% ({split40_60.trainSamples}tr / {split40_60.testSamples}te)
+              </div>
+            )}
           </div>
           <div className="glass-subcard" style={{ padding: 16 }}>
             <div style={{ fontSize: 12 }} className="prism-muted">Model 2: Marks (1m vs 2m) CV</div>

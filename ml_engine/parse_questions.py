@@ -24,9 +24,21 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 def clean_text(text: str) -> str:
     lines = []
     for raw_line in text.replace("\f", "\n").splitlines():
-        s = raw_line.strip()
+        s = re.sub(r"[^\x20-\x7E\t°±×÷≤≥≠≈∈∉∪∩⊂⊆∀∃→⇒↔αβγδεθλμπσφωΩ∑∏∫√∞]", " ", raw_line).strip()
         if not s:
             lines.append("")
+            continue
+        # Fix common OCR typos
+        s = re.sub(r"\bQNo\.?\s*t\b", "QNo.1", s, flags=re.I)
+        s = re.sub(r"\b(?:aMNo|qNo|QNo)\s*\.\s*(\d+)", r"QNo.\1", s, flags=re.I)
+        s = re.sub(r"\b(?:kio|ki)/h\b", "km/h", s, flags=re.I)
+        s = re.sub(r"\barc of\b", "are of", s)
+        s = re.sub(r"\bwilh\b", "with", s)
+        s = re.sub(r"\beuch\b", "each", s)
+        s = re.sub(r"\bcary\b", "carry", s)
+        # Drop pure OCR noise lines
+        alnum = sum(1 for c in s if c.isalnum())
+        if len(s) > 4 and (alnum / len(s)) < 0.35 and not any(c in s for c in "0123456789=+-*/<>()"):
             continue
         if re.match(r"^Page\s+\d+\s+of\s+\d+$", s, re.I):
             continue
@@ -256,9 +268,9 @@ def parse_paper(txt_path: Path):
     answer_keys = extract_answer_keys(raw)
     cleaned = clean_text(raw)
 
-    # Match "Q.1" / "Q 1", "Question Number : 1", and GATE 2020 OCR "QNo.1" / "No.2"
+    # Match "Q.1" / "Q 1", "Question Number : 1", and GATE 2020 OCR "QNo.1" / "Q.No. 5" / "a.No.4" / "@.No.6"
     q_marker = re.compile(
-        r"(?m)^\s*(?:Question\s+Number\s*:\s*(\d{1,2})|[a-zA-Z]{0,3}No\.?\s*(\d{1,2})\b\.?|Q\.?\s*(\d{1,2})\b\.?)\s*(.*)$"
+        r"(?m)^\s*(?:Question\s+Number\s*:\s*(\d{1,2})|[a-zA-Z@]{0,3}\.?No\.?\s*(\d{1,2})\b\.?|Q\.?\s*(\d{1,2})\b\.?)\s*(.*)$"
     )
     matches = list(q_marker.finditer(cleaned))
 

@@ -1,6 +1,7 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import fs from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import express from "express";
@@ -98,6 +99,41 @@ app.get("/api/health", async (req, res) => {
         ? mlSingle?.evaluation?.macroF1 ?? fMeta?.topicMacroF1 ?? null
         : fMeta?.topicMacroF1 ?? mlMulti?.branchClassifier?.macroF1 ?? null,
     branchClassifierAccuracy: mlMulti?.branchClassifier?.accuracy ?? null,
+  });
+});
+
+// Live App RAM & CPU Usage Telemetry
+let prevCpuUsage = process.cpuUsage();
+let prevCpuTimeNs = process.hrtime.bigint();
+let cachedCpuPct = 0;
+
+setInterval(() => {
+  const nowNs = process.hrtime.bigint();
+  const elapsedUs = Number(nowNs - prevCpuTimeNs) / 1000;
+  const diff = process.cpuUsage(prevCpuUsage);
+  prevCpuUsage = process.cpuUsage();
+  prevCpuTimeNs = nowNs;
+  if (elapsedUs > 0) {
+    const cores = Math.max(1, os.cpus().length);
+    const totalCpuUs = diff.user + diff.system;
+    cachedCpuPct = Math.min(100, Math.round(((totalCpuUs / elapsedUs) / cores) * 1000) / 10);
+  }
+}, 2000);
+
+app.get("/api/system/metrics", (_req, res) => {
+  const mem = process.memoryUsage();
+  const totalMemMb = Math.round(os.totalmem() / (1024 * 1024));
+  const freeMemMb = Math.round(os.freemem() / (1024 * 1024));
+  const appRamMb = Math.round((mem.rss / (1024 * 1024)) * 10) / 10;
+  const heapUsedMb = Math.round((mem.heapUsed / (1024 * 1024)) * 10) / 10;
+  res.json({
+    appRamMb,
+    heapUsedMb,
+    appCpuPct: cachedCpuPct,
+    cpuCores: os.cpus().length,
+    systemRamTotalMb: totalMemMb,
+    systemRamUsedPct: totalMemMb > 0 ? Math.round(((totalMemMb - freeMemMb) / totalMemMb) * 1000) / 10 : 0,
+    uptimeSec: Math.round(process.uptime()),
   });
 });
 

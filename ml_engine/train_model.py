@@ -280,6 +280,18 @@ def stratified_kfold(y_idx, k=5, seed=42):
     return [np.array(f, dtype=int) for f in folds]
 
 
+def stratified_train_test_split(y_idx, train_ratio=0.40, seed=42):
+    rng = np.random.default_rng(seed)
+    train_idx, test_idx = [], []
+    for c in np.unique(y_idx):
+        idxs = np.where(y_idx == c)[0]
+        rng.shuffle(idxs)
+        n_tr = max(1, min(len(idxs) - 1, int(round(len(idxs) * train_ratio)))) if len(idxs) > 1 else len(idxs)
+        train_idx.extend(idxs[:n_tr].tolist())
+        test_idx.extend(idxs[n_tr:].tolist())
+    return np.array(train_idx, dtype=int), np.array(test_idx, dtype=int)
+
+
 def compute_metrics(y_true, y_pred, classes):
     n = len(classes)
     cm = np.zeros((n, n), dtype=int)
@@ -381,10 +393,18 @@ def train_marks_predictor(classified_questions, classes, vocab, idf, sections):
         oof[val_idx] = preds
 
     acc = float(np.mean(oof == y))
+
+    # Also evaluate 40% train / 60% test split
+    tr40, te60 = stratified_train_test_split(y, train_ratio=0.40, seed=42)
+    w40, b40 = fit_bin_lr(X[tr40], y[tr40])
+    preds60 = ((X[te60] @ w40 + b40) >= 0.0).astype(int)
+    acc40_60 = float(np.mean(preds60 == y[te60])) if len(te60) > 0 else acc
+
     return {
         "modelName": "Marks-Complexity-TFIDF-LR-v2",
         "samples": len(clean_qs),
         "cvAccuracy": round(acc, 4),
+        "split40_60Accuracy": round(acc40_60, 4),
         "twoMarkRatio": round(float(y.mean()), 4),
     }
 
@@ -458,6 +478,24 @@ def main():
 
     cv_metrics = compute_metrics(labeled_y, oof_preds, classes)
     print(f"5-Fold CV Accuracy on real GATE questions: {cv_metrics['accuracy']*100:.2f}% | Macro-F1: {cv_metrics['macroF1']*100:.2f}%")
+
+    # 40% Train / 60% Test Stratified Split Evaluation
+    tr40_idx, te60_idx = stratified_train_test_split(y_real_idx, train_ratio=0.40, seed=42)
+    X_tr40 = sparse.vstack([X_real[tr40_idx], X_anchors])
+    y_tr40 = np.concatenate([y_real_idx[tr40_idx], y_anchor_idx])
+    clf40 = GateEnsembleClassifier(classes)
+    clf40.fit(X_tr40, y_tr40, alpha=0.15, reg_c=14.0)
+    preds60, _ = clf40.predict(X_real[te60_idx])
+    y_te60_true = [labeled_y[int(i)] for i in te60_idx]
+    split_40_60_metrics = compute_metrics(y_te60_true, preds60, classes)
+    split_40_60_metrics["trainRatio"] = 0.40
+    split_40_60_metrics["testRatio"] = 0.60
+    split_40_60_metrics["trainSamples"] = int(len(tr40_idx))
+    split_40_60_metrics["testSamples"] = int(len(te60_idx))
+    print(
+        f"40% Train / 60% Test Accuracy ({len(tr40_idx)} train / {len(te60_idx)} test): "
+        f"{split_40_60_metrics['accuracy']*100:.2f}% | Macro-F1: {split_40_60_metrics['macroF1']*100:.2f}%"
+    )
 
     X_final = sparse.vstack([X_real, X_anchors])
     y_final = np.concatenate([y_real_idx, y_anchor_idx])
@@ -632,6 +670,7 @@ def main():
             "outOfSyllabusFiltered": out_of_syllabus_count,
         },
         "evaluation": cv_metrics,
+        "split40_60": split_40_60_metrics,
         "marksModel": marks_model_metrics,
         "yearlyMarks": {yr: dict(yearly_marks[yr]) for yr in sorted(yearly_marks.keys())},
         "blueprint2027": blueprint,

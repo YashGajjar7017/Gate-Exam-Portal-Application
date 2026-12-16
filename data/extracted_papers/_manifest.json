@@ -95,14 +95,14 @@
     "file": "2019_CS.pdf",
     "pages": 19,
     "method": "tesseract-ocr",
-    "chars": 21962
+    "chars": 21102
   },
   {
     "paperId": "2020_CS",
     "file": "2020_CS.pdf",
     "pages": 18,
     "method": "hybrid-ocr+pdftotext",
-    "chars": 33344
+    "chars": 32398
   },
   {
     "paperId": "2021_CS",
