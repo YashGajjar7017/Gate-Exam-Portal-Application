@@ -546,51 +546,21 @@ export default function App() {
         </div>
       )}
 
-      {/* Bottom Live App RAM & CPU Telemetry Bar */}
-      <footer className="app-telemetry-bar" aria-label="Application Resource Monitor">
-        <div className="app-telemetry-left">
-          <button
-            type="button"
-            className="system-status-btn"
-            onClick={() => setShowSystemStatus((s) => !s)}
-            title="Click to inspect System Status & Optimize Memory"
-          >
-            <span className="telemetry-dot" />
-            <span>System Status</span>
-            <span className="telemetry-sub">• {sysMetrics ? `${sysMetrics.ramMb.toFixed(0)} MB | ${sysMetrics.cpuPct.toFixed(1)}% CPU` : "Loading..."}</span>
-          </button>
-        </div>
-        <div className="app-telemetry-metrics">
-          <div className="telemetry-pill" title="Total RAM used by application">
-            <MemoryStick size={13} className="telemetry-icon-ram" />
-            <span>App RAM:</span>
-            <strong>{sysMetrics ? `${sysMetrics.ramMb.toFixed(1)} MB` : "—"}</strong>
-            <span className="telemetry-sub">({sysMetrics ? `${sysMetrics.ramPct.toFixed(1)}%` : "—"})</span>
-            <span className="telemetry-mini-track">
-              <span
-                className="telemetry-mini-fill ram"
-                style={{ width: `${Math.min(100, Math.max(4, (sysMetrics?.ramPct || 0) * 4))}%` }}
-              />
-            </span>
-          </div>
-          <div className="telemetry-pill" title={`CPU usage across ${sysMetrics?.cores ?? 1} cores`}>
-            <Cpu size={13} className="telemetry-icon-cpu" />
-            <span>App CPU:</span>
-            <strong>{sysMetrics ? `${sysMetrics.cpuPct.toFixed(1)}%` : "—"}</strong>
-            <span className="telemetry-mini-track">
-              <span
-                className="telemetry-mini-fill cpu"
-                style={{ width: `${Math.min(100, Math.max(4, sysMetrics?.cpuPct || 0))}%` }}
-              />
-            </span>
-          </div>
-          <div className="telemetry-pill telemetry-hide-sm" title="Node.js V8 Heap Used">
-            <Activity size={13} style={{ color: "#a78bfa" }} />
-            <span>Heap:</span>
-            <strong>{sysMetrics ? `${sysMetrics.heapMb.toFixed(1)} MB` : "—"}</strong>
-          </div>
-        </div>
-      </footer>
+      {/* Compact Digit-Only Floating RAM & CPU Pill (no footer) */}
+      <button
+        type="button"
+        className="sys-mini-badge"
+        onClick={() => setShowSystemStatus((s) => !s)}
+        title="System Status — Click for details & memory optimization"
+        aria-label="System CPU and RAM Usage"
+      >
+        <span className="telemetry-dot" />
+        <MemoryStick size={11} className="telemetry-icon-ram" />
+        <span>{sysMetrics ? `${Math.round(sysMetrics.ramMb)}M` : "—"}</span>
+        <span style={{ opacity: 0.45 }}>/</span>
+        <Cpu size={11} className="telemetry-icon-cpu" />
+        <span>{sysMetrics ? `${sysMetrics.cpuPct.toFixed(1)}%` : "—"}</span>
+      </button>
     </div>
   );
 }

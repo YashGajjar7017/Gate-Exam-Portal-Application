@@ -29,51 +29,69 @@ const CONTAINER_SPECS = [
   { label: "05 • ML & MATH", color: "#dc2626", accent: "#fecaca" },
 ];
 
-// Stage target progress milestones (5s first stage, 3.5-4.8s transitions)
+// 7 Richly Colored Stages (2.5-4.8s smooth transitions)
 const VOYAGE_STAGES = [
   {
     id: 0,
-    targetP: 0.22,
-    durationSec: 5.0,
-    tag: "01 • Sea to Coast & Anchor",
-    title: "Sailing From Open Sea to Near Land — Anchor Drop",
-    desc: "Sailing in from open sea toward the coast, the captain slows the ship and drops the heavy steel anchor down to the seabed.",
-    icon: Anchor,
-  },
-  {
-    id: 1,
-    targetP: 0.42,
-    durationSec: 4.0,
-    tag: "02 • Boat Drop & Coast Run",
-    title: "Small Boat Lowered — Driving Parallel Along the Coast",
-    desc: "The small boat drops from the big ship into the water channel, loads the 5 GATE containers, and drives smoothly along the side of the land.",
+    targetP: 0.12,
+    durationSec: 3.5,
+    tag: "01 • Open Sea Voyage",
+    title: "Sailing Open Ocean Past Coastal Buoys & Lighthouse",
+    desc: "Under golden dawn skies, the flagship container ship glides across deep sapphire waves past blinking sea buoys toward the coast.",
     icon: Ship,
   },
   {
-    id: 2,
-    targetP: 0.62,
-    durationSec: 4.2,
-    tag: "03 • Cabin Turn & Ropes",
-    title: "Cabin View: Large Docking Station Ahead — Turning Right & Throwing Ropes",
-    desc: "From the cabin you see the massive docking station ahead, turn right toward the pier, throw mooring ropes to the bollards, and pull up alongside.",
-    icon: Compass,
+    id: 1,
+    targetP: 0.24,
+    durationSec: 4.5,
+    tag: "02 • Anchor Touchdown",
+    title: "Arriving Near Land — Dropping Steel Anchor to Seabed",
+    desc: "Approaching the illuminated coastline, the captain slows the ship and drops the heavy steel anchor down to the seabed.",
+    icon: Anchor,
   },
   {
-    id: 3,
-    targetP: 0.86,
-    durationSec: 4.8,
-    tag: "04 • Crane & Train Arrival",
-    title: "Crane Hoists 5 Containers — Freight Train Arrives & Loads",
-    desc: "The gantry crane pulls the containers up as the freight train rolls into the dockside track, locking all 5 containers onto 5 train cars.",
+    id: 2,
+    targetP: 0.38,
+    durationSec: 4.0,
+    tag: "03 • Lower & Load Boat",
+    title: "Small Cruiser Lowered — Fitting All 5 GATE Containers",
+    desc: "The vibrant cruiser lowers from the ship's davits into the water channel while all 5 color-coded GATE containers are fitted aboard.",
     icon: PackageCheck,
   },
   {
+    id: 3,
+    targetP: 0.50,
+    durationSec: 3.5,
+    tag: "04 • Coastal Run",
+    title: "Driving Along the Coastline Toward Port Skyline",
+    desc: "Cruising parallel along the side of the land with coastal mountains, warehouses, and the towering port skyline ahead.",
+    icon: Compass,
+  },
+  {
     id: 4,
+    targetP: 0.64,
+    durationSec: 4.0,
+    tag: "05 • Cabin Turn & Ropes",
+    title: "Cabin View: Turning Right & Throwing Mooring Ropes",
+    desc: "Seeing the massive illuminated docking station ahead, you turn right toward the pier, throw mooring ropes to the bollards, and dock.",
+    icon: Eye,
+  },
+  {
+    id: 5,
+    targetP: 0.86,
+    durationSec: 4.8,
+    tag: "06 • Crane Loads 5-Car Train",
+    title: "Freight Train Arrives — Gantry Crane Loads 5 Containers",
+    desc: "The colorful freight train rolls onto the dockside track as the gantry crane hoists all 5 containers one by one onto 5 cars.",
+    icon: PackageCheck,
+  },
+  {
+    id: 6,
     targetP: 1.0,
     durationSec: 3.8,
-    tag: "05 • Train Enters Tunnel",
-    title: "All 5 Containers Loaded — Train Leaves Into the Tunnel",
-    desc: "With all 5 cars filled, the locomotive powers up its beam and drives the express train forward straight into the illuminated mountain tunnel.",
+    tag: "07 • Train Enters Tunnel",
+    title: "All 5 Cars Filled — Express Train Surges Into Mountain Tunnel",
+    desc: "With all 5 containers locked, the locomotive's beam ignites and drives the express train straight into the neon-lit mountain tunnel.",
     icon: TrainFront,
   },
 ];
@@ -115,6 +133,66 @@ function makeContainerTexture(label, bgHex, accentHex) {
   g.fillText("GATE 2027 • VERIFIED", 128, 79);
 
   const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makePortSignTexture() {
+  const c = document.createElement("canvas");
+  c.width = 1024;
+  c.height = 256;
+  const g = c.getContext("2d");
+  const grad = g.createLinearGradient(0, 0, 1024, 256);
+  grad.addColorStop(0, "#0f172a");
+  grad.addColorStop(0.5, "#1e1b4b");
+  grad.addColorStop(1, "#0c4a6e");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 1024, 256);
+
+  g.strokeStyle = "#38bdf8";
+  g.lineWidth = 8;
+  g.strokeRect(8, 8, 1008, 240);
+
+  g.fillStyle = "#38bdf8";
+  g.font = "bold 30px ui-monospace, monospace";
+  g.textAlign = "center";
+  g.fillText("BERTH 01  •  AUTOMATED RAIL INTERCHANGE", 512, 68);
+
+  g.fillStyle = "#ffffff";
+  g.font = "bold 62px Inter, system-ui, sans-serif";
+  g.fillText("GATE 2027 PORT TERMINAL", 512, 145);
+
+  g.fillStyle = "#34d399";
+  g.font = "bold 26px Inter, system-ui, sans-serif";
+  g.fillText("IITM MARITIME LOGISTICS  •  EXPRESS EXAM RAIL", 512, 206);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeDockApronTexture() {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 256;
+  const g = c.getContext("2d");
+  g.fillStyle = "#334155";
+  g.fillRect(0, 0, 512, 256);
+  // Subtle concrete grid
+  g.strokeStyle = "rgba(15, 23, 42, 0.28)";
+  g.lineWidth = 2;
+  for (let x = 0; x < 512; x += 64) {
+    g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 256); g.stroke();
+  }
+  // Yellow-black hazard safety stripe along dock edge
+  for (let x = 0; x < 512; x += 32) {
+    g.fillStyle = (x / 32) % 2 === 0 ? "#facc15" : "#0f172a";
+    g.fillRect(x, 0, 32, 14);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(8, 2);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
@@ -222,18 +300,19 @@ export default function GateVoyageJourney({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x061326);
-    scene.fog = new THREE.FogExp2(0x0a1e38, 0.0048);
+    const skyColor = new THREE.Color(0x0c2448);
+    scene.background = skyColor;
+    scene.fog = new THREE.FogExp2(0x112b4f, 0.0036);
 
-    const camera = new THREE.PerspectiveCamera(54, 16 / 9, 0.5, 520);
+    const camera = new THREE.PerspectiveCamera(54, 16 / 9, 0.5, 620);
 
-    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x0f172a, 0.9);
+    const hemiLight = new THREE.HemisphereLight(0xbae6fd, 0x0f172a, 1.05);
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight(0xfff1d6, 2.2);
+    const sunLight = new THREE.DirectionalLight(0xffedd5, 2.4);
     sunLight.position.set(55, 78, 42);
     sunLight.castShadow = true;
-    sunLight.shadow.mapSize.set(1024, 1024); // Memory-optimized shadow map
+    sunLight.shadow.mapSize.set(1024, 1024);
     sunLight.shadow.camera.near = 10;
     sunLight.shadow.camera.far = 240;
     const d = 105;
@@ -243,28 +322,75 @@ export default function GateVoyageJourney({
     sunLight.shadow.camera.bottom = -d;
     scene.add(sunLight);
 
-    const dockSpot = new THREE.PointLight(0x38bdf8, 0.5, 140);
-    dockSpot.position.set(45, 32, 8);
+    const dockSpot = new THREE.PointLight(0x38bdf8, 1.2, 160);
+    dockSpot.position.set(65, 36, 10);
     scene.add(dockSpot);
 
-    // Semi-translucent Ocean Surface so seabed & anchor touchdown are visible!
-    const oceanGeo = new THREE.PlaneGeometry(480, 320, 64, 48); // Memory-optimized grid
+    // Glowing Sun / Horizon Orb + Volumetric Clouds
+    const sunOrb = new THREE.Mesh(
+      new THREE.SphereGeometry(14, 20, 20),
+      new THREE.MeshBasicMaterial({ color: 0xfde68a })
+    );
+    sunOrb.position.set(150, 62, -160);
+    scene.add(sunOrb);
+
+    const cloudMat = new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.9, transparent: true, opacity: 0.72 });
+    const clouds = [];
+    for (let ci = 0; ci < 10; ci++) {
+      const cg = new THREE.Group();
+      for (let p = 0; p < 3; p++) {
+        const puff = new THREE.Mesh(new THREE.SphereGeometry(5 + p * 1.4, 10, 10), cloudMat);
+        puff.position.set((p - 1) * 5.5, (p % 2) * 1.5, 0);
+        puff.scale.set(1.5, 0.7, 1.0);
+        cg.add(puff);
+      }
+      cg.position.set(-100 + ci * 42, 48 + (ci % 3) * 8, -95 - (ci % 4) * 20);
+      scene.add(cg);
+      clouds.push(cg);
+    }
+
+    // Distant Mountain Range behind Port & Tunnel
+    const mtColors = [0x1e3a5f, 0x312e81, 0x1e293b, 0x0f4c5c];
+    for (let mi = 0; mi < 12; mi++) {
+      const h = 28 + (mi % 4) * 14;
+      const r = 22 + (mi % 3) * 10;
+      const mt = new THREE.Mesh(
+        new THREE.ConeGeometry(r, h, 7),
+        new THREE.MeshStandardMaterial({ color: mtColors[mi % mtColors.length], roughness: 0.92 })
+      );
+      mt.position.set(-20 + mi * 34, h * 0.45, 92 + (mi % 2) * 18);
+      scene.add(mt);
+    }
+
+    // Semi-translucent Vibrant Ocean Surface
+    const oceanGeo = new THREE.PlaneGeometry(540, 360, 64, 48);
     oceanGeo.rotateX(-Math.PI / 2);
     const oceanPos = oceanGeo.attributes.position;
     const oceanBaseY = new Float32Array(oceanPos.count);
     for (let i = 0; i < oceanPos.count; i++) oceanBaseY[i] = oceanPos.getY(i);
 
     const oceanMat = new THREE.MeshStandardMaterial({
-      color: 0x0b558a,
-      roughness: 0.16,
-      metalness: 0.52,
+      color: 0x0c6b9e,
+      roughness: 0.14,
+      metalness: 0.58,
       transparent: true,
-      opacity: 0.84,
+      opacity: 0.85,
     });
     const ocean = new THREE.Mesh(oceanGeo, oceanMat);
-    ocean.position.set(-40, 0, 0);
+    ocean.position.set(-20, 0, -20);
     ocean.receiveShadow = true;
     scene.add(ocean);
+
+    // Blinking Navigation Buoys in the Sea Channel
+    const buoyMatG = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 0.9 });
+    const buoyMatR = new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 0.9 });
+    const buoys = [];
+    for (let bi = 0; bi < 4; bi++) {
+      const b = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 1.1, 2.8, 10), bi % 2 === 0 ? buoyMatG : buoyMatR);
+      b.position.set(-55 + bi * 32, 1.0, bi % 2 === 0 ? -42 : -8);
+      scene.add(b);
+      buoys.push(b);
+    }
 
     // Seabed floor (at y = -9.5) so user sees the anchor touch down!
     const seabedGeo = new THREE.PlaneGeometry(480, 320, 1, 1);
@@ -282,12 +408,13 @@ export default function GateVoyageJourney({
     splashRing.rotation.x = -Math.PI / 2;
     scene.add(splashRing);
 
-    // ==================== PORT DOCKING WALL, BOLLARDS, RAILWAY & TUNNEL ====================
+    // ==================== PORT DOCKING STATION, CONTROL TOWER, RAILWAY & TUNNEL ====================
     // Pier occupies X: [20, 290], Z: [0, 76] — open water channel is strictly Z < 0!
     const portGroup = new THREE.Group();
     scene.add(portGroup);
 
-    const concreteMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.85, metalness: 0.1 });
+    const apronTex = makeDockApronTexture();
+    const concreteMat = new THREE.MeshStandardMaterial({ map: apronTex, roughness: 0.82, metalness: 0.12 });
     const darkSteelMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45, metalness: 0.75 });
     const pier = new THREE.Mesh(new THREE.BoxGeometry(270, 6.5, 76), concreteMat);
     pier.position.set(155, 1.2, 38);
@@ -297,22 +424,58 @@ export default function GateVoyageJourney({
     // Illuminated Dock Wall Fender Strip along Z = 0.2 (facing the water channel Z < 0)
     const dockWall = new THREE.Mesh(
       new THREE.BoxGeometry(270, 1.4, 1.2),
-      new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.55 })
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.65 })
     );
     dockWall.position.set(155, 4.1, 0.2);
     portGroup.add(dockWall);
 
-    // Yellow Mooring Bollards along the dock edge (Z = 1.6)
+    // Yellow Mooring Bollards & Dockside Floodlight Masts along the dock edge
     const bollardMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.35, metalness: 0.3 });
     for (let bx = 30; bx <= 250; bx += 22) {
       const bollard = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.7, 1.5, 10), bollardMat);
       bollard.position.set(bx, 5.1, 1.6);
       portGroup.add(bollard);
     }
+    for (let fx = 44; fx <= 200; fx += 52) {
+      const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 20, 8), darkSteelMat);
+      mast.position.set(fx, 14, 46);
+      const lamp = new THREE.Mesh(
+        new THREE.BoxGeometry(3.2, 1.0, 1.4),
+        new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xfde047, emissiveIntensity: 1.4 })
+      );
+      lamp.position.set(fx, 24, 45);
+      portGroup.add(mast, lamp);
+    }
 
-    // Steel Railway Tracks along Pier (Z = 34)
+    // Authentic Port Terminal Signboard Banner (X = 82, Z = 48)
+    const portSignTex = makePortSignTexture();
+    const signBoard = new THREE.Mesh(
+      new THREE.BoxGeometry(44, 11, 1.2),
+      new THREE.MeshStandardMaterial({ map: portSignTex, emissive: 0x1e293b, emissiveIntensity: 0.35, roughness: 0.35 })
+    );
+    signBoard.position.set(86, 22, 50);
+    portGroup.add(signBoard);
+    for (const sx of [68, 104]) {
+      const sPost = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.6, 18, 8), darkSteelMat);
+      sPost.position.set(sx, 13, 50);
+      portGroup.add(sPost);
+    }
+
+    // Port Control Tower with Glass Observation Deck (X = 132, Z = 54)
+    const towerBase = new THREE.Mesh(new THREE.BoxGeometry(10, 22, 10), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 }));
+    towerBase.position.set(132, 15, 54);
+    const towerCab = new THREE.Mesh(
+      new THREE.BoxGeometry(14, 6, 14),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.55, roughness: 0.15, metalness: 0.7 })
+    );
+    towerCab.position.set(132, 28, 54);
+    const towerRoof = new THREE.Mesh(new THREE.BoxGeometry(16, 1.2, 16), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 }));
+    towerRoof.position.set(132, 31.6, 54);
+    portGroup.add(towerBase, towerCab, towerRoof);
+
+    // Steel Railway Tracks along Pier (Z = 28 — unobstructed waterfront track!)
     const railMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.9, roughness: 0.25 });
-    for (const rz of [31.8, 36.2]) {
+    for (const rz of [25.8, 30.2]) {
       const rail = new THREE.Mesh(new THREE.BoxGeometry(265, 0.45, 0.35), railMat);
       rail.position.set(155, 4.6, rz);
       portGroup.add(rail);
@@ -320,13 +483,42 @@ export default function GateVoyageJourney({
     const sleeperMat = new THREE.MeshStandardMaterial({ color: 0x292524, roughness: 0.9 });
     for (let sx = 24; sx <= 282; sx += 3.5) {
       const sleeper = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.3, 6.2), sleeperMat);
-      sleeper.position.set(sx, 4.4, 34);
+      sleeper.position.set(sx, 4.4, 28);
       portGroup.add(sleeper);
     }
 
-    // 3D Illuminated Railway Tunnel at end of track (X = 218..285, Z = 34)
+    // Illuminated Port Warehouses & Container Yard (placed BEHIND track at Z = 62 so they NEVER block the train!)
+    const whColors = [0x0ea5e9, 0x8b5cf6, 0x10b981, 0xf59e0b];
+    for (let wi = 0; wi < 4; wi++) {
+      const wh = new THREE.Mesh(
+        new THREE.BoxGeometry(22, 11 + (wi % 2) * 4, 14),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 })
+      );
+      wh.position.set(42 + wi * 38, 10, 62);
+      const whRoof = new THREE.Mesh(
+        new THREE.BoxGeometry(23, 1.4, 15),
+        new THREE.MeshStandardMaterial({ color: whColors[wi], emissive: whColors[wi], emissiveIntensity: 0.35 })
+      );
+      whRoof.position.set(42 + wi * 38, 16 + (wi % 2) * 4, 62);
+      portGroup.add(wh, whRoof);
+    }
+
+    // Coastal Lighthouse at Pier Entrance (X = 24, Z = 6)
+    const lhTower = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.6, 2.6, 22, 12),
+      new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 })
+    );
+    lhTower.position.set(24, 15, 6);
+    const lhBeacon = new THREE.Mesh(
+      new THREE.SphereGeometry(1.8, 12, 12),
+      new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xfacc15, emissiveIntensity: 1.4 })
+    );
+    lhBeacon.position.set(24, 27, 6);
+    portGroup.add(lhTower, lhBeacon);
+
+    // 3D Illuminated Railway Tunnel at end of track (X = 218..285, Z = 28)
     const tunnelGroup = new THREE.Group();
-    tunnelGroup.position.set(250, 4.4, 34);
+    tunnelGroup.position.set(250, 4.4, 28);
     const tunnelOuter = new THREE.Mesh(
       new THREE.CylinderGeometry(11.5, 12.5, 66, 20, 1, false, 0, Math.PI),
       new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.85 })
@@ -473,9 +665,9 @@ export default function GateVoyageJourney({
     ropeStern.visible = false;
     scene.add(ropeBow, ropeStern);
 
-    // ==================== 5-CAR FREIGHT TRAIN & LOCOMOTIVE ====================
+    // ==================== 5-CAR FREIGHT TRAIN & LOCOMOTIVE (Z = 28) ====================
     const trainGroup = new THREE.Group();
-    trainGroup.position.set(-40, 4.8, 34);
+    trainGroup.position.set(-40, 4.8, 28);
     scene.add(trainGroup);
 
     const locoGroup = new THREE.Group();
@@ -585,11 +777,28 @@ export default function GateVoyageJourney({
       }
       setCompletedStage((prev) => Math.max(prev, doneIdx));
 
-      // 4D Time-of-day shift
-      const twilight = ss(0.45, 0.95, p);
-      sunLight.intensity = lerp(2.3, 1.35, twilight);
-      dockSpot.intensity = lerp(0.5, 4.5, twilight);
-      locoLight.intensity = p > 0.86 ? 5.5 : 0.4;
+      // 4D Vibrant Sky & Lighting Evolution (Golden Dawn -> Bright Turquoise Day -> Violet/Neon Sunset)
+      const dayShift = ss(0.0, 0.45, p);
+      const twilight = ss(0.55, 1.0, p);
+      skyColor.setRGB(
+        lerp(0.07, 0.16, dayShift) * (1 - twilight) + 0.05 * twilight,
+        lerp(0.18, 0.36, dayShift) * (1 - twilight) + 0.09 * twilight,
+        lerp(0.34, 0.58, dayShift) * (1 - twilight) + 0.24 * twilight
+      );
+      scene.fog.color.copy(skyColor);
+      sunOrb.position.y = lerp(58, 22, twilight);
+      sunLight.intensity = lerp(2.5, 1.4, twilight);
+      dockSpot.intensity = lerp(0.8, 5.2, twilight);
+      locoLight.intensity = p > 0.86 ? 6.0 : 0.6;
+
+      // Animate clouds & blinking buoys
+      for (let ci = 0; ci < clouds.length; ci++) {
+        clouds[ci].position.x += dt * 1.1;
+        if (clouds[ci].position.x > 280) clouds[ci].position.x = -120;
+      }
+      for (let bi = 0; bi < buoys.length; bi++) {
+        buoys[bi].position.y = 0.8 + Math.sin(elapsed * 2.2 + bi) * 0.3;
+      }
 
       // Ocean waves
       for (let i = 0; i < oceanPos.count; i++) {
@@ -603,15 +812,15 @@ export default function GateVoyageJourney({
       oceanPos.needsUpdate = true;
       oceanGeo.computeVertexNormals();
 
-      // 1. BIG SHIP: sails from open sea (-68) to near-land coast (-18), drops anchor (0.11 -> 0.22)
-      const shipX = lerp(-68, -18, ss(0.0, 0.12, p));
+      // 1. BIG SHIP: sails in open sea (-78 -> -52 in Stage 1), then to near-land coast (-52 -> -18 in Stage 2) & drops anchor!
+      const shipX = p < 0.12 ? lerp(-78, -52, ss(0.0, 0.12, p)) : lerp(-52, -18, ss(0.12, 0.22, p));
       const shipZ = -26;
       const shipBob = Math.sin(elapsed * 1.3) * 0.38;
       shipGroup.position.set(shipX, shipBob, shipZ);
       shipGroup.rotation.z = Math.sin(elapsed * 1.1) * 0.015;
 
-      // Anchor drops from y=4.5 down through water to seabed y=-8.2 (0.11 -> 0.21)
-      const anchorDrop = ss(0.11, 0.21, p);
+      // Anchor drops from y=4.5 down through water to seabed y=-8.2 (0.16 -> 0.24)
+      const anchorDrop = ss(0.16, 0.24, p);
       const anchorY = lerp(4.5, -8.2, anchorDrop);
       anchorGroup.position.y = anchorY;
       const chainLen = Math.max(0.5, 4.5 - anchorY);
@@ -619,7 +828,7 @@ export default function GateVoyageJourney({
       anchorChain.position.y = 4.5 - chainLen * 0.5;
 
       // Splash ring when anchor hits water & seabed
-      if (p > 0.12 && p < 0.26) {
+      if (p > 0.16 && p < 0.28) {
         const ringT = (elapsed * 0.8) % 1;
         splashRing.position.set(shipX + 22, 0.15, shipZ + 7.2);
         splashRing.scale.setScalar(1 + ringT * 3.2);
@@ -628,31 +837,29 @@ export default function GateVoyageJourney({
         splashRing.material.opacity = 0;
       }
 
-      // 2. SMALL BOAT: Drops from big ship (0.22 -> 0.30), loads containers (0.30 -> 0.42),
-      //    sails along the side of the land in water channel (Z = -18), then turns right & docks with ropes at Z = -5.8!
-      const boatLower = ss(0.22, 0.30, p);
-      const coastSail = ss(0.42, 0.54, p);
-      const turnRightDock = ss(0.53, 0.62, p);
+      // 2. SMALL BOAT: Drops from big ship (0.24 -> 0.31), loads 5 containers (0.31 -> 0.38),
+      //    sails along the side of the land (0.38 -> 0.50), then turns right & docks with ropes at Z = -5.8 (0.50 -> 0.64)!
+      const boatLower = ss(0.24, 0.31, p);
+      const coastSail = ss(0.38, 0.56, p);
+      const turnRightDock = ss(0.54, 0.64, p);
 
       let boatX, boatY, boatZ, boatYaw;
-      if (p < 0.42) {
+      if (p < 0.38) {
         boatX = shipX + 4;
         boatY = lerp(8.5, 0.15, boatLower) + (boatLower > 0.85 ? Math.sin(elapsed * 2.0) * 0.22 : 0);
-        boatZ = shipZ + lerp(8.0, 14.5, boatLower); // stays in open water Z = -11.5
+        boatZ = shipZ + lerp(8.0, 14.5, boatLower);
         boatYaw = 0;
       } else {
-        // Sails parallel along the side of the land (Z = -14), then turns right toward dock wall (Z = -5.8)
         boatX = lerp(shipX + 4, 82, coastSail);
         boatY = Math.sin(elapsed * 1.8) * 0.2 * (1 - turnRightDock);
         boatZ = lerp(-14.0, -5.8, turnRightDock);
-        // Smoothly turns right (negative yaw toward +Z pier) and straightens parallel alongside dock!
         boatYaw = -Math.sin(turnRightDock * Math.PI) * 0.55;
       }
       boatGroup.position.set(boatX, boatY, boatZ);
       boatGroup.rotation.y = boatYaw;
 
-      // Mooring ropes thrown from boat to dock bollards (p >= 0.56)
-      if (p >= 0.56 && p < 0.88) {
+      // Mooring ropes thrown from boat to dock bollards (p >= 0.58)
+      if (p >= 0.58 && p < 0.88) {
         ropeBow.visible = true;
         ropeStern.visible = true;
         ropeBowGeo.setFromPoints([
@@ -668,23 +875,23 @@ export default function GateVoyageJourney({
         ropeStern.visible = false;
       }
 
-      // 3. TRAIN ARRIVAL (0.60 -> 0.68 rolls into dockside track X=80) & DEPARTURE INTO TUNNEL (0.86 -> 1.00)
-      const trainArrive = ss(0.60, 0.68, p);
+      // 3. TRAIN ARRIVAL (0.62 -> 0.70) & DEPARTURE INTO TUNNEL (0.86 -> 1.00)
+      const trainArrive = ss(0.62, 0.70, p);
       const trainLeave = ss(0.86, 1.0, p);
       const trainX = p < 0.86 ? lerp(-25, 80, trainArrive) : lerp(80, 238, trainLeave * trainLeave);
-      trainGroup.position.set(trainX, 4.8, 34);
+      trainGroup.position.set(trainX, 4.8, 28);
 
-      // 4. 5 CONTAINERS: Fit into small boat (0.30 -> 0.42), then gantry crane lifts 1-by-1 onto 5 train cars (0.64 -> 0.86)
+      // 4. 5 CONTAINERS: Fit into small boat (0.31 -> 0.38), then gantry crane lifts 1-by-1 onto 5 train cars (0.66 -> 0.86)
       let activeCraneX = 0;
       let activeCraneZ = 0;
       let activeSpreaderY = 25;
 
       for (let i = 0; i < 5; i++) {
         const cMesh = containers[i];
-        const fitStart = 0.30 + i * 0.022;
-        const fitEnd = fitStart + 0.022;
-        const loadStart = 0.64 + i * 0.044;
-        const loadEnd = loadStart + 0.042;
+        const fitStart = 0.31 + i * 0.014;
+        const fitEnd = fitStart + 0.014;
+        const loadStart = 0.66 + i * 0.04;
+        const loadEnd = loadStart + 0.038;
 
         const shipSlotX = shipX + (i % 3) * 10 - 12;
         const shipSlotY = 8.6 + Math.floor(i / 3) * 3.8 + shipBob;
@@ -696,7 +903,7 @@ export default function GateVoyageJourney({
 
         const carWorldX = trainX + carSlotsX[i];
         const carWorldY = 7.6;
-        const carWorldZ = 34;
+        const carWorldZ = 28;
 
         if (p < fitStart) {
           cMesh.position.set(shipSlotX, shipSlotY, shipSlotZ);
@@ -737,42 +944,50 @@ export default function GateVoyageJourney({
       hoistCable.scale.y = cableH;
       hoistCable.position.set(activeCraneX, activeSpreaderY + cableH * 0.5, activeCraneZ);
 
-      // 5. WIDE CINEMATIC MAN & CABIN-VIEW CAMERA
-      if (p < 0.22) {
-        // Stage 1 (5s): Ship sailing from sea toward coast + anchor dropping to seabed
-        const lookDown = ss(0.11, 0.21, p);
+      // 5. WIDE CINEMATIC MAN & CABIN-VIEW CAMERA ACROSS ALL 7 STAGES
+      if (p < 0.12) {
+        // Stage 1: Open sea voyage past buoys & lighthouse
+        man.position.set(shipX + 14, 7.0 + shipBob, shipZ + 5.2);
+        man.rotation.y = -0.2;
+        camPosTarget.set(shipX + 26, 23, shipZ + 42);
+        camLookTarget.set(shipX + 8, 5, shipZ + 2);
+      } else if (p < 0.24) {
+        // Stage 2: Coast arrival & anchor touchdown on seabed
+        const lookDown = ss(0.16, 0.24, p);
         man.position.set(shipX + 14, 7.0 + shipBob, shipZ + 5.2);
         man.rotation.y = -0.3;
-        camPosTarget.set(
-          shipX + lerp(28, 34, lookDown),
-          lerp(24, 21, lookDown),
-          shipZ + lerp(44, 42, lookDown)
-        );
+        camPosTarget.set(shipX + lerp(28, 34, lookDown), lerp(23, 20, lookDown), shipZ + 42);
         camLookTarget.set(shipX + 6, lerp(4.0, -3.5, lookDown), shipZ + 2);
-      } else if (p < 0.42) {
-        // Stage 2: Small boat lowers from big ship & loads 5 containers in water channel
+      } else if (p < 0.38) {
+        // Stage 3: Small boat lowers from big ship & loads 5 containers
         man.position.set(shipX + 2, 7.0 + shipBob, shipZ + 5.5);
         man.rotation.y = 0.0;
         camPosTarget.set(shipX + 24, 24, shipZ + 46);
         camLookTarget.set(shipX + 2, 4.5, shipZ + 6);
-      } else if (p < 0.62) {
-        // Stage 3: Cabin / bridge driving view seeing the huge docking station ahead, turning right & throwing ropes!
+      } else if (p < 0.50) {
+        // Stage 4: Coastal run along side of land with lighthouse & skyline ahead
+        man.position.set(boatX - 2, boatY + 2.4, boatZ);
+        man.rotation.y = 0;
+        camPosTarget.set(boatX - 20, 18, boatZ - 26);
+        camLookTarget.set(boatX + 35, 8, 10);
+      } else if (p < 0.64) {
+        // Stage 5: Cabin view turning right toward huge docking station & throwing mooring ropes
         man.position.set(boatX - 2, boatY + 2.4, boatZ);
         man.rotation.y = boatYaw;
         camPosTarget.set(boatX - 18, 16.5, boatZ - 24);
         camLookTarget.set(lerp(boatX + 35, 86, turnRightDock), 7.5, lerp(-4, 6, turnRightDock));
       } else if (p < 0.86) {
-        // Stage 4: Wide port view showing boat at dock, gantry crane lifting 5 containers, and train arriving & loading
+        // Stage 6: Waterfront-side unobstructed view of boat, gantry crane, Port Terminal & arriving 5-car train!
         man.position.set(52, 4.6, 8);
         man.rotation.y = 0.3;
-        camPosTarget.set(22, 30, 58);
-        camLookTarget.set(82, 10, 18);
+        camPosTarget.set(34, 24, -18);
+        camLookTarget.set(84, 9.5, 22);
       } else {
-        // Stage 5: Wide cinematic view of loaded 5-car train driving forward into the 3D tunnel!
+        // Stage 7: Waterfront-side unobstructed tracking shot of loaded 5-car train entering the neon tunnel!
         man.position.set(lerp(52, 68, ss(0.86, 0.96, p)), 4.6, 10);
         man.rotation.y = 0.4;
-        camPosTarget.set(trainX - 18, 25, 68);
-        camLookTarget.set(Math.min(242, trainX + 34), 8.5, 34);
+        camPosTarget.set(trainX - 16, 22, -12);
+        camLookTarget.set(Math.min(244, trainX + 36), 8.5, 28);
       }
 
       camPosTarget.x += mouseRef.current.x * 3.5;
@@ -793,6 +1008,8 @@ export default function GateVoyageJourney({
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
       ro.disconnect();
+      apronTex.dispose();
+      portSignTex.dispose();
       for (const tex of textures) tex.dispose();
       scene.traverse((obj) => {
         if (obj.geometry) obj.geometry.dispose();
@@ -806,17 +1023,19 @@ export default function GateVoyageJourney({
   }, []);
 
   const activeStageIdx = useMemo(() => {
-    if (smoothP < 0.22) return 0;
-    if (smoothP < 0.42) return 1;
-    if (smoothP < 0.62) return 2;
-    if (smoothP < 0.86) return 3;
-    return 4;
+    if (smoothP < 0.12) return 0;
+    if (smoothP < 0.24) return 1;
+    if (smoothP < 0.38) return 2;
+    if (smoothP < 0.50) return 3;
+    if (smoothP < 0.64) return 4;
+    if (smoothP < 0.86) return 5;
+    return 6;
   }, [smoothP]);
 
   const loadedCarsCount = useMemo(() => {
-    if (smoothP < 0.64) return 0;
+    if (smoothP < 0.66) return 0;
     if (smoothP >= 0.86) return 5;
-    return Math.min(5, Math.floor(((smoothP - 0.64) / 0.22) * 5) + 1);
+    return Math.min(5, Math.floor(((smoothP - 0.66) / 0.20) * 5) + 1);
   }, [smoothP]);
 
   // Forward-only, animation-locked stage runner (5-10s smooth transition per step!)
@@ -946,27 +1165,37 @@ export default function GateVoyageJourney({
         <div className="cinema-callout-layer">
           {activeStageIdx === 0 && (
             <div className="cinema-3d-chip" style={{ right: "12%", bottom: "26%" }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "#7dd3fc" }}>
-                {smoothP > 0.14 ? "ANCHOR TOUCHING SEABED" : "SAILING OPEN OCEAN"}
-              </div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#7dd3fc" }}>OPEN SEA VOYAGE</div>
               <div style={{ fontSize: 12.5, fontWeight: 700 }}>
-                {fieldName} • {health?.counts?.totalPapersAllFields ?? 560} Papers Ready
+                {fieldName} • {health?.counts?.totalPapersAllFields ?? 560} Papers Onboard
               </div>
             </div>
           )}
           {activeStageIdx === 1 && (
-            <div className="cinema-3d-chip" style={{ right: "14%", top: "40%" }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "#38bdf8" }}>SMALL BOAT LOWERED</div>
-              <div style={{ fontSize: 13, fontWeight: 700 }}>Fitting 5 Containers &amp; Gear Into Small Boat</div>
+            <div className="cinema-3d-chip" style={{ right: "12%", bottom: "26%" }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#fbbf24" }}>ANCHOR TOUCHING SEABED</div>
+              <div style={{ fontSize: 13, fontWeight: 700 }}>Anchored Near Coastline</div>
             </div>
           )}
           {activeStageIdx === 2 && (
-            <div className="cinema-3d-chip" style={{ right: "12%", top: "38%" }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "#34d399" }}>TURNING &amp; SLIDING TO DOCK</div>
-              <div style={{ fontSize: 13, fontWeight: 700 }}>Aligning Against Concrete Port Wall</div>
+            <div className="cinema-3d-chip" style={{ right: "14%", top: "40%" }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#38bdf8" }}>SMALL BOAT LOWERED</div>
+              <div style={{ fontSize: 13, fontWeight: 700 }}>Fitting All 5 GATE Containers Aboard</div>
             </div>
           )}
           {activeStageIdx === 3 && (
+            <div className="cinema-3d-chip" style={{ right: "14%", top: "38%" }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#a78bfa" }}>COASTAL RUN ALONG LAND</div>
+              <div style={{ fontSize: 13, fontWeight: 700 }}>Passing Lighthouse &amp; Port Skyline</div>
+            </div>
+          )}
+          {activeStageIdx === 4 && (
+            <div className="cinema-3d-chip" style={{ right: "12%", top: "38%" }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#34d399" }}>TURNING RIGHT &amp; THROWING ROPES</div>
+              <div style={{ fontSize: 13, fontWeight: 700 }}>Mooring Alongside Illuminated Dock</div>
+            </div>
+          )}
+          {activeStageIdx === 5 && (
             <div className="cinema-3d-chip" style={{ right: "12%", top: "38%", borderColor: "rgba(250,204,21,0.65)" }}>
               <div style={{ fontSize: 11, fontWeight: 700, color: "#fcd34d" }}>CRANE TO 5-CAR TRAIN</div>
               <div style={{ fontSize: 13, fontWeight: 700 }}>
@@ -974,9 +1203,9 @@ export default function GateVoyageJourney({
               </div>
             </div>
           )}
-          {activeStageIdx === 4 && (
+          {activeStageIdx === 6 && (
             <div className="cinema-3d-chip" style={{ left: "50%", top: "40%", transform: "translate(-50%, -50%)", borderColor: "rgba(16,185,129,0.75)" }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "#34d399" }}>5 / 5 FILLED • TRAIN MOVING FORWARD</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#34d399" }}>5 / 5 FILLED • ENTERING TUNNEL</div>
               <div style={{ fontSize: 13.5, fontWeight: 800 }}>Delivering {activeField} Exam Center!</div>
             </div>
           )}
