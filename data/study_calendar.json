@@ -1,6 +1,24 @@
 {
-  "updatedAt": "2026-12-21T04:46:50.339Z",
+  "updatedAt": "2026-12-21T07:36:42.557Z",
   "sessions": [
+    {
+      "sessionId": "SESS-45B2154E",
+      "dateKey": "2026-12-21",
+      "field": "CS",
+      "startedAt": "2026-12-21T07:31:18.094Z",
+      "endedAt": "2026-12-21T07:36:42.449Z",
+      "durationSeconds": 324,
+      "status": "closed"
+    },
+    {
+      "sessionId": "SESS-2C4B8FBA",
+      "dateKey": "2026-12-21",
+      "field": "CS",
+      "startedAt": "2026-12-21T07:20:13.897Z",
+      "endedAt": "2026-12-21T07:23:42.418Z",
+      "durationSeconds": 209,
+      "status": "closed"
+    },
     {
       "sessionId": "SESS-88305C5B",
       "dateKey": "2026-12-21",

@@ -69,6 +69,8 @@ export default function App() {
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [calendarData, setCalendarData] = useState({ days: [], recentSessions: [] });
   const [sysMetrics, setSysMetrics] = useState(null);
+  const [showSystemStatus, setShowSystemStatus] = useState(false);
+  const [optimizingMem, setOptimizingMem] = useState(false);
   const sessionIdRef = useRef(null);
 
   useEffect(() => {
@@ -489,13 +491,74 @@ export default function App() {
         />
       )}
 
+      {/* System Status Popover Panel */}
+      {showSystemStatus && (
+        <div className="system-status-popover glass-card" role="dialog" aria-label="System Status Details">
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 7, fontWeight: 700, fontSize: 13 }}>
+              <span className="telemetry-dot" />
+              System Status &amp; Memory
+            </div>
+            <button
+              type="button"
+              className="btn-prism-glass btn-prism-sm"
+              style={{ padding: "3px 10px", fontSize: 11 }}
+              disabled={optimizingMem}
+              onClick={async () => {
+                setOptimizingMem(true);
+                try {
+                  await api.optimizeSystemMemory();
+                  const srv = await api.getSystemMetrics();
+                  if (srv) {
+                    setSysMetrics((prev) => ({
+                      ...(prev || {}),
+                      ramMb: srv.appRamMb,
+                      heapMb: srv.heapUsedMb,
+                      cpuPct: srv.appCpuPct,
+                    }));
+                  }
+                } finally {
+                  setOptimizingMem(false);
+                }
+              }}
+            >
+              {optimizingMem ? "Optimizing..." : "Optimize Memory"}
+            </button>
+          </div>
+          <div className="system-status-grid">
+            <div className="system-status-item">
+              <span className="prism-muted">App RAM</span>
+              <strong>{sysMetrics ? `${sysMetrics.ramMb.toFixed(1)} MB (${sysMetrics.ramPct.toFixed(1)}%)` : "—"}</strong>
+            </div>
+            <div className="system-status-item">
+              <span className="prism-muted">App CPU</span>
+              <strong>{sysMetrics ? `${sysMetrics.cpuPct.toFixed(1)}% (${sysMetrics.cores} cores)` : "—"}</strong>
+            </div>
+            <div className="system-status-item">
+              <span className="prism-muted">JS Heap</span>
+              <strong>{sysMetrics ? `${sysMetrics.heapMb.toFixed(1)} MB` : "—"}</strong>
+            </div>
+            <div className="system-status-item">
+              <span className="prism-muted">Runtime</span>
+              <strong>{sysMetrics?.isElectron ? "Electron Desktop" : "Web Studio"}</strong>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Bottom Live App RAM & CPU Telemetry Bar */}
       <footer className="app-telemetry-bar" aria-label="Application Resource Monitor">
         <div className="app-telemetry-left">
-          <span className="telemetry-dot" />
-          <span className="telemetry-label">
-            GATE 2027 Studio • {sysMetrics?.isElectron ? "Electron Desktop" : "Web Mode"} • {activeField}
-          </span>
+          <button
+            type="button"
+            className="system-status-btn"
+            onClick={() => setShowSystemStatus((s) => !s)}
+            title="Click to inspect System Status & Optimize Memory"
+          >
+            <span className="telemetry-dot" />
+            <span>System Status</span>
+            <span className="telemetry-sub">• {sysMetrics ? `${sysMetrics.ramMb.toFixed(0)} MB | ${sysMetrics.cpuPct.toFixed(1)}% CPU` : "Loading..."}</span>
+          </button>
         </div>
         <div className="app-telemetry-metrics">
           <div className="telemetry-pill" title="Total RAM used by application">

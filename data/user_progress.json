@@ -1,11 +1,11 @@
 {
   "attempts": [
     {
-      "_id": "6b28aef27ee99afa14e30b58",
+      "_id": "6b28d5c658bdba7d76b1f74a",
       "attemptId": "GATE27-CS-464672",
       "__v": 0,
       "candidateName": "John Smith",
-      "createdAt": "2026-12-21T04:45:38.715Z",
+      "createdAt": "2026-12-21T07:31:17.846Z",
       "durationSeconds": 3600,
       "field": "CS",
       "fieldName": "Computer Science & IT",
@@ -674,14 +674,14 @@
       "submittedAt": "2026-12-15T06:48:45.594Z",
       "timeLeftSeconds": 3490,
       "title": "GATE 2027 CS Section Drill: GA-1",
-      "updatedAt": "2026-12-21T04:45:38.715Z"
+      "updatedAt": "2026-12-21T07:31:17.846Z"
     },
     {
-      "_id": "6b28aef27ee99afa14e30b5a",
+      "_id": "6b28d5c658bdba7d76b1f74c",
       "attemptId": "GATE27-CS-29FDF0",
       "__v": 0,
       "candidateName": "John Smith",
-      "createdAt": "2026-12-21T04:45:38.722Z",
+      "createdAt": "2026-12-21T07:31:18.048Z",
       "durationSeconds": 10800,
       "field": "CS",
       "fieldName": "Computer Science & IT",
@@ -2273,11 +2273,11 @@
       "status": "in_progress",
       "timeLeftSeconds": 10800,
       "title": "CS — Computer Science & IT Mock (GATE 2027 Pattern & ML Blueprint)",
-      "updatedAt": "2026-12-21T04:45:38.722Z"
+      "updatedAt": "2026-12-21T07:31:18.048Z"
     }
   ],
   "progress": {
-    "_id": "6b28aef27ee99afa14e30b54",
+    "_id": "6b28d5c558bdba7d76b1f745",
     "profileId": "default",
     "__v": 0,
     "candidateName": "Yash Gajjar",
@@ -2295,13 +2295,31 @@
         "NAT"
       ]
     },
-    "createdAt": "2026-12-21T04:45:38.707Z",
+    "createdAt": "2026-12-21T07:31:17.837Z",
     "dailyGoalHours": 4,
     "selectedField": "CS",
     "targetYear": 2027,
-    "updatedAt": "2026-12-21T04:45:38.707Z"
+    "updatedAt": "2026-12-21T07:31:17.837Z"
   },
   "sessions": [
+    {
+      "sessionId": "SESS-45B2154E",
+      "dateKey": "2026-12-21",
+      "field": "CS",
+      "startedAt": "2026-12-21T07:31:18.094Z",
+      "endedAt": "2026-12-21T07:36:42.449Z",
+      "durationSeconds": 324,
+      "status": "closed"
+    },
+    {
+      "sessionId": "SESS-2C4B8FBA",
+      "dateKey": "2026-12-21",
+      "field": "CS",
+      "startedAt": "2026-12-21T07:20:13.897Z",
+      "endedAt": "2026-12-21T07:23:42.418Z",
+      "durationSeconds": 209,
+      "status": "closed"
+    },
     {
       "sessionId": "SESS-88305C5B",
       "dateKey": "2026-12-21",
@@ -2448,17 +2466,17 @@
     }
   ],
   "license": {
-    "_id": "6b28aef27ee99afa14e30b56",
+    "_id": "6b28d5c558bdba7d76b1f747",
     "profileId": "default",
     "__v": 0,
-    "createdAt": "2026-12-21T04:45:38.712Z",
+    "createdAt": "2026-12-21T07:31:17.842Z",
     "credits": 0,
     "lastResponse": null,
     "licenseKeyMasked": "",
     "plan": "Unverified",
     "serverUrl": "https://license-server-8k98-git-main-quantum-physics-065s-projects.vercel.app",
     "statusText": "Keys Not Configured in .env",
-    "updatedAt": "2026-12-21T04:45:38.712Z",
+    "updatedAt": "2026-12-21T07:31:17.842Z",
     "verified": false
   }
 }

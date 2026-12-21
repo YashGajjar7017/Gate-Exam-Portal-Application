@@ -55,4 +55,5 @@ export const api = {
     request("/license/verify", { method: "POST", body: JSON.stringify(payload || {}) }),
   getVerificationReport: () => request("/verification-report"),
   getSystemMetrics: () => request("/system/metrics"),
+  optimizeSystemMemory: () => request("/system/optimize", { method: "POST" }),
 };

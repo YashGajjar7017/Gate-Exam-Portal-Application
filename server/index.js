@@ -126,14 +126,30 @@ app.get("/api/system/metrics", (_req, res) => {
   const freeMemMb = Math.round(os.freemem() / (1024 * 1024));
   const appRamMb = Math.round((mem.rss / (1024 * 1024)) * 10) / 10;
   const heapUsedMb = Math.round((mem.heapUsed / (1024 * 1024)) * 10) / 10;
+  const externalMb = Math.round((mem.external / (1024 * 1024)) * 10) / 10;
   res.json({
     appRamMb,
     heapUsedMb,
+    externalMb,
     appCpuPct: cachedCpuPct,
     cpuCores: os.cpus().length,
     systemRamTotalMb: totalMemMb,
     systemRamUsedPct: totalMemMb > 0 ? Math.round(((totalMemMb - freeMemMb) / totalMemMb) * 1000) / 10 : 0,
     uptimeSec: Math.round(process.uptime()),
+  });
+});
+
+app.post("/api/system/optimize", (_req, res) => {
+  const before = process.memoryUsage();
+  if (typeof global.gc === "function") {
+    global.gc();
+  }
+  const after = process.memoryUsage();
+  res.json({
+    ok: true,
+    beforeRamMb: Math.round((before.rss / (1024 * 1024)) * 10) / 10,
+    afterRamMb: Math.round((after.rss / (1024 * 1024)) * 10) / 10,
+    heapUsedMb: Math.round((after.heapUsed / (1024 * 1024)) * 10) / 10,
   });
 });
 
