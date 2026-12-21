@@ -1,6 +1,24 @@
 {
-  "updatedAt": "2026-12-16T07:03:35.929Z",
+  "updatedAt": "2026-12-21T04:46:50.339Z",
   "sessions": [
+    {
+      "sessionId": "SESS-88305C5B",
+      "dateKey": "2026-12-21",
+      "field": "CS",
+      "startedAt": "2026-12-21T04:45:38.763Z",
+      "endedAt": "2026-12-21T04:46:48.878Z",
+      "durationSeconds": 70,
+      "status": "closed"
+    },
+    {
+      "sessionId": "SESS-DDC199DE",
+      "dateKey": "2026-12-21",
+      "field": "CS",
+      "startedAt": "2026-12-21T04:36:37.777Z",
+      "endedAt": "2026-12-21T04:37:26.077Z",
+      "durationSeconds": 48,
+      "status": "closed"
+    },
     {
       "sessionId": "SESS-DF132001",
       "dateKey": "2026-12-16",

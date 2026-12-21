@@ -16,7 +16,10 @@
     "build": "vite build --config client/vite.config.mjs",
     "dev:electron": "concurrently -k -n API,UI,APP \"npm run dev:server\" \"npm run dev:client\" \"wait-on http://localhost:5173 http://localhost:4000/api/health && env -u ELECTRON_RUN_AS_NODE electron .\"",
     "start:electron": "npm run build && env -u ELECTRON_RUN_AS_NODE electron .",
-    "build:win": "npm run build && env -u ELECTRON_RUN_AS_NODE electron-builder --win portable --x64"
+    "build:win": "npm run build && env -u ELECTRON_RUN_AS_NODE electron-builder --win portable --x64",
+    "build:linux": "npm run build && env -u ELECTRON_RUN_AS_NODE electron-builder --linux deb AppImage tar.gz --x64",
+    "build:mac": "npm run build && env -u ELECTRON_RUN_AS_NODE electron-builder --mac pkg dmg zip",
+    "build:all": "npm run build && env -u ELECTRON_RUN_AS_NODE electron-builder --linux deb AppImage tar.gz --win portable --x64"
   },
   "build": {
     "appId": "com.gate2027.examcenter",
@@ -54,6 +57,28 @@
           ]
         }
       ]
+    },
+    "linux": {
+      "category": "Education",
+      "maintainer": "GATE 2027 Studio <support@gate2027.local>",
+      "target": [
+        {
+          "target": "deb",
+          "arch": ["x64"]
+        },
+        {
+          "target": "AppImage",
+          "arch": ["x64"]
+        },
+        {
+          "target": "tar.gz",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "mac": {
+      "category": "public.app-category.education",
+      "target": ["pkg", "dmg", "zip"]
     }
   },
   "repository": {
@@ -70,7 +95,8 @@
     "mongoose": "^8.9.5",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "tesseract.js": "^5.1.1"
+    "tesseract.js": "^5.1.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
