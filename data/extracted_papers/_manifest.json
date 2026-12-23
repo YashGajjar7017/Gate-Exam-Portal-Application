@@ -4,35 +4,35 @@
     "file": "2007_CS.pdf",
     "pages": 21,
     "method": "tesseract-ocr",
-    "chars": 29692
+    "chars": 29442
   },
   {
     "paperId": "2008_CS",
     "file": "2008_CS.pdf",
     "pages": 18,
     "method": "tesseract-ocr",
-    "chars": 30967
+    "chars": 29931
   },
   {
     "paperId": "2009_CS",
     "file": "2009_CS.pdf",
     "pages": 14,
     "method": "tesseract-ocr",
-    "chars": 25067
+    "chars": 24412
   },
   {
     "paperId": "2010_CS",
     "file": "2010_CS.pdf",
     "pages": 23,
     "method": "tesseract-ocr",
-    "chars": 22832
+    "chars": 22823
   },
   {
     "paperId": "2011_CS",
     "file": "2011_CS.pdf",
     "pages": 17,
     "method": "tesseract-ocr",
-    "chars": 29562
+    "chars": 29399
   },
   {
     "paperId": "2012_CS",

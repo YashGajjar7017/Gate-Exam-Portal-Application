@@ -56,6 +56,7 @@ async function createOcrPool(concurrency = 4) {
     await w.setParameters({
       tessedit_pageseg_mode: PSM?.AUTO || "3",
       preserve_interword_spaces: "1",
+      user_defined_dpi: "280",
     });
     scheduler.addWorker(w);
   }
@@ -65,6 +66,7 @@ async function createOcrPool(concurrency = 4) {
 async function preprocessImages(tmpDir) {
   const pyScript = `
 import os, sys
+import numpy as np
 from PIL import Image, ImageOps, ImageEnhance, ImageFilter
 
 d = sys.argv[1]
@@ -75,9 +77,13 @@ for fn in sorted(os.listdir(d)):
     with Image.open(p) as im:
         g = im.convert("L")
         g = ImageOps.autocontrast(g, cutoff=1)
-        g = ImageEnhance.Contrast(g).enhance(1.55)
-        g = g.filter(ImageFilter.UnsharpMask(radius=1.4, percent=160, threshold=3))
-        g.save(p)
+        g = ImageEnhance.Contrast(g).enhance(1.65)
+        g = g.filter(ImageFilter.UnsharpMask(radius=1.5, percent=175, threshold=3))
+        arr = np.asarray(g, dtype=np.uint8)
+        # Clean light-gray background noise (watermarks / scan smudges) while keeping crisp anti-aliased text
+        bg_mask = arr > 218
+        arr = np.where(bg_mask, 255, arr)
+        Image.fromarray(arr, mode="L").save(p)
 `;
   await execFileAsync("python3", ["-c", pyScript, tmpDir], {
     maxBuffer: 10 * 1024 * 1024,
@@ -95,18 +101,24 @@ function cleanOcrText(raw) {
       .trim();
     if (!line) continue;
 
-    // Fix common GATE OCR typos
+    // Fix common GATE OCR option & question-number misprints
     line = line
       .replace(/\bQNo\.?\s*t\b/gi, "QNo.1")
-      .replace(/\b(?:aMNo|qNo|QNo)\s*\.\s*(\d+)/gi, "QNo.$1")
+      .replace(/\b(?:aMNo|qNo|QNo|@.No|a\.No)\s*\.?\s*(\d+)/gi, "QNo.$1")
       .replace(/\bQ\s*\.\s*(\d+)/g, "Q.$1")
+      .replace(/(?:^|\s)\(4\)\s+/g, " (A) ")
+      .replace(/(?:^|\s)\(8\)\s+/g, " (B) ")
+      .replace(/(?:^|\s)\(0\)\s+/g, " (D) ")
       .replace(/\b(?:kio|ki)\/h\b/gi, "km/h")
       .replace(/\bt0\b/g, "to")
       .replace(/\btobe\b/g, "to be")
       .replace(/\barc of\b/g, "are of")
       .replace(/\bwilh\b/g, "with")
       .replace(/\beuch\b/g, "each")
-      .replace(/\bcary\b/g, "carry");
+      .replace(/\bcary\b/g, "carry")
+      .replace(/\bfollowing\s+slatements\b/gi, "following statements")
+      .replace(/\bcomplcxity\b/gi, "complexity")
+      .replace(/\balgorilhm\b/gi, "algorithm");
 
     // Drop pure-noise lines (keep Q.1..Q.85, option markers, numbers)
     const alnum = (line.match(/[A-Za-z0-9]/g) || []).length;
@@ -122,8 +134,8 @@ function cleanOcrText(raw) {
 async function ocrPdf(scheduler, pdfPath, paperId, existingText) {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), `gate-ocr-${paperId}-`));
   try {
-    await execFileAsync("pdftoppm", ["-png", "-gray", "-r", "240", pdfPath, path.join(tmpDir, "page")], {
-      maxBuffer: 20 * 1024 * 1024,
+    await execFileAsync("pdftoppm", ["-png", "-gray", "-r", "280", pdfPath, path.join(tmpDir, "page")], {
+      maxBuffer: 25 * 1024 * 1024,
     });
     await preprocessImages(tmpDir).catch(() => {});
     const files = (await fs.readdir(tmpDir))

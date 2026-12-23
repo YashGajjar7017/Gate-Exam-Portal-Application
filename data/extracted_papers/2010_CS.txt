@@ -1,637 +1,623 @@
 --- PAGE 1 ---
-win os
-
+201
+[o)
 CS : COMPUTER SCIENCE AND INFORMATION TECHNOLOGY
-Duration: Three Hours Maximum Marks: 100
-Read the following instructions carefully,
-
-1. This question paper contains 24 pages including blank pages for rough work. Please check all pages
-and report discrepancy, if any
-
-2. Write your registration number. your name and name of the examination centre at the specified
+Duration: Three Hours Mexrnum Marks: 100
+Read the following instructions carefully.
+10.
+11.
+This question paper contains 24 pages including blank pages for rough work. Please check all pages
+and report discrepancy, if any.
+Write your registeation number. your name and name of the examination centre at the specified
 locations on the right half of the Optical Response Sheet (ORS).
-
-3. Using HB pencil, darken the appropriate bubble under each digit of your registration number and the
+Using HB pencil, darken the appropriate bubble under cach digit of your registration number and the
 letters corresponding to your paper code.
-
-4. All questions in this paper arc of objective type.
-
-5. Questions must be answered on the ORS by darkening the appropriate bubble (marked A, B, C, D)
-using HB pencil against the question number on the left hand side of the ORS. For cach question
-darken the bubble of the correct answer. In case you wish lo change an answer. erase the old
-answer completely. More than one answer bubbled against a question will be treated as an incorrect
+All questions in this paper are of objective type.
+Questions must he answered on the ORS by darkening the appropriate bubble (marked A, B, C, ID)
+using HB pencil against the question number on the left hand side of the ORS. For each question
+darken the bubble of the correct answer. In case you wish 10 change an answer. erase the old
+answer completely. More than one answer hubbled against a question will be treated as an incorrect
 response.
-
-6. There are a total of 65 questions carrying 100 marks.
-
-7. Questions Q.1 - Q.25 will carry |-mark cach, and questions Q.26 - Q.55 will carry 2-marks each. =
-
-8. Questions Q48 — Q.51 (2 pairs) arc common data questions and question paies (Q.52. Q.53) and
+There are a tatal of 65 questions carrying 100 marks.
+Questions Q.1 - Q.25 will carry L-mark each, and questions Q.26 - Q.55 will carry 2-marks each.
+Questions Q.48 Q.51 (2 pairs) are common data guesiions and question pairs (Q.52. Q.33) and
 (Q.54. Q.55) are linked answer questions. The answer to the second question of the linked answer
-questions depends on the answer (o the first question of the pair. If the first question in the linked pair
-is wrongly answered or is un-attempled, then the answer to the second question in the pair will not be
+questions depends on the answer (o the first question of the pair. If the first question in the tinked pair
+is wrongly answered or is un-attempled. then the answer to the second question in the pair will not be
 evaluated.
-
-9. Questions Q.56 — Q.65 belong 10 General Aplitude (GA). Questions Q.56 — Q.60 will carry 1-mark
-each. and questions Q.61 = Q.65 will cam = marks cach. The GA questions will begin on a fresh
+Questions Q.56 Q.65 belong 10 General Aptitude {GA). Questions Q.56 Q.60 will carry 1-mark
+each. and questions Q.61 = Q.65 will cam %.marks cach. The GA questions will begin on a fresh
 page starting from page 15.
-
-10. Un-attempted questions will carry zero marks.
-
-11. Wrong answers will cary NEGATIVE marks. For Q.1 - Q.25 and Q.56 - Q.60, % mark will be
-deducted for each wrong answer. For Q.26 - Q.51 and Q.01 — Q.65, % mark will be deducted for each
-wrong answer. The question pairs (Q.52, Q.53). and (Q.54, Q.55) are questions wilh linked answers.
-There will be negative nurks only for wrong answer to the first question of the Hinked answer question
-pair i.e. for Q.52 and Q.54. % mark will be deducted for euch wrong answer. There is no negative
+Un-attempted questions will carry zero marks.
+Wrong answers will carry NEGATIVE marks. For Q.1 - Q.25 and Q.56 - Q.6U, % mark will be
+deducted for each wrong answer. For Q.26 = Q.5) and Q.61 Q.65, % mark will be deducted for each
+wrong answer. The question pairs (Q.52, Q.53). and (Q.54, Q.55) are quesnons with linked answers.
+There will be negative nuirks only for wrong answer to the [irst question of the linked answer question
+pair i.e. for 0.52 and Q.54, % mark will be deducted for cach wrong answer. There is no negative
 marking for Q.53 and Q.55.
-
-12. Calculator {without datz connectivity) is allowed in the examination hall.
-
-(3. Charts. graph sheets or tables are NOT allowed in the examination hall.
-
-14. Rough work can be done on the question paper itself. Additionally, blank pages are provided at the
-cad of the question paper for rough work.
-
-- ee  m
-
+. Calculator {without data connectivity) is allowed in the examination hall.
+. Charts. graph sheets or tables are NOT allowed in the examination hall.
+- Rough work can he done on the question paper itself. Additionally, blank pages are provided at the
+end of the question paper for rough work.
+1:23
 
 --- PAGE 2 ---
-010 cs
-Q.1-Q.25 carry one mark each.
-QI LetG=(V.E) bea graph. Define &(G)= 34, xd , where i, is the number of vertices of degree 4
-7
-in G. If § and T are two different trees with £(5) = §(7). then
-@A]s=27] B®] =|Tj-1 © |5]=]7| (D) {S]=|T|+1
-Q.2  Newton-Raphson method is used to compute a root of the equation x* —13=0 with 3.5 as the
+2010
+Q.1-Q.25 carrv one mark each.
+Q.1
+Q.2
+Q.6
+Let G = (V. E) be a graph. Define 6{C) = >, Xd, where iis the number of vertices of degree 4
+4
+in G. If and T are two different trees with (B) = S(T). then
+(A)|S]=2|T] IM ETRAER! (C) |S]=|T| (Dy {S]=|T|+1
+Newton-Raphson method is used to compute a root of the equation xt =13=0 with 3.5 as the
 initial value. The approximation after one iteration is
-(A) 3.575 (B) 3.677 (Cy 3.007 (D) 3.607
-Q.3 What is the possible number of reflexive relations on a set of 5 clements?
-*) 2° 8) 2" © 2° ©) 2%
-Q4 Consider the set S = (I, @, @}, where @ and @' are cube roots of unity. If + denotes the
-multiplication operation, the structure {S. *} forms
-(A) a group (B)aring (C) an integral domain (D) afield
-Q.5  Whatis the value of m1] ?
-en
-Ko Be” (©) 1
-Q6 The minterm expansion of f(P.Q.R)= PQ +QR + PR is
-(A) m. +m, +m +m, (B) ay + 2m, + mi, + pig
-(C) my +m +m, +m, (DY mo 4m +m, +m
-Q.7 A main memory unil with a capacity of 4 megabytes is built using IM x 1-bit DRAM chips. Each
-DRAM chip has 1K rows of cells with K cells in each row. The time taken for a single refresh
+(A) 3.575 (B) 3.677 (Cy 3.667 (D)y 3.607
+What is the possible number of reflexive relations on a set of 5 clements?
+(A) 2° (B) 2" ) 2% (D) 2%
+Consider the set S = [I, 2, o }, where @ and #° are cube roots of unity. If * denotes the
+multiplication operation, the structure {S, *} forms
+(A) a group {B)aring (C) an integral domain {D) afield
+What is the vaiue of jmf1-1 2
+A tca nH
+(A)O (B) e~ (Cy (Dy 1
+The minterm expansion of f{P,Q.R)=PQ + OR + PR is
+A) m.+m, +m, +m, (B) my +o, + rig + Pig
+(C) my +m +m, +m, (DY mo+m +m, +m,
+A main memory unil with a capacity of 4 megabytes is built using 1M x 1-bit DRAM chips. Each
+DRAM chip has 1K rows of cells with IK cells in cach row. The time taken for a single refresh
 operation is 100 nanoseconds. The time required to perform one refresh operation on all the cells in
 the memory unit is
-(A) 100 nanoseconds (By 100+2" nanoseconds
-(C) 1002” nanoseconds (D) 32002” nanoseconds
-QB Ps a 16-bit signed integer. The 2's complement representation of P is (F87B),. The 2's
-complement representation of 8¥7 is
-(A) (C3D8)e (B)187B {© (F878) (D} (987B)ye
-Ts - 2
-
+(A) 100 nanoseconds (BB) 100#2" nanoseconds
+(ny) 100*2 nanoseconds (D) 3200%2* nanoseconds
+P is a 16-bit signed integer. The 2's complement representation of P is (F87B),. The 2's
+complement representation of R F js
+(A) (C3D8) (B) (187B}y, {") (F878), (ID) (987B)
+(8)
 
 --- PAGE 3 ---
-2010 cs
-Q9 The Boolean expression for the output f of the multiplexer shown below is
-R
-R f
-R
-R
-PQ
-(A) POQ®R (B) POQ®R (©) P+Q+R (D) P+Q+R
-Q.10 In a binary tree with » nodes, every node has an odd number of descendants. Every node is
+2010 CS
+Q9 The Boolean expression for the cutpus f of the muliiplexer shown below is
+R 0
+R v1 f
+R 2
+1
+P Q
+(A) POQDR (B) PRO R ~~ (C) P+Q+R (D) P+Q+R
+Q.10 In a binary tree with nodes, every node has an odd number of descendants. Every node is
 considered to be its own descendant. What is the number of nodes in the tree that have exactly one
 child?
-(AYO By] (©) (n-1)12 (D) n-1
+(AYO (B) i (CY (n-1)12 (D) n-1
 Q.11 What does the following program print?
 #include <stdio.h>
-void f(int *p, int *qi{
-Pp =a:
-p= 25
-}
-int i=0, j=1;
-int maini}{
-frei, &3):
-orintf("%d d\n, i, ji;
-retarr 0;
-)
-(Ay22 B)21 © 01 {02
-Q.12 Two altemative packages A and B ure available for processing a database having 10* records.
-Package A requires 0.000] n*time units and package B requires 10nlog,, n time units (0 process
-n records. What is the smallest value of k for which package B will be preferred over A?
-(A) 12 (B) 10 ©) 6 MD) 5
+void f{int *p. int *g}{
+P= ar
+3p = 2;
+int i=0, 3=1;
+int main} {
+frei, &j);
+orintf{ sd san", i, ji;
+return 0;
+(A) 2 2 (B)21 (Cy 01 Dy o2
+Q.12 Two altemative packages A and B are available for processing a database having 10* records.
+Package A requires 0.000] n* time units and package B requires 10nlog, nn time units (0 process
+n records. What is the smallest value of & for which package B will be preferred over A?
+(A) 12 (B) 10 (Co {D) 5
 Q.13 Which data structure in a compiler is used for managing information about variables and their
-attributes?
+attribwies?
 (A) Abstract syntax tree (13) Symbol table
 (C) Semantic stack {1)) Parse table
 Q.14 Which languages necessarily need heap allocation in the runtime environment?
-(A) Those thai support recursion,
-(B) Those that use dynamic scoping.
+(A) Those thai support recursion.
+{B) Those that use dynamic scoping.
 (C) Those that allow dynamic data structures.
-(D) Those tha use global variables.
-os 324
-
+(D) Those that use global variables.
+oS 3124
 
 --- PAGE 4 ---
-mo Cs
-Q.15 One of the header fields in an LP datagram is the Time-to-Live (TTL) field. Which of the following
-statements best explains the need for this field?
-{A} It can be used to prioritize packels
-(B) ht can be used to reduce delays.
-{(C) It can be used to optimize throughput.
-(D) It can be used to prevent packet looping.
-Q.16 Which one of the follow ing is not a clienl-server application?
-(A) Internet chat (B) Web browsing
-(C) E-mail (D) Ping
-Q.17 Let L1 be a recursive language. Let L2 and L3 be languages that are recursively enumerable but not
+Q.15
+Q.i6
+Q.17
+Q.i18
+Q.19
+One of the header fields in an iP datagram is the Time-to-Live (TTL) field. Which of the following
+staternents best explains the need for this field?
+{A} It can be used to prioritize packels.
+ (B) kt can be used to reduce delays.
+{C} It can be used to optimize throughput.
+(I)) [t can be used to prevent packet looping.
+Which one of the follow ing is not a cliemi-server application?
+(A) Internet chat {B) Wch browsing
+{C) E-mail (D) Ping
+Let L1 be a recursive language. Let L2 and 1.3 be languages that are recursively enumerable bul not
 recursive. Which of the following statements is not necessarily true?
-(A) L2 — LI is recursively enumerable.
-(B) L1- L3 is recursively enumerable.
-(Cy L2 [) L3 is recursively enumerable.
-(D) L2 UL3 is recursively enumerable.
-Q.18 Consider a B*-tree in which the maximum number of keys in a node is 5. What is the minimum
-number of keys in any non-root node?
-(A) 1 Bj «3 (D) 4
-Q.19 A relational schema for a train reservation database is given below.
-Passenger (pid, prame, age}
+(A) L2 - Ll is recursively enumerable.
+(B) L1- L3 is recursively enumerabie.
+(Cy L2 FI L3is recursively enumerable.
+(Dy L2 |JL3 is recursively enumerable.
+Consider a B*-tree in which the maximum number of keys in a node is 5. What is (he minimum
+number of keys in any non-rool node?
+(A) 1] (B;2 (C) 3 (D) 4
+A relational schema for a train reservation database is given below.
+Passenger (pid, prame, age)
 Reservation{pid, class, tid)
 Table: Passenger Table: Reservaticn
-pname | Age pid [class
-[0 [Sachin [65 0 [AC
-Raha Too _ [TAC Tsar
-67 8201
-3 8203
-[L_[sc  [sa04 |
-8202
-What pds are retuned by the following SQL query for the above instance of the tables?
+pid | pname Age pid | class eid
+0 Sachin | 65 0 AC 8200
+i | Rahur [66 | i [AC 8201
+2 Sourav | 67 2 SC 8201
+3 Anil 09 5 AC? 8203
+[ 5 8204
+3 ACT 3202
+What pids are returned by the following SQL query for the above instance of the tables?
 SELECT pid
-FROM Reservation
-WHERE class = ‘AC’ AND
-EXISTS (SELECT *
+FROM Resexvation
+WHERE class = AJ AND
+ZXISTS (SELECT =
 FROM Passenger
-HERE age > 65 AND
-sassenger.pid = Reservation.pid)
-A) Lo B)1.2 €©1.3 (D)L5
-oN - TTT
-
+THERE age > 695 AND
+Sasscenger .pid = Reservation.-pid)
+{a)1.0 tBy1.2 (11.3 (BD) 1.5
+(a)
+4/24
 
 --- PAGE 5 ---
-2010 cs
-Q20 Which of the following concurrency control protocols ensure both conflict serializability and
+2010 CS
+- cman
+Q20 Which of the following concurrency contred protocols ensure both conflict serializability and
 freedom from deadlock?
 I. 2-phase locking
-1. Time-stamp ordering
-{A) 1 only {B}1 only (C) Both land 11 (D) Neither [nor I
-Q21 The cyclomatic complexity of each af the modules A and B shown below is 10. What is the
-cyclomatic complexity of the sequential integration shown on the right hand side?
-(A) 19 By21 (€) 20 (D} 10
-Q.22 What is the appropriate pairing of items in the two columns listing various activities encountered in
+NN. Time-stamp ordering
+{A) 1 only (BY only ((") Both land ll (D) Neither inorIl
+Q21 The cyclomutic complexity of each af the modules A and B shown below is 1). What is the
+cyclomacic complexity of the sequential integration shown on the right hand side?
+lo :
+h 4
+(A) 19 (By 2 (Cy) 20 (D} 10
+Q.22 What is the appropriate pairing of items in the 1wo columns listing various activities encountered in
 a software life cycle?
 P. Requirements Caplure I. Module Development and Integration
 Q. Design 2. Domain Analysis
 R. Implementation 3. Structural and Behavioral Modeling
 S. Maintenance 4. Performance Tuning
-(A)P-3Q-2R4 8:1 (BYP-2Q-3R-1 84 (CC) P-3Q2R-i54 (D)P-2Q-3R4S-1
-Q.23 Consider the methods used by processes PI and P2 for accessing their critical sections whenever
+(A)P-3Q-2R4S-1 (B)P2Q-3R-154 (() P-3Q2R-154 (D)P-2Q-3R4S-1
+Q.23 Consider the methods used by processes Pl and P2 for accessing their critical sections whenever
 needed, as given below. The initial values of shared boolean variables S1 and S2 are randomly
-assigned
-Method used by P1_ Method used by P2
-while (S1 == 82); while (S81 != 82);
+assigned.
+Method used by PI Method used by P2
+while (S1 == 82); while (81 != 82);
 Critical Section Critical Section
-S1 = 82; 82 = not(Sl);
+81 = 82; 82 = not(Sl);
 Which onc of the following statements describes the properties achieved?
 (A) Mutual exclusion but not progress
-(B) Progress bul not mutual exclusion
-(C) Neither mutual exclusion nor progress
-(DB) Both mutual exclusion and progress
-Q24 A system uses FIFO policy for page replacement. It has 4 page frames with no pages loaded to
-begin with. The system first accesses 100 distinet pages in some order and then accesses the same
-100 pages but now in the reverse order, How many page faults will occur?
-{A) 196 {13) 192 {197 Mm) 195
-os To - TT Tm
-
+(B) Progress but not mutuit exclusion
+{C) Neither mutual exclusion nor progress
+{I3) Both mutual exclusion and progress
+Q.24 A system uses FIFO policy for page replacement. It has 4 page frames with no pages loaded to
+begin with. The system fiest accesses 100 distingt pages in some order and then accesses the same
+100 pages but now in the reverse order. How nny page faults will occur?
+(A) 196 {3} 192 {L197 {I 195
+os . eee re
 
 --- PAGE 6 ---
-m0 os
-Q.25 Which of the following statements are true?
+2000
+(&]
+Q.25
+Q.26 -
+0.26
+Q.27
+Q.28
+Q.29
+Q.30
+Which of the following statements are true?
 I. Shortest remaining 1ime first scheduling may cause starvation
-II. Preemptive scheduling may cause starvation
-TL Round robin is better than FCFS in terms of response time
-(A) Lonly (B) Land IIT only (C) Nand only (D) 1. Mand OI
-Q.26 — Q.55 carry two marks each.
-
-Q.26 Consider a company that assembles computers. The probability of a faulty assembly of any
-computer is p. The company therefore subjects each computer to a testing process. This testing
-process gives the correct result for any computer with a probability of ¢. What is the probability of
+I. Preemptive scheduling may cause starvation
+II. Round robin is bewer than FCFS in terms of response time
+(A) [only (B) I and 111 only (CY Mand lI only (D) 1. II and OI
+Q.55 carry two marks each.
+Consider a company that assembles computers. The probability of a faulty assembly of any
+computer is p. The company therefore subjects each computer to a testing process. This tesiing
+process gives the correct result for any computer with a probability of . What is the probability of
 a computer being declared faulty?
-
-(A) pa+(l-pYl-g)  (B) (l-q)p (©) U-p)g ©) pq
-
-Q27 What is the probability that a divisor of 10% is a multiple of 10% ?
-
-(A) 1/625 (B) 4/625 (C) 12/625 (D) 16/625
-
-Q28 The degree sequence of a simple graph is the sequence of the degrees of the nodes in the graph in
+(A) pa+(l-pXl-g} (BY (l-q)p (C) (1-p)y (D) pq
+What is the probability that a divisor of 10 is a multiple of 10% 7
+(A) 1/625 (B) 4/625 {C) 12/625 {D) 16/625
+The degree sequence of a simple graph is the sequence of the degrees of the nodes in the graph in
 decreasing order. Which of the following sequences can not be the degree sequence of any graph?
-
-LL 7.6,54.4321
-KE 6.6.6.6.3.3,22
-HL 7,6,6,4.4.3,2.2
-IV. 8.7,7.6.42 1.1
-(A) Tapd TI (B) llland IV (C) IV only (D) Mand [V
-Q.29 Consider the following matrix
-23
-A=
-xy
+1 7.654.423.2721
+HE 6,6.6.6.3.3,2.2
+HL. 7.6,6.4.4.3,2.2
+IV. 87,7642 1.1
+(A) Tard TI {B) lll and 1V (C) IV only (D} Mand IV
+Consider the following matrix
 If the eigenvalues of A are 4 and 8, then
-(A)x=4,y=10 (B)y=5.y=8 ©) x=-3y=9 (D) x=-4,y=10
-
-Q.30 Suppose the predicate F(x,y,f) is used lo represent the statement that person x can fool person y at
+(A)x=4,y= 10 B)x=5.vy=8 (C) x=-3,y=9 D)x=-4y=10
+Suppose the predicate F(x, vf) is used 10 represent the statement that person x can fool person y at
 time fr. Which one of the statements below expresses best the meaning of the formula
-Ya3y3n(—~F (x, y.00)?
-
+YaIy3( F (x, y,1))?
 {A} Everyone can fool some person at some time.
-{B) No one can fool everyone all the time.
-
-(CC) Everyone cannot fool some person all the time.
-(D) No one can fool some persan al some time.
-
+{B} No one can fool everyone all the time.
+(C) Everyone cannot fool some person all the time.
+{D) No one can fool some person al Rome lime,
+[3]
+wii
 
 --- PAGE 7 ---
-2000 os
-Q3} What is the boolean expression for the output f of the combinational logic circuit of NOR gates
+2010 CS
+Q3) What is the boolean expression for the output f of the combinational logic circuit of NOR gates
 given below?
-Pp
-Q
-Q
 R f
-P
-R
-Q
-R
-(A) Q+R (B) P+Q (©) P+R D) P+Q+R
-Q.32 In the sequential circuit shown below, if the initial value of the output Q,Q, is 00, what are the
-next four values of QQ,”
-_
-Clock - >
-Qq Q
-(A) 11,10,01,00 {B) 10,11,01,00 (€) 10,00,01,11 {Dy 11,16,00,01
-a ——— ——
-
+i ) >
+(AY Q+R {B) P+Q (C) P+R (D) P+O+R
+Q.32 In the sequential circuit shown below, if the initial value of the output Q,@, is 00, what are the
+next four values of Q,0,?
+2
+Clock
+J 2
+Qo Q
+(A) 11,10,01,00 {B) 10,1},01,00 (C) 10,00,01,11 (D) 11,106.00,01
+= a. - JR =n
 
 --- PAGE 8 ---
-2010 os
-Q.33 A S-siage pipelined processor has Instruction Fetch (IF), Instruction Decode (1D). Operand Feich
-(OF), Perform Operation (PO) and Write Operand (WO) stages. The IE. ID. OF and WO stages
-take | clock cycle each for any instruction. The PO stage takes 1 clock cycle for ADD and SUB
-instructions. 3 clock eycles Tor MUL instruction, and 6 clock cycles for DIV instruction
-respectively. Operand forwarding is used in the pipeline. What is the number of clock cycles
+10
+0.33
+Q.34
+Q35
+A S-stage pipelined processor has Instruction Fetch (IF), Instruction Decode (1D). Operand Feich
+(QF). Perform Operation (#0) and Write Operand (WO) stages. The IE. 11D. OF and WO stages
+take | clock cycle each for any instruction. The PO stage takes 1 clock cycle (or ADD and SUB
+instructions. 3 clock cycles Tor MUL instruction, and 6 clock cycles for DIV instruction
+respectively. Operand forwarding is used in the pipeline. What is the umber of clock cycles
 needed to execute the following sequence of instructions?
 Instruction Meaning of instruction
-fy: MUL Ry. Ro. Ry Ry—R"R,
-4: DIV Rs, Ru Ry Ry RyR,
-£1: ADD Rs. Ry. Ry R: =~ Re+R:
-f: SUB Ry, Ra. Ry Rs —R:-R,
-{A) 13 (BY 13 © 17 D) 19
-Q.34 The weight of a sequence ¢y.4,.....q, , of real numbers is defined as a, +a,/2+.. +a, 12%".
-A subsequence of a sequence is obtained by deleting some elenkents from the sequence. keeping the
-order of the remaining clements the same. Let X denote the maximum possible weight of a
-subsequence of @y.4,.....a,, and ¥ the maximum possible weight of a subsequence of
-@,,4,,....4, |. Then X is equal to
-(A)max(Y.a, +1) (B)max(¥.q, + V2) (C) max(Y.dy +21) (D) ¢ +¥12
-Q.35 What is the value printed by the following C program?
+fo. MUL Ry, Ry, Ry Ri Ry"R,
+fH: DIV Re. Ri Ry Rs RVR,
+fv ADDR. Rs. Rs R: ~~ Re+R:
+3 SUB Ry, Ra, Ry Rs R:-R,
+{A) 13 {B) 15 17 (D) 1%
+The weight of a sequence @.4,.....4,., of real numbers is defined as a, +a, / 2+... +a, /2".
+A subsequence of a sequence is oblained by deleting some clements from the sequence. keeping the
+order of the remaining elements the same. Let X denote the maximum possible weight of a
+subsequence of @,.4,.....q,, and Y the maximum possible weight of a subscquence of
+a,,d,,....4, |. Then X is equat to
+(A)ymax( .q, + 1) (B) max( ., + Y72) {CY max(Y.a, +21) (D) a, + 72
+What is the value printed by the following { program?
 #include <stdio.h>
-int ftint *a, int n}
-{
+int f {int *a., int n}
 if (n <= 0} return 0;
-else if (*a % 2 == 0) return *a + f(a+l,n-1);
-else return *a - f{a+l,n-1);
-)
-int main{ }
-{
-int al] = (12, 7, 13, 4, 11, 6);
-printf ( %d~, f(a,6));
+else if (*a $ 2 == 0) return *a + (a+l,n-1);
+else return *a - f{a+l,n-1j);
+int main( }
+int al] = (12, 7. 13, 4, 11, 6);
+printf sd~, fl{a,6));
 return 0;
-)
-(A}-9 (By 3 («15 wy 19
-
+(A}-9 (By 3 "15 (19
 
 --- PAGE 9 ---
-200 ts
-Q30 The following C function takes a singly-linked list as input argument. It modifies the list by moving
-the last element to the fron of the list and returns the modified dist. Some part of the code is left
+2000)
+13:3
+Q-30
+Q.37
+Q.38
+Q.39
+The following C function takes a singly-linked list as input argument. it modities the list by moving
+the last element to the front of the list and returns the modified dist. Some part of the code is lett
 blank.
 typedef struct node {
 int value;
-struct node *next:
-3 Node:
-Node *move_to_front {Node *hecad) (
-Node *p, *q;
-if fthead = = NULL) || (head->next = = NULL}) return head;
-q = NULL; p = head:
-while (p->next '= NULL} (
-q = pi
-p = p->next;
-}
+struct node *next;
+} Node;
+Node *move_to_front (Node *head)
+Node *p, *g;
+if {thead = = NULL) || (head- next = = NULL}} return head;
+gq = NULL; p = head;
+while (p- next '= NULL} {
+q = p:
+Dp = p=>next;:
 return head;
-}
-Choose the correct alternative to replace the blank line.
-(A)q = NULL; p->next = head; head = p;
-(B)g->next = NULL; head = p; p->next = head;
-(C)head = p; p->next = q: g->next = NULL:
-(D}g->next = NULL: p->next = head; head = p:
-Q.37 The program below uses six temporary variables a, b, ¢, d, e, f£.
+Choose the correct altemative to replace the blank line.
+(A)g = NULL; p->next = head; head = p;
+(BYqg->next = NULL; head = p; p->next = head;
+(C)head = p;: p-rnext = q: ->next = NULL:
+(D}g->next = NULL: p- >next = head; head = p;
+The program below uses six Icmporary variables a, b, , 4, e, .
 a=1
-b = 10
+b= 10
 c = 20
 d=a+b
-e=c¢c +d
-f=c+e
+e=c c +d
+f=c +e
 b=c+e
-e=hb +f
-d=5 +e
+e=hb +
+d=5% +e
 return d + f
-Assuming that all operations take their operands from registers, what is the minimum number of
-registers needed 10 execute this program without spilling?
-(A)2 B)3 (Or 4 (D) 6
-Q38 The grammar § —aSa | bS |ciis
-(A) LL{1) but not LR(1) (B)LR(1) but not LL(1)
-(C) Both LL(1) and LR(1) {DY Neither L141) nor LR(1)
-Q39 Let L=w € (G+ I)*|w has even number of Is), i.e. L is the set of all bit strings with even
-number of 1s. Which one of the regular expressions below represents £7
-(A) (OF 10% (BY 0x1 107)* (CY 0%(LO* ro (I) 0%r10*1)*10* -
-ws rT EZR
-
+Assuming hat all operations take their operands from registers, what is the minimum number of
+registers needed Lo execute his program without spilling?
+(A)2 B33 (Or 4 D) 6
+The grammar --+ aSa | bs |< is
+(A)LL(1) but not LR{I) (BYLR(1)but not LL(1)
+(CY Both LLi1) and LR(1) (I Neither L141) nor LR(1)
+Let L=1|w (G+ I)*|w has even number of 15), i.0. Lis the set of all bit strings with even
+number of 1s. Which one of the regular expressions below represents 7
+(A) (0F10* 1 (B) (RCI LE) (CY O%CLO 1) (I) O*L(10*1)*10+
 
 --- PAGE 10 ---
-Ht ch
-Q40 Consider the languages L} = {Q') | i# j}, L2=401" | i=}, L3={01 | i=2j+1}.
-14 = (01 | i #2}. Which one of the following statements is true?
+HHO
+Q.40
+Q.42
+Q.43
+Consider the languages L} = {OV | i# fj), 2={01" |i=j}, L3={01 | i=2j+1}.
+4 = (01 | i=2)]. Which one of the following statements is true?
 (A) Only L2 is context free.
-(B) Only L2 and L3 are context free.
-(C) Only L] and L2 are context free.
-(D) Allare context free.
-Q41 Let w be any suring of length a in {0,1}. Let £ be the set of all substrings of w. What is the
+(B) Only L2? and L3 are context free.
+(C) Only L1 and 12 are context free.
+(D) All are comext free.
+Let w be any string of length nn in {0,1}. Let be the set of all subsirings of w. What is the
 minimum number of states in a non-deterministic finite automaton that accepts L?
-(A) n-1 Bn {Cyne my 2!
-Q42 Consider the following schedule for transactions T1, T2 and T3:
-I 7 n
-Read (X)
-Read (V')
-Read (¥)
-Write (¥)
-Write ( X }
+(Ay n-1 {(B)n {C) nel (Dy 2!
+Consider the following schedule for transactions T'1, T2 and T3:
+I 2 JIE]
+Read (X )
+Read (VY)
+Read ( )
+Wrilc( )
+Write { X }
 Write (X)
 Read ( X)
-Write ( X)
+Wrile { X)
 Which ane of the schedules below is the correct serialization of the above?
-(ATI —-T3-T2 {B)T2-»Tl—T3
-C)T2-T3 Tl (MTI STI -T2
-Q43 The following functional dependencies hold for relations R(A, 8, C)and S(8, D, E):
-B—A,
-A-C
-The relation R contains 200 tuples and the relation § contains 100 tuples. What is the maximum
-number of tuples possible in the natural join 84 5?
-(A) 100 (B) 200 {C) 300 (D) 2000
-ws [2]
-
+(ATI -T3I -T2 {B)T2 T1 -T3
+CIT2 -T3 TI (NTI TL -T2
+The following functional dependencies hold for relations R(A, 8, Cand S(8, D, E):
+B +A,
+A -C
+The relation R contains 200 tuples and the relation contains 100 tuples. What is the maximum
+nurnber of ples possible in the natural join RP4 2
+(A) 100 (B) 200 (C) 300 (D) 2000
+5
+1 24
 
 --- PAGE 11 ---
-2000 Cs
-Q44 The following program is to be tested for statement coverage:
+2010
+Q44
+Q.45
+Q.46
+Q.47
+The following program is to be ested for stuement coverage:
 begin
-if (a == b) (Sl; exit;}
-else if {c == d} {52;}
-else (53; exit;}
-S54;
+if (a == b) (81; exit;}
+else if { c == 4d) {52;}
+else {8 3: exit;}
+54;
 end
-The test cases T1. T2. 73 and T4 given below are expressed in terms of the properties satisfied by
-the values of variables a, b, c and 4. The exact values are nol given,
-Tl: a, b, ¢ and d are all equal
-T2: a, b, ¢ and d are all distinct
-T3: a =>band ec !=d
-T4 a !=band c = d
-Which of the test suites given below ensures coverage of statements S1, $2, 83 and $4?
-(A)TL.T2, T3 (B) T2, T4 (C)T3, T4 (D) TL.T2, T4
-Q45 The following program consists of 3 concurrent processes and 3 binary semaphores. The
-semaphores are initialized as S0=1, S1=0), $2=0.
-while (true) { wait (Sl); wait (S2)
-wait (SO); release {(S0); release (S0):
-print ‘07;
-release (S1):
+The (est cases T1. T2. T3 and T4 given below are expressed in terms of the properties satisfied by
+the values of variables a, b, c and d. The exact values are nol given,
+Tl: a, b, and 4d are all egual
+T2: a, b, and d are all distinct
+T3: a =b and = d
+T4: a '= band c = 4d
+Which of the test suites given below ensures coverage of statements S1, $2, $3 and 4?
+(A)TL.T2,T3 (B) T2, T4 (C) T3, T4 (D) T1.T2,T4
+The following program consists of 3 concurrent processes and 3 binary s maphores. The
+semaphores are initialized as S0=1, S1=(), $2=0.
+Process PO Process Pl Process P2
+while (true) { wait (81); wait (S2)
+wait (S00); reiease {(S0); release (S50):
+print 0 :
+release (81);
 release (S52):
-3}
-How many times will process PO print *0"?
-(A) At least twice (B) Exactly twice (C) Exactly thrice (D) Exactly once
-Q46 A system hus nn resources Ro... and k processes Pu... Pro. The implementation of the resource
+How many times will process PO print 0'?
+(A) At least twice (B} Exactly 1wice (C) Exactly thrice (D) Exactly once
+A system has n resources Ky. K,.;. and & processes Pa... Pr,. The implementation of the resource
 request logic of each process P; is as follows:
-if (i%2=20; {
-if ti<n) request R; ;
-if (i+2 < n) request Rj.
-H
+if (i%2==0; {
+if {i<n) request R; ;
+if {(i+2 < n) request Rj.;:
 else (
-if (i<n) request Ry;
-if (i-2<n) request RK, :;
-H
+if (i<n) request Ry, ;
+if (i+2<n} request K,., .::
 In which one of the following situations is a deadlock possible?
-(Ayn =40,k=26 (Bir=2).k=12 {Oy n=20k=10 (D)n=41k=19
-Q47 Suppose computers A and B have IP addresses 10.105. 1.113 and 10.105.1.91 respectively and they
+(Ayn =40k=26 (Birn=2).k=12 {(C) n=20k=10 (Dyn=41k=19
+Suppose computers A and B have IP addresses 10.1051. 113 and 10.105.1.91 respectively and they
 both use the same netmask N. Which of the values of N given below should not be used if A and B
 should belong to the same network?
-(A) 233.255.255.0 (B) 255.255.255.128  (() 255.255.255.192 (D) 255.255.255.224
-I oT 1128
-
+(A) 253.255.2550 (B) 255.255.255.128 (7) 254.255.255.192 (D) 255.255.255.224
+(8)
+14/24
 
 --- PAGE 12 ---
-wo
+A014 C$
 Common Data Questions
 Common Data for Questions 48 and 49:
 A computer system has an L1 cache, an L2 cache. and a main memory unit connected as shown below,
-The block size in L) cache is 4 words. The block size in L2 cache is 16 words. The memory access times
-are 2 nanoseconds. 20 nanoseconds and 200 nanoseconds for LI cache..L2 cache and main memory unit
+The block size in LI cache is 4 words. The block size in L2 cache is 16 words. The memory access times
+are 2 nanoseconds. 2(} nanoseconds and 200 nanoseconds for LI cache..L2 cache and main memory unit
 respectively.
 Data Bus Data Bus
-Li 12 Main
-Cache Cache Memory
+Lt 1.2 Main
+Cache + Cache Memory
 4 words 4 words
-Q48 When there is a miss in L1 cache and a hit in 1.2 cache, a block is transferred from L2 cache to
-L1 cache. What is the time taken tor this transfer?
-(A) 2 nanoseconds (B) 20 nanoseconds {C) 22 nanoseconds (D) 88 nanoseconds
+Q48 When there is a miss inn L1 cache and a hit in L2 cache, a block is transferred from L2 cache to
+L1 cache. What is the time taken for this transfer?
+(A) 2 nanoseconds - (B) 20 nanoseconds {)) 22 nanoseconds (D) 88 nanoseconds
 Q.49 When there is a miss in both L1 cache and L.2 cache, first a block is transferred from main memory
-ta L2 cache, and then a block is transferred from L2 cache to L1 cache. What is the total time taken
+to L2 cache, and then a block is transferred (rom L2 cache to L1 cache. What is the total time taken
 for these transfers?
 (A) 222 nanoseconds (B) 888 nanoseconds
-{C) 902 nanoseconds 13) 968 nanoseconds
+(C) 902 nanoseconds (17) 968 nanoseconds
 Common Duta for Questions 50 and 51:
-Consider a complete undirected graph with vertex set {0.1.2.3.4). Entry W; in the matcix W below is the
-weight of the edge {ij}.
-01 8 1 4)
-10 12 49
-w=|8 12 0 7 3
-1 4 7 02
+Consider a complete undirected graph with vertex set {1).1.2.3.4). Entry W; in the matrix W below is the
+weight of the edge {if}.
+[0 1 8 1 4)
+IL 0 12 49
+w=|(8 12 0 7 3
+1 4 7 0 2
 4 9 3 20
-Q.50 What is the minimum possible weight of a spanning tree 7 in this graph such that vertex 0 is a leaf
-node in the tree 77
-(A)7 (B)8 «9 (D) 10
-Q.51 What is the minimum possible weight of a path 2 from vertex | to vertex 2 in this graph such that P
+Q.50 What is the minimun possible weight of a spanning tree 7 in this graph such that vertex 0 is a leaf
+node inthe tree T7
+(A)? (B)8 (9 (D) 10
+Q.51 What is the minimum possible weight of a path # from vertex | to vertex 2 in this graph such that
 contains al most 3 edges?
-7 B)8 [(eR4 {Dy 10
-Tam
-
+{(AY7 (B)8 (Cy 9 (D) 1D
+Cs 12124
 
 --- PAGE 13 ---
-2010 i" [
+2110
 Linked Answer Questions
-Statement for Linked Answer Questions 52 and 53:
-A hash table of length 10 uses open addressing with hash function hk) = k mod 0, and linear
+Statement for Linked Answer Questions 52 and 3:
+Q.52
+Q.53
+A hash table of length 10 uses open addressing with hash function 2k) = k mod 0, and linear
 probing. After inserting 6 values into an empty hash table, the table is as shown below.
-eT — 1
-IT
-Ca] a]
-Ls [52 |
-[6 1 a6 |
-NE
-(or 1]
-Q.52 Which one of the following choices gives a possible order in which the key values could have been
+2 42
+3 23
+4 MH
+5 52
+[4 46
+7 33
+8
+9
+Which one of the following choices gives a possible order in which the key values could have been
 inserted in the table?
 (A) 46,42, 34,52,23,33
-(B)34,42,23,52,33.46
-(C) 46, 34,42,23.52,33
-(D} 42,46. 33.23.3452
-Q.53 How many different insertion sequences of the key values using the same hash function and linear
+(B) 34, 42, 23, 52, 33.46
+(C)46, 34,42, 23.52, 33
+(D) 42, 46, 33, 23_34_52
+How many different insertion sequences of the key values using the same hash function and linear
 probing will result in the hash table shown above?
-[I . (B)20 (C) 30 (D) 40
-
+(A}10 (B)20 {C) 30 (D) 40
+(&)
+1924
 
 --- PAGE 14 ---
-18 os
+2010 os
 Statement for Linked Answer Questions 54 and 55:
-Consider a network with 6 routers RI to R6 connected with links having weights as shown in the
+Consider a network with 6 routers R1 to R6 connecied with links having weights as shown in the
 following diagram.
-7
-= aN
-SE
-4
-(©
 Q.54 All the routers use the distance vector based routing algorithm to update their routing tables. Each
-outer starts with ils rouling table initialized to contain an entry for each neighbour with the weight
-of the respective connecting link. After all the rouling tables stabilize, how many links in the
+router starts with ils routing table initialized to contain an entry for each neighbour with the weight
+of the respective connecting link. After all the routing tables stabilize, how many links in the
 network will never be used for carrying any data?
-(Ad (B)3 (C)2 (Dy 1
-Q.55 Suppose the weights of all unused links in the previous question are changed to 2 and the distance
+{A} 4 (B)3 (C) 2 (D) 1
+Q.55 Suppose the weights of all unused links in the previous question are changed (0 2 and the distance
 vector algorithm is used again until all routing ables stabilize. How many links will now remain
 unused?
-Ao (B) 1 ©2 D) 3
-os TT 1424
-
+{A)0 {B) 1 {Or2 (D) 3
+CS 14724
 
 --- PAGE 15 ---
-2010 . os
+2010
 General Aptitude (GA) Questions
-Q.56 — Q.60 carry one mark each.
-Q.56 Choose the most appropriate word from the options given below to complete the following
-sentence.
+Q.56
+Q.56
+Q.57
+Q.58
+Q.59
+Q.60
+Q.61 -
+Q.61
+Q.60 carry one mark each.
+Choose the most appropriate word from the options given below to complete the following
+sentence:
 His rather casual remarks on politics _ his lack of seriousness about the subject.
 (A) masked
-{B) belicd
-{C) betrayed
+(B) belied
+(CC) betrayed
 {D) suppressed
-Q.57 Which of the following options is the closest in meaning 10 the word below:
+Which of the following options is the closest in meaning 10 the word below:
 Circuitous
 (A) cyclic
 (B) indirect
-(C) confusing
-(D) crooked
-Q.58 Choose the most appropriate word from the options given below to complete the following
-sentence!
+{C) confusing
+{D) crooked
+Choose the most appropriate word from the options given below to complete the following
+sentence:
 If we manage to our natural resources, we would leave a better planet for
 our children.
-(A) uphold
+{A) uphold
 {B) restrain
-{C) cherish
-(D) conserve
-Q.59 25 persons are in a room. 15 of them play hockey, 17 of them play football and 10 of them play
+{{C) cherish
+(DP) conserve
+25 persons are in a room. 15 of them play hockey, 17 of them play football and 10 of them play
 both hockey and football. Then the number of persons playing neither hockey nor football is:
-(A)2 (B) 17 © 13 D) 3
-Q.60 The question below consists of a pair of related words followed by four pairs of words. Select the
+(A)2 (B) 17 13 (D} 3
+The question below consists of a pair of related words followed by four pairs of words. Select the
 pair that best expresses the relation in the original pair.
 Unemployed : Worker
-(A) fallow : land
+{A) fallow : land
 (B) unaware : sleeper
-{C) wit : jester
+(C) wit : jester
 {D) renovated : house
-Q.61 — Q.65 carry two marks each.
-Q.61 If 137 + 276 = 435 how much is 731 + 072”
-{A)534 (B) 1403 (©) 1623 (Dy 1513
-cs ot 15024
-
+Q.65 carry two marks each.
+If 137 + 276 = 435 how much is 731 + 672?
+{A)534 (B) 1403 {C) 1623 (Dy) 1513
+15024
 
 --- PAGE 16 ---
-2010 os
-UY &
-Q62 Hari (H), Gita (G). Irfan (1) and Saira (S} arc siblings ¢i.¢. brothers and sisters). All were born on
-
-1" January. The age difference between any two successive siblings (that ts born one after another)
-is loss than 3 years. Given the following facts:
-i. Hari's age + Gita's age > Irfan's age + Saira’s age.
-ii. The age difference between Gita and Saira is | year. However, Gita is not the
+201U
+Q.62
+Q.63
+Q.64
+Q.65
+Hari (H), Gita (G). Irfan {I) and Saira (S} arc siblings {i.e. brothers and sisters). A} were bom on
+1 January. The age difference between any two successive siblings (that is born one after another)
+is less than 3 years. Given the following facts:
+i. Hari's age + Gita's uge > Irfan's age + Saira s age.
+il. The age difference between Gita and Saira is 1 year. However, Gita is not the
 oldest and Saira is not the youngest.
-iil. There are no twins.
-In what order were they born (oldest first)?
-(A) HSIG (B) SGHI (©) IGSH (D) IHSG
-Q63 Modern warfare has changed from large scale clashes of armies to suppression of civilian
+iii. There are no twins.
+In what order were they born (oldes first)?
+(A) HSIG (B) SGHI ( ) IGSH (D} IHSG
+Modern warfare has changed from large scale clashes of armies to suppression of civilian
 populations. Chemical agents that do their work silently appear to be suited to such warfare;
 and regretfully, there exist people in military establishments who think that chemical agents
-are useful tools for their case,
-Which of the following statements best sums up the mean ing of the above passage:
+are useful 1ools for their canse,
+Which of the following statements best sums up the meaning of the above passage:
 (A) Modern warfare has resulted in civil strife.
 {B) Chemical agents are useful in modern warfare.
-{C) Use of chemical agents in warfare would be undesirable.
-(D) People in military establishments like to use chemical agents in war,
-Q64 5 skilled workers can build a wall in 20 days; 8 semi-skilled workers can build a wall in 25 days;
-10 unskilled workers can build a wall in 30 days. If a tcam has 2 skilled, 6 semi-skilled and
-5 unskilled workers, how long will it take to build the wail? :
-(A) 20 days (B) 18 days (C) 16days (D) 15 days
-Q65 Given digits 2. 2. 3, 3, 3. 4, 4. 4, 4 how many distinct 4 digit numbers greater than 3000 can be
+{C) Usc of chemical agents in warfare would be undesirable.
+(D) People in military establishments like to use chemical agents in war.
+3 skilled workers can build a wall in 20 days; 8 semi-skilled workers can build a wall in 25 days;
+JO unskilled workers can build a wall in 30 days. If a tcam has 2 skilled, 6 semi-skilled and
+5 unskilled workers, how long will it take to build the wail?
+{A} 20 days {B) 18 days (C) lodays (D) 15 days
+Given digits 2. 2, 3, 3, 3, 4, 4. 4, 4 how many distinct 4 digit numbers greater than 300 can be
 formed?
-(A) 50 (B}SL {C) 52 (D) 54
+(A) 50 (B}Ssl tC) 52 {D) 54
 END OF THE QUESTION PAPER
-cs or Twas
-
+16]
+[TRE]
 
 --- PAGE 17 ---
-2010 s
+2010 3
 Space for Rough Work
-ss TT rm
-
+cs 1124
 
 --- PAGE 18 ---
-2010 Ss
+2010
 Space for Rough Work
-
 
 --- PAGE 19 ---
-010 os
+ow a
 Space for Rough Work
-Wt TTT Twa
-
+NTT
 
 --- PAGE 20 ---
-2010 os
 Space for Rough Work
-
+4
 
 --- PAGE 21 ---
 2010 cs
 Space for Rough Work
-se TTT am
-
+cs 21524
 
 --- PAGE 22 ---
-wo0 <s
+2010
 Space for Rough Work
-os B BZ
-
 
 --- PAGE 23 ---
-2010 cs
+2010
 Space for Rough Work
-35-7
+[&-3
+232

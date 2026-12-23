@@ -28,14 +28,20 @@ def clean_text(text: str) -> str:
         if not s:
             lines.append("")
             continue
-        # Fix common OCR typos
+        # Fix common OCR typos & misprinted option markers
         s = re.sub(r"\bQNo\.?\s*t\b", "QNo.1", s, flags=re.I)
-        s = re.sub(r"\b(?:aMNo|qNo|QNo)\s*\.\s*(\d+)", r"QNo.\1", s, flags=re.I)
+        s = re.sub(r"\b(?:aMNo|qNo|QNo|@\.No|a\.No)\s*\.?\s*(\d+)", r"QNo.\1", s, flags=re.I)
+        s = re.sub(r"(?:^|\s)\(4\)\s+", " (A) ", s)
+        s = re.sub(r"(?:^|\s)\(8\)\s+", " (B) ", s)
+        s = re.sub(r"(?:^|\s)\(0\)\s+", " (D) ", s)
         s = re.sub(r"\b(?:kio|ki)/h\b", "km/h", s, flags=re.I)
         s = re.sub(r"\barc of\b", "are of", s)
         s = re.sub(r"\bwilh\b", "with", s)
         s = re.sub(r"\beuch\b", "each", s)
         s = re.sub(r"\bcary\b", "carry", s)
+        s = re.sub(r"\bfollowing\s+slatements\b", "following statements", s, flags=re.I)
+        s = re.sub(r"\bcomplcxity\b", "complexity", s, flags=re.I)
+        s = re.sub(r"\balgorilhm\b", "algorithm", s, flags=re.I)
         # Drop pure OCR noise lines
         alnum = sum(1 for c in s if c.isalnum())
         if len(s) > 4 and (alnum / len(s)) < 0.35 and not any(c in s for c in "0123456789=+-*/<>()"):
