@@ -358,7 +358,7 @@ export default function HomePage({
             </div>
           </div>
 
-          <LicenseCard license={license} onVerify={onVerifyLicense} />
+          <LicenseCard license={license} history={history} onVerify={onVerifyLicense} />
         </div>
 
         {/* Segmented Preparation Procedure / Subject Contents / Attempts */}

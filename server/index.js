@@ -576,10 +576,23 @@ app.get("/api/progress", async (_req, res) => {
 });
 
 app.post("/api/progress", async (req, res) => {
-  const { candidateName, selectedField, completedSteps, completedTopics, dailyGoalHours, contentSettings } = req.body || {};
+  const {
+    candidateName,
+    selectedField,
+    language,
+    onboardingCompleted,
+    targetGoal,
+    completedSteps,
+    completedTopics,
+    dailyGoalHours,
+    contentSettings,
+  } = req.body || {};
   const update = {};
   if (candidateName !== undefined) update.candidateName = candidateName;
   if (selectedField !== undefined) update.selectedField = String(selectedField).toUpperCase();
+  if (language !== undefined) update.language = String(language);
+  if (typeof onboardingCompleted === "boolean") update.onboardingCompleted = onboardingCompleted;
+  if (targetGoal !== undefined) update.targetGoal = String(targetGoal);
   if (Array.isArray(completedSteps)) update.completedSteps = completedSteps;
   if (Array.isArray(completedTopics)) update.completedTopics = completedTopics;
   if (typeof dailyGoalHours === "number") update.dailyGoalHours = dailyGoalHours;

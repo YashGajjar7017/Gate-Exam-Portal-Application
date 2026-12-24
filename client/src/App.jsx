@@ -22,6 +22,7 @@ import StudyCalendarView from "./components/StudyCalendarView";
 import ExamCenterView from "./components/ExamCenterView";
 import FieldDropdown from "./components/FieldDropdown";
 import ContentSettingsModal from "./components/ContentSettingsModal";
+import OnboardingModal from "./components/OnboardingModal";
 import UserProfileMenu from "./components/UserProfileMenu";
 import "./styles/glassPrism.css";
 
@@ -61,6 +62,7 @@ export default function App() {
   const [activeAttempt, setActiveAttempt] = useState(null);
   const [loadingExam, setLoadingExam] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [progressLoaded, setProgressLoaded] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
   // Study Session Clock & Calendar state
@@ -103,6 +105,7 @@ export default function App() {
       setPapers(p.papers || []);
       setHistory(hist.attempts || []);
       if (prog.progress) setProgress(prog.progress);
+      setProgressLoaded(true);
       if (flds.fields) setFieldsList(flds.fields);
       if (lic.license) setLicense(lic.license);
       if (ver.report) setVerificationReport(ver.report);
@@ -321,7 +324,29 @@ export default function App() {
       {/* Fixed Static App Bar (ONLY in App Studio, never inside GATE Exam Center) */}
       <header className="prism-static-bar no-print">
         <div className="prism-brand">
-          <div className="prism-brand-badge">{activeField}</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginRight: 4 }}>
+            <div
+              className="prism-brand-badge"
+              style={{
+                background: "linear-gradient(135deg, #0ea5e9, #6366f1, #a855f7)",
+                boxShadow: "0 4px 14px rgba(99, 102, 241, 0.4)",
+              }}
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
+                <path d="M12 22V12" />
+                <path d="m22 8.5-10 3.5-10-3.5" />
+              </svg>
+            </div>
+            <div style={{ lineHeight: 1.05 }}>
+              <div style={{ fontWeight: 900, fontSize: 13.5, letterSpacing: "-0.02em" }}>
+                Apex<span style={{ color: "#38bdf8" }}>Gate</span>
+              </div>
+              <div style={{ fontSize: 9.5, fontWeight: 700, letterSpacing: "0.08em", opacity: 0.68 }}>
+                NEXUS • 2027
+              </div>
+            </div>
+          </div>
           <FieldDropdown
             activeField={activeField}
             fieldsList={fieldsList}
@@ -375,6 +400,11 @@ export default function App() {
           <UserProfileMenu
             candidateName={progress?.candidateName || "John Smith"}
             activeField={activeField}
+            language={progress?.language || "English"}
+            onChangeLanguage={async (lang) => {
+              setProgress((p) => ({ ...p, language: lang }));
+              await api.saveProgress({ language: lang }).catch(() => {});
+            }}
             theme={theme}
             onToggleTheme={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
             license={license}
@@ -488,6 +518,23 @@ export default function App() {
           progress={progress}
           onSave={handleSaveContentSettings}
           onClose={() => setShowSettings(false)}
+        />
+      )}
+
+      {progressLoaded && progress && progress.onboardingCompleted === false && (
+        <OnboardingModal
+          initialName={progress.candidateName}
+          initialField={progress.selectedField || activeField}
+          initialLanguage={progress.language || "English"}
+          initialGoal={progress.targetGoal}
+          fieldsList={fieldsList}
+          onComplete={async (payload) => {
+            const res = await api.saveProgress(payload);
+            if (res?.progress) setProgress(res.progress);
+            if (payload.selectedField && payload.selectedField !== activeField) {
+              setActiveField(payload.selectedField);
+            }
+          }}
         />
       )}
 

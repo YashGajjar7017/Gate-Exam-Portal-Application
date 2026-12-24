@@ -16,8 +16,62 @@ import {
   Search,
   ShieldCheck,
   Sparkles,
+  Upload,
   XCircle,
 } from "lucide-react";
+
+function parseUploadedMcqText(raw) {
+  const trimmed = String(raw || "").trim();
+  if (!trimmed) return [];
+  // 1. Try JSON array or { questions: [...] }
+  if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      const arr = Array.isArray(parsed) ? parsed : parsed.questions || [];
+      return arr.map((q, idx) => ({
+        qid: q.qid || `UPLOAD-${idx + 1}`,
+        qNum: Number(q.qNum || idx + 1),
+        qType: (q.qType || "MCQ").toUpperCase(),
+        marks: Number(q.marks || 1),
+        sectionGroup: Number(q.qNum || idx + 1) <= 10 ? "GA" : "CORE",
+        stem: q.stem || q.question || `Question ${idx + 1}`,
+        options: q.options || { A: q.A || "", B: q.B || "", C: q.C || "", D: q.D || "" },
+        answer: q.answer || q.correct || null,
+        syllabusCode: q.syllabusCode || "CUSTOM-MCQ",
+      }));
+    } catch {
+      // fallback to text parser
+    }
+  }
+  // 2. Plain text parser ("Q.1 ... (A) ... (B) ... (C) ... (D) ... Ans: A")
+  const blocks = trimmed.split(/(?=^\s*(?:Q\.?\s*\d+|Question\s+\d+))/im).filter((b) => b.trim().length > 5);
+  return blocks.map((blk, idx) => {
+    const qNumM = blk.match(/(?:Q\.?|Question)\s*(\d+)/i);
+    const qNum = qNumM ? Number(qNumM[1]) : idx + 1;
+    const ansM = blk.match(/(?:Ans(?:wer)?|Key)\s*[:\-]\s*([A-D](?:[,;][A-D])*|-?\d+(?:\.\d+)?)/i);
+    const cleanBlk = blk.replace(/(?:Ans(?:wer)?|Key)\s*[:\-].*$/im, "").trim();
+    const optMatches = [...cleanBlk.matchAll(/\(([A-D])\)\s*([^\n(]+)/gi)];
+    const opts = {};
+    let stem = cleanBlk;
+    if (optMatches.length >= 2) {
+      stem = cleanBlk.slice(0, optMatches[0].index).replace(/^(?:Q\.?|Question)\s*\d+[\.\):]?\s*/i, "").trim();
+      for (const m of optMatches) opts[m[1].toUpperCase()] = m[2].trim();
+    } else {
+      stem = cleanBlk.replace(/^(?:Q\.?|Question)\s*\d+[\.\):]?\s*/i, "").trim();
+    }
+    return {
+      qid: `UPLOAD-${qNum}-${idx}`,
+      qNum,
+      qType: Object.keys(opts).length >= 2 ? "MCQ" : "NAT",
+      marks: 1,
+      sectionGroup: qNum <= 10 ? "GA" : "CORE",
+      stem,
+      options: opts,
+      answer: ansM ? ansM[1].toUpperCase() : null,
+      syllabusCode: "CUSTOM-MCQ",
+    };
+  });
+}
 import { api } from "../api";
 import "../styles/paperSheet.css";
 
@@ -94,6 +148,63 @@ export default function PapersArchiveView({
   const [showAnswerMap, setShowAnswerMap] = useState({});
   const [solveResults, setSolveResults] = useState({});
   const [solvingBusy, setSolvingBusy] = useState(false);
+  const [showMcqUpload, setShowMcqUpload] = useState(false);
+  const [mcqTextInput, setMcqTextInput] = useState("");
+  const [uploadedPdfUrl, setUploadedPdfUrl] = useState("");
+  const [uploadMsg, setUploadMsg] = useState("");
+
+  const applyCustomMcqs = (qs, sourceLabel = "Uploaded MCQ Set") => {
+    if (!qs.length) {
+      setUploadMsg("No valid MCQs detected. Use JSON or Q.1 ... (A) ... (B) ... format.");
+      return;
+    }
+    const base = {};
+    for (let n = 1; n <= 65; n++) {
+      base[n] = {
+        qNum: n,
+        qType: "MCQ",
+        marks: n <= 5 || (n >= 11 && n <= 35) ? 1 : 2,
+        userAns: "",
+        keyAns: "",
+      };
+    }
+    for (const q of qs) {
+      if (q.qNum >= 1 && q.qNum <= 65) {
+        base[q.qNum] = {
+          qNum: q.qNum,
+          qType: q.qType || "MCQ",
+          marks: q.marks || 1,
+          userAns: "",
+          keyAns: q.answer || "",
+        };
+      }
+    }
+    setOmrEntries(base);
+    setOmrQNum(qs[0].qNum || 1);
+    setDetail({
+      paper: { paperId: sourceLabel, year: 2027, session: field },
+      questions: qs,
+      rawText: qs.map((q) => `Q.${q.qNum} ${q.stem}`).join("\n\n"),
+    });
+    setUploadMsg(`Loaded ${qs.length} MCQs from ${sourceLabel}!`);
+    setShowMcqUpload(false);
+  };
+
+  const handleMcqFileChange = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
+      const url = URL.createObjectURL(file);
+      setUploadedPdfUrl(url);
+      setViewMode("pdf-omr");
+      setUploadMsg(`Loaded local PDF: ${file.name}`);
+      setShowMcqUpload(false);
+      return;
+    }
+    const text = await file.text();
+    const qs = parseUploadedMcqText(text);
+    applyCustomMcqs(qs, file.name);
+  };
 
   const bookmarkSet = new Set(bookmarks.map((b) => b.qid));
 
@@ -311,7 +422,9 @@ export default function PapersArchiveView({
   const gaQs = filteredQuestions.filter((q) => q.section === "GA" || q.sectionGroup === "GA");
   const coreQs = filteredQuestions.filter((q) => q.section !== "GA" && q.sectionGroup !== "GA");
 
-  const pdfUrl = selectedId
+  const pdfUrl = uploadedPdfUrl
+    ? `${uploadedPdfUrl}#view=FitH`
+    : selectedId
     ? `/api/papers/${encodeURIComponent(selectedId)}/pdf?field=${encodeURIComponent(field)}#view=FitH`
     : "";
 
@@ -355,6 +468,13 @@ export default function PapersArchiveView({
             </div>
 
             <button
+              className="btn-prism-glass btn-prism-sm"
+              onClick={() => setShowMcqUpload((s) => !s)}
+            >
+              <Upload size={13} /> Upload MCQ / PDF
+            </button>
+
+            <button
               className="btn-prism-primary"
               style={{ padding: "7px 14px", fontSize: 12.5 }}
               disabled={loadingExam || !selectedId}
@@ -364,6 +484,41 @@ export default function PapersArchiveView({
             </button>
           </div>
         </div>
+
+        {uploadMsg && (
+          <div style={{ marginTop: 8, fontSize: 12, color: "#10b981", fontWeight: 600 }}>
+            {uploadMsg}
+          </div>
+        )}
+
+        {showMcqUpload && (
+          <div className="glass-subcard prism-page-enter" style={{ marginTop: 10, padding: 14, display: "flex", flexDirection: "column", gap: 10 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
+              <strong style={{ fontSize: 13 }}>Upload MCQ Set (.json / .txt) or Local .PDF</strong>
+              <label className="btn-prism-glass btn-prism-sm" style={{ cursor: "pointer" }}>
+                <Upload size={13} /> Choose File
+                <input type="file" accept=".json,.txt,.pdf" style={{ display: "none" }} onChange={handleMcqFileChange} />
+              </label>
+            </div>
+            <textarea
+              className="prism-input"
+              rows={4}
+              value={mcqTextInput}
+              onChange={(e) => setMcqTextInput(e.target.value)}
+              placeholder={"Or paste MCQs here:\nQ.1 What is the time complexity of binary search?\n(A) O(1) (B) O(log n) (C) O(n) (D) O(n log n)\nAns: B"}
+            />
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
+              <button className="btn-prism-glass btn-prism-sm" onClick={() => setShowMcqUpload(false)}>Cancel</button>
+              <button
+                className="btn-prism-primary"
+                style={{ padding: "6px 14px", fontSize: 12 }}
+                onClick={() => applyCustomMcqs(parseUploadedMcqText(mcqTextInput), "Pasted MCQ Set")}
+              >
+                Load Pasted MCQs
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Paper Selector Chips */}
         <div style={{ display: "flex", gap: 5, flexWrap: "wrap", marginTop: 10, maxHeight: 74, overflowY: "auto" }}>
@@ -427,8 +582,22 @@ export default function PapersArchiveView({
                 }}
               />
             ) : (
-              <div style={{ margin: "auto" }} className="prism-muted">
-                Select a paper above to view its original PDF.
+              <div style={{ margin: "auto", textAlign: "center", padding: 24, maxWidth: 400 }} className="prism-muted">
+                <Upload size={34} style={{ opacity: 0.6, marginBottom: 10 }} />
+                <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 6 }}>
+                  No PDF Selected or Bundled
+                </div>
+                <p style={{ fontSize: 12.5, marginBottom: 14 }}>
+                  Upload your own MCQ file (.json / .txt) or local .pdf to solve right here, or switch to Parsed Sheet.
+                </p>
+                <div style={{ display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap" }}>
+                  <button className="btn-prism-primary" style={{ padding: "7px 14px", fontSize: 12.5 }} onClick={() => setShowMcqUpload(true)}>
+                    <Upload size={13} /> Upload MCQ / PDF
+                  </button>
+                  <button className="btn-prism-glass btn-prism-sm" onClick={() => setViewMode("sheet")}>
+                    <FileText size={13} /> Open Parsed Sheet
+                  </button>
+                </div>
               </div>
             )}
           </div>

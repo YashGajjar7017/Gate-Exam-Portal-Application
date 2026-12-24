@@ -4,6 +4,7 @@ import {
   ChevronDown,
   Coins,
   Crown,
+  Globe,
   Moon,
   Settings,
   ShieldCheck,
@@ -12,9 +13,22 @@ import {
   User,
 } from "lucide-react";
 
+const PROFILE_LANGUAGES = [
+  "English",
+  "Hindi",
+  "Gujarati",
+  "Tamil",
+  "Telugu",
+  "Marathi",
+  "Bengali",
+  "Kannada",
+];
+
 export default function UserProfileMenu({
   candidateName = "John Smith",
   activeField = "CS",
+  language = "English",
+  onChangeLanguage,
   theme = "light",
   onToggleTheme,
   license,
@@ -137,6 +151,29 @@ export default function UserProfileMenu({
               <span className="profile-switch-thumb" />
             </span>
           </button>
+
+          {/* Language Selection (saved permanently to DB) */}
+          <div className="profile-menu-item" style={{ cursor: "default" }}>
+            <span className="profile-menu-icon blue">
+              <Globe size={15} />
+            </span>
+            <span style={{ flex: 1, textAlign: "left" }}>
+              <span style={{ display: "block", fontWeight: 600, fontSize: 13 }}>Language</span>
+              <span style={{ display: "block", fontSize: 11.5 }} className="prism-muted">
+                Saved to profile
+              </span>
+            </span>
+            <select
+              className="prism-input"
+              style={{ width: 112, padding: "4px 8px", fontSize: 12 }}
+              value={language}
+              onChange={(e) => onChangeLanguage?.(e.target.value)}
+            >
+              {PROFILE_LANGUAGES.map((l) => (
+                <option key={l} value={l}>{l}</option>
+              ))}
+            </select>
+          </div>
 
           {/* Content & Study Settings */}
           <button

@@ -1,7 +1,7 @@
-import React, { useState } from "react";
-import { Coins, ExternalLink, KeyRound, RefreshCw, ShieldAlert, ShieldCheck } from "lucide-react";
+import React, { useMemo, useState } from "react";
+import { Award, Coins, Crown, ExternalLink, KeyRound, RefreshCw, ShieldAlert, ShieldCheck, Sparkles } from "lucide-react";
 
-export default function LicenseCard({ license, onVerify }) {
+export default function LicenseCard({ license, history = [], onVerify }) {
   const [expanded, setExpanded] = useState(false);
   const [licenseKey, setLicenseKey] = useState("");
   const [authKey, setAuthKey] = useState("");
@@ -9,6 +9,24 @@ export default function LicenseCard({ license, onVerify }) {
   const [vercelKey, setVercelKey] = useState("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
+
+  const meritStatus = useMemo(() => {
+    const submitted = (history || []).filter((a) => a.status === "submitted" && a.scoreSummary);
+    let bestAcc = 0;
+    let bestMarks = 0;
+    let bestTitle = "";
+    for (const a of submitted) {
+      const acc = Number(a.scoreSummary.accuracyPct || 0);
+      const marks = Number(a.scoreSummary.netMarks || 0);
+      if (acc > bestAcc || marks > bestMarks) {
+        bestAcc = Math.max(bestAcc, acc);
+        bestMarks = Math.max(bestMarks, marks);
+        bestTitle = a.title || a.paperId || "GATE Mock Exam";
+      }
+    }
+    const unlocked = bestAcc >= 60 || bestMarks >= 50;
+    return { unlocked, bestAcc, bestMarks, bestTitle, attemptsCount: submitted.length };
+  }, [history]);
 
   const handleVerify = async (useInputs = false) => {
     setBusy(true);
@@ -113,6 +131,62 @@ export default function LicenseCard({ license, onVerify }) {
           <span>{msg}</span>
         </div>
       )}
+
+      {/* Merit-Unlocked Premium Scholar Card */}
+      <div
+        className="glass-subcard"
+        style={{
+          marginTop: 12,
+          padding: "12px 16px",
+          background: meritStatus.unlocked
+            ? "linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(99, 102, 241, 0.24), rgba(16, 185, 129, 0.18))"
+            : "rgba(148, 163, 184, 0.08)",
+          border: meritStatus.unlocked
+            ? "1px solid rgba(250, 204, 21, 0.55)"
+            : "1px dashed rgba(148, 163, 184, 0.32)",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: 10,
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <div
+            style={{
+              width: 34,
+              height: 34,
+              borderRadius: 10,
+              display: "grid",
+              placeItems: "center",
+              background: meritStatus.unlocked
+                ? "linear-gradient(135deg, #facc15, #f97316)"
+                : "rgba(148, 163, 184, 0.2)",
+              color: meritStatus.unlocked ? "#0f172a" : "inherit",
+            }}
+          >
+            {meritStatus.unlocked ? <Crown size={18} /> : <Award size={18} />}
+          </div>
+          <div>
+            <div style={{ fontWeight: 800, fontSize: 13.5, display: "flex", alignItems: "center", gap: 6 }}>
+              {meritStatus.unlocked ? "MERIT SCHOLAR PREMIUM CARD UNLOCKED" : "Merit Scholar Premium Card (Locked)"}
+              {meritStatus.unlocked && (
+                <span className="prism-tag amber" style={{ fontSize: 10.5, padding: "2px 7px" }}>
+                  <Sparkles size={10} /> VIP Scholar
+                </span>
+              )}
+            </div>
+            <div style={{ fontSize: 11.5 }} className="prism-muted">
+              {meritStatus.unlocked
+                ? `Unlocked via ${meritStatus.bestTitle} • Best: ${meritStatus.bestAcc.toFixed(1)}% Acc / ${meritStatus.bestMarks.toFixed(1)} Marks`
+                : "Score ≥ 60% accuracy or ≥ 50 marks in any Exam to unlock your Merit Scholar Premium Card."}
+            </div>
+          </div>
+        </div>
+        <span className={`prism-tag ${meritStatus.unlocked ? "green" : "blue"}`} style={{ fontSize: 11.5 }}>
+          {meritStatus.unlocked ? "Premium Perks Active" : `Best: ${meritStatus.bestAcc.toFixed(0)}%`}
+        </span>
+      </div>
 
       {expanded && (
         <div className="glass-subcard prism-page-enter" style={{ marginTop: 12, padding: 16 }}>
